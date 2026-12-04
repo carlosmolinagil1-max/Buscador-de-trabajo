@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Entrenador Insteimed — Carlos Molina</title>
+  <title>Entrenador 1h Insteimed — Carlos Molina</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -24,53 +24,55 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 14px 12px 40px;
+      padding: 12px 11px 44px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; }
     .hero {
       background: linear-gradient(145deg, #1e293b, #0f172a);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
+    .top-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .badge {
       display: inline-block;
       background: rgba(56, 189, 248, 0.15);
       color: var(--primary);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    h1 { font-size: 19px; margin: 0 0 6px; line-height: 1.25; }
+    h1 { font-size: 18px; margin: 0 0 5px; line-height: 1.25; }
     .sub { font-size: 13px; color: var(--muted); margin: 0; }
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .stat-box {
+    .pct-box {
       background: var(--card2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
+      border-radius: 11px;
+      padding: 7px 11px;
+      text-align: right;
+      flex-shrink: 0;
+      font-size: 11px;
+      color: var(--muted);
     }
-    .stat-box strong { display: block; font-size: 15px; color: var(--primary); margin-top: 2px; }
+    .pct-box strong { display: block; font-size: 19px; color: var(--primary); }
+    .g-bar { height: 9px; background: var(--card2); border-radius: 99px; overflow: hidden; margin: 12px 0 8px; border: 1px solid var(--border); }
+    .g-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.3s; }
+    .mini-stats { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); }
+    .mini-stats strong { color: var(--text); }
     .tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-b {
@@ -79,7 +81,7 @@
       color: var(--muted);
       font-weight: 700;
       font-size: 13px;
-      padding: 10px 13px;
+      padding: 10px 12px;
       border-radius: 11px;
       white-space: nowrap;
       cursor: pointer;
@@ -92,45 +94,46 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
+      border-radius: 15px;
+      padding: 14px;
       margin-bottom: 12px;
     }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .pill {
       border: 1px solid var(--border);
       background: var(--card2);
       color: var(--muted);
       font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
       cursor: pointer;
     }
-    .pill.active { background: var(--primary); color: #082f49; border-color: var(--primary); font-weight: 800; }
-    .prog-bar { height: 7px; background: var(--card2); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+    .pill.active { background: var(--primary); color: #082f49; border-color: var(--primary); }
+    .prog-bar { height: 7px; background: var(--card2); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
     .prog-fill { height: 100%; background: var(--primary); transition: width 0.25s; }
     .q-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    .q-title { font-size: 16px; font-weight: 700; margin-bottom: 13px; line-height: 1.38; }
+    .q-title { font-size: 15.5px; font-weight: 700; margin-bottom: 12px; line-height: 1.38; }
     .opt {
       width: 100%;
       text-align: left;
       background: var(--card2);
       border: 1.5px solid var(--border);
       color: var(--text);
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 9px;
-      font-size: 14px;
+      padding: 11px;
+      border-radius: 11px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
       line-height: 1.38;
       display: flex;
-      gap: 10px;
+      gap: 9px;
       align-items: flex-start;
       cursor: pointer;
     }
+    .opt.sel { border-color: var(--primary); background: rgba(56, 189, 248, 0.12); font-weight: 700; }
     .opt-let {
-      min-width: 26px; height: 26px;
-      border-radius: 7px;
+      min-width: 24px; height: 24px;
+      border-radius: 6px;
       background: var(--card);
       border: 1px solid var(--border);
       display: inline-flex; align-items: center; justify-content: center;
@@ -138,124 +141,304 @@
       flex-shrink: 0;
     }
     .opt.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
-    .opt.wrong { border-color: var(--err); background: var(--err-bg); text-decoration: line-through; opacity: 0.88; }
+    .opt.wrong { border-color: var(--err); background: var(--err-bg); text-decoration: line-through; opacity: 0.86; }
+    .opt.missed { border-color: var(--warn); }
     .exp-box {
       background: var(--card2);
       border-left: 4px solid var(--primary);
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      margin: 12px 0;
+      padding: 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      margin: 10px 0;
       color: #e2e8f0;
     }
-    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .nav-row { display: flex; justify-content: space-between; gap: 9px; margin-top: 12px; }
     .btn {
       border: 1px solid var(--border);
       background: var(--card2);
       color: var(--text);
-      padding: 11px 16px;
-      border-radius: 11px;
+      padding: 10px 13px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
-      flex: 1;
     }
     .btn.pri { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
     .btn:disabled { opacity: 0.35; }
-    .hidden { display: none; }
-    h2 { font-size: 16px; margin: 0 0 8px; color: var(--primary); }
-    h3 { font-size: 15px; margin: 0 0 6px; }
+    .hidden { display: none !important; }
+    h2 { font-size: 16px; margin: 0 0 6px; color: var(--primary); }
+    h3 { font-size: 14.5px; margin: 0 0 6px; }
     p, li { font-size: 13.5px; color: #cbd5e1; }
     ul { padding-left: 18px; margin: 6px 0; }
     li { margin-bottom: 6px; }
     code { background: #090e1a; color: #7dd3fc; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
-    .day-row {
-      display: flex; gap: 11px; align-items: flex-start;
+    .day-card {
       background: var(--card2); border: 1.5px solid var(--border);
-      padding: 12px; border-radius: 12px; margin-bottom: 9px; cursor: pointer;
+      padding: 12px; border-radius: 12px; margin-bottom: 10px;
     }
-    .day-row.done { border-color: var(--ok); opacity: 0.8; }
-    .day-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ok); flex-shrink: 0; }
-    .check-item { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 8px; font-size: 13px; color: #e2e8f0; }
-    .check-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+    .day-card.done { border-color: var(--ok); opacity: 0.86; }
+    .day-top { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .day-top input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ok); flex-shrink: 0; pointer-events: none; }
+    .ex-block { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 11px; }
+    .svg-box { overflow-x: auto; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin: 10px 0; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .ext-link {
+      display: inline-block;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 9px;
+      text-decoration: underline;
+    }
+    .timer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px 12px; margin-bottom: 10px; font-size: 12.5px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="badge">⚓ Miércoles · Prueba Técnica Insteimed</div>
-      <h1>Entrenador Móvil: EPLAN P8, Cuadros y Naval</h1>
-      <p class="sub">Plan total: <strong>9 horas</strong> (viernes a martes). Tu progreso se queda guardado en el móvil.</p>
-      <div class="stats">
-        <div class="stat-box">Plan completado <strong id="st-plan">0 / 5 días</strong></div>
-        <div class="stat-box">Mejor nota Test <strong id="st-best">— / 20</strong></div>
+      <div class="top-flex">
+        <div>
+          <div class="badge">⚓ Miércoles · Prueba de 1 Hora en Insteimed</div>
+          <h1>Entrenador Todo-en-Uno: EPLAN, Cuadros y Naval</h1>
+          <p class="sub">Plan de <strong>1 hora al día desde el sábado (4h en total)</strong>. Planos, cuestionarios, links y progreso incluidos aquí dentro.</p>
+        </div>
+        <div class="pct-box">
+          Progreso<strong id="g-pct">0%</strong>
+        </div>
+      </div>
+      <div class="g-bar"><div class="g-fill" id="g-fill" style="width:2%"></div></div>
+      <div class="mini-stats">
+        <span>📅 Plan 1h/día: <strong id="st-plan">0/4</strong></span>
+        <span>💻 Prácticos: <strong id="st-prac">0/3</strong></span>
+        <span>🧠 Test: <strong id="st-best">0/20</strong></span>
       </div>
     </div>
 
     <div class="tabs">
-      <button class="tab-b active" id="tb-test" onclick="goTab('test')">🧠 Test (20)</button>
-      <button class="tab-b" id="tb-prac" onclick="goTab('prac')">💻 3 Exámenes</button>
-      <button class="tab-b" id="tb-plan" onclick="goTab('plan')">📅 Plan 9h</button>
-      <button class="tab-b" id="tb-chul" onclick="goTab('chul')">⚡ Chuleta</button>
+      <button type="button" class="tab-b active" data-tab="plan">📅 Plan 1h/día</button>
+      <button type="button" class="tab-b" data-tab="prac">💻 3 Exámenes</button>
+      <button type="button" class="tab-b" data-tab="test">🧠 Test (20)</button>
+      <button type="button" class="tab-b" data-tab="chul">⚡ Chuleta y Links</button>
     </div>
 
-    <!-- TEST -->
-    <div id="sec-test" class="card">
+    <!-- PLAN 4H (1H/DAY SAT-TUE) -->
+    <div id="sec-plan" class="card">
+      <h2>Plan Ligero: 1 Hora al Día (Sábado → Martes)</h2>
+      <p style="margin-top:0;">Como la prueba en Insteimed dura <strong>1 hora</strong>, entrenamos en bloques de 1 hora. Pulsa el botón azul de cada día para abrir directamente su práctica y marca la casilla al terminar:</p>
+      <div id="plan-view"></div>
+    </div>
+
+    <!-- 3 PRACTICAL EXAMS WITH DRAWINGS, LINKS & QUIZ -->
+    <div id="sec-prac" class="hidden">
+      <div class="timer-bar">
+        <span>⏱️ Cronómetro Examen 1h: <strong id="tm-txt" style="color:var(--primary);font-family:monospace;font-size:14px;">60:00</strong></span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn pri" id="tm-go" style="padding:5px 10px;font-size:12px;">Iniciar</button>
+          <button type="button" class="btn" id="tm-rst" style="padding:5px 10px;font-size:12px;">Reset</button>
+        </div>
+      </div>
+
       <div class="pills">
-        <button class="pill active" id="pl-all" onclick="setCat('all')">Todas (20)</button>
-        <button class="pill" id="pl-eplan" onclick="setCat('eplan')">EPLAN/CAD</button>
-        <button class="pill" id="pl-cuadros" onclick="setCat('cuadros')">Cuadros</button>
-        <button class="pill" id="pl-naval" onclick="setCat('naval')">Naval</button>
-        <button class="pill" id="pl-mistakes" onclick="setCat('mistakes')">🔁 Fallos (<span id="m-cnt">0</span>)</button>
+        <button type="button" class="pill active ex-sw" data-ex="1">Práctico 1 · EPLAN <span id="bg-e1"></span></button>
+        <button type="button" class="pill ex-sw" data-ex="2">Práctico 2 · Cazar Fallos <span id="bg-e2"></span></button>
+        <button type="button" class="pill ex-sw" data-ex="3">Práctico 3 · Armario/CAD <span id="bg-e3"></span></button>
+      </div>
+
+      <!-- EXAMEN 1 -->
+      <div id="ex-1" class="card">
+        <h2>Examen Práctico 1 · Proyecto EPLAN de 1 Hora</h2>
+        <p style="margin-top:0;">Observa el esquema modelo de bombas navales (<code>=ACHIQUE +CUADRO_SENTINA</code>) que suelen pedir montar en 1h y resuelve abajo las <strong>5 cuestiones clave</strong>:</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 740 245" style="width:100%;min-width:540px;height:auto;" fill="none" stroke="#f8fafc" stroke-width="1.5">
+            <rect x="8" y="8" width="724" height="229" rx="6" stroke="#475569" />
+            <line x1="8" y1="210" x2="732" y2="210" stroke="#475569" />
+            <text x="18" y="227" fill="#38bdf8" stroke="none" font-size="12" font-weight="bold">Cajetín EPLAN: =ACHIQUE +CUADRO_SENTINA | Pág. 2 (Fuerza) y Pág. 3 (Mando 24VDC)</text>
+
+            <line x1="25" y1="28" x2="430" y2="28" />
+            <text x="25" y="22" fill="#e2e8f0" stroke="none" font-size="12" font-weight="bold">3×400V + PE (Flechas potencial L1/L2/L3 → Pág. siguiente)</text>
+
+            <line x1="95" y1="28" x2="95" y2="185" />
+            <rect x="76" y="45" width="38" height="24" fill="#1e293b" />
+            <text x="81" y="61" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-Q1</text>
+            <rect x="76" y="82" width="38" height="24" fill="#1e293b" />
+            <text x="81" y="98" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-K1</text>
+            <text x="119" y="98" fill="#7dd3fc" stroke="none" font-size="12">/3.2 (Ref. bobina)</text>
+            <circle cx="95" cy="130" r="4" fill="#1e293b" />
+            <text x="105" y="134" fill="#e2e8f0" stroke="none" font-size="12">-X1:1..4</text>
+            <circle cx="95" cy="185" r="16" fill="#1e293b" />
+            <text x="83" y="189" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">M1</text>
+            <text x="116" y="189" fill="#e2e8f0" stroke="none" font-size="12">5,5 kW</text>
+
+            <line x1="285" y1="28" x2="285" y2="185" />
+            <rect x="266" y="45" width="38" height="24" fill="#1e293b" />
+            <text x="271" y="61" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-Q2</text>
+            <rect x="255" y="82" width="60" height="32" fill="#1e293b" />
+            <text x="262" y="102" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-U1 VFD</text>
+            <line x1="255" y1="142" x2="325" y2="142" stroke="#38bdf8" stroke-dasharray="5 3" />
+            <ellipse cx="285" cy="153" rx="18" ry="6" stroke="#38bdf8" stroke-dasharray="3 2" />
+            <text x="330" y="146" fill="#38bdf8" stroke="none" font-size="12" font-weight="bold">-W2 (4G4 Apantallado)</text>
+            <circle cx="285" cy="185" r="16" fill="#1e293b" />
+            <text x="273" y="189" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">M2</text>
+            <text x="306" y="189" fill="#e2e8f0" stroke="none" font-size="12">11 kW</text>
+
+            <line x1="465" y1="18" x2="465" y2="202" stroke-dasharray="4 4" opacity="0.4" />
+
+            <text x="485" y="25" fill="#e2e8f0" stroke="none" font-size="12" font-weight="bold">Pág. 3 · Mando 24VDC y Regleta -X2</text>
+            <line x1="490" y1="42" x2="710" y2="42" />
+            <text x="490" y="38" fill="#7dd3fc" stroke="none" font-size="12">+24VDC (Puente peine en -X2:1..6)</text>
+            <line x1="560" y1="42" x2="560" y2="188" />
+            <circle cx="560" cy="68" r="4" fill="#1e293b" />
+            <text x="570" y="72" fill="#e2e8f0" stroke="none" font-size="12">-X2:1 (Puenteado)</text>
+            <rect x="540" y="100" width="40" height="24" fill="#1e293b" />
+            <text x="546" y="116" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">PLC</text>
+            <rect x="540" y="145" width="40" height="24" fill="#1e293b" />
+            <text x="546" y="161" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-K1</text>
+            <text x="586" y="161" fill="#7dd3fc" stroke="none" font-size="12">A1/A2 → Cruz /2.1</text>
+            <line x1="490" y1="188" x2="710" y2="188" />
+            <text x="665" y="183" fill="#e2e8f0" stroke="none" font-size="12">0VDC</text>
+          </svg>
+        </div>
+        <div class="link-row">
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=eplan+electric+p8+navegador+de+bornes+puentes+espa%C3%B1ol" target="_blank" rel="noopener">▶️ Vídeo: Puentes en Bornas</a>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=eplan+electric+p8+definicion+de+cable+manguera+apantallada" target="_blank" rel="noopener">▶️ Vídeo: Manguera Apantallada (-W)</a>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=eplan+electric+p8+generar+evaluaciones+lista+materiales+planos+bornes" target="_blank" rel="noopener">▶️ Vídeo: Evaluaciones y BOM</a>
+        </div>
+        <div id="ex1-box"></div>
+        <button type="button" class="btn pri" id="btn-ex1" style="width:100%;margin-top:6px;">Corregir Examen Práctico 1</button>
+        <div id="res-ex1" style="margin-top:10px;font-weight:700;font-size:14px;color:var(--primary);"></div>
+      </div>
+
+      <!-- EXAMEN 2 -->
+      <div id="ex-2" class="card hidden">
+        <h2>Examen Práctico 2 · Caza los 5 Fallos del Esquema</h2>
+        <p style="margin-top:0;">Revisa este plano antes de bajarlo al taller de Paiporta. De los puntos <strong>[1] al [8]</strong>, toca únicamente los <strong>5 que son ERRORES GRAVES</strong>:</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 720 260" style="width:100%;min-width:540px;height:auto;" fill="none" stroke="#f8fafc" stroke-width="1.6">
+            <line x1="20" y1="25" x2="700" y2="25" />
+            <line x1="20" y1="42" x2="700" y2="42" />
+            <text x="22" y="18" fill="#38bdf8" stroke="none" font-size="12" font-weight="bold">Red Buque IT (Neutro Aislado) 3×440V 60Hz</text>
+
+            <line x1="110" y1="25" x2="110" y2="220" />
+            <rect x="92" y="58" width="36" height="26" fill="#1e293b" />
+            <text x="97" y="75" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-Q1</text>
+            <text x="135" y="74" fill="#e2e8f0" stroke="none" font-size="12">[1] Guardamotor 32A + Aux PLC</text>
+
+            <rect x="70" y="104" width="34" height="24" fill="#1e293b" />
+            <text x="76" y="120" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-K1</text>
+            <rect x="116" y="104" width="34" height="24" fill="#1e293b" />
+            <text x="122" y="120" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-K2</text>
+            <line x1="87" y1="84" x2="87" y2="104" />
+            <line x1="133" y1="84" x2="133" y2="104" />
+            <line x1="87" y1="128" x2="110" y2="145" />
+            <line x1="133" y1="128" x2="110" y2="145" />
+            <text x="158" y="118" fill="#e2e8f0" stroke="none" font-size="12">[2] Inversor K1/K2 SIN NC cruzado</text>
+
+            <text x="120" y="168" fill="#e2e8f0" stroke="none" font-size="12">[3] Hilo fuerza 1,5 mm² (motor 15 kW)</text>
+            <text x="120" y="190" fill="#e2e8f0" stroke="none" font-size="12">[4] Cable exterior directo sin borna -X1</text>
+            <circle cx="110" cy="228" r="18" fill="#1e293b" />
+            <text x="98" y="232" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">M 3~</text>
+
+            <line x1="375" y1="48" x2="375" y2="248" stroke-dasharray="4 4" opacity="0.4" />
+
+            <line x1="450" y1="25" x2="450" y2="225" />
+            <rect x="430" y="58" width="40" height="24" fill="#1e293b" />
+            <text x="435" y="74" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-F1</text>
+            <text x="478" y="74" fill="#e2e8f0" stroke="none" font-size="12">[5] Magnetotérmico 1P (un solo polo)</text>
+
+            <rect x="424" y="102" width="52" height="32" fill="#1e293b" />
+            <text x="430" y="122" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">24VDC</text>
+            <text x="484" y="122" fill="#e2e8f0" stroke="none" font-size="12">[6] Secundario 24VDC SIN fusible</text>
+
+            <rect x="430" y="156" width="40" height="24" fill="#1e293b" />
+            <text x="436" y="172" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-S0</text>
+            <text x="478" y="172" fill="#e2e8f0" stroke="none" font-size="12">[7] Seta emergencia NC doble canal</text>
+
+            <rect x="430" y="202" width="40" height="24" fill="#1e293b" />
+            <text x="436" y="218" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-K1</text>
+            <text x="478" y="218" fill="#e2e8f0" stroke="none" font-size="12">[8] Hilo mando 24VDC azul oscuro</text>
+          </svg>
+        </div>
+        <div class="link-row">
+          <a class="ext-link" href="https://www.bender.es/conocimientos/tecnologia-it" target="_blank" rel="noopener">📖 Guía Bender: Red IT Naval</a>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=inversion+de+giro+motor+trifasico+enclavamiento+eplan" target="_blank" rel="noopener">▶️ Vídeo: Enclavamiento Inversor Giro</a>
+        </div>
+        <div id="ex2-box"></div>
+        <button type="button" class="btn pri" id="btn-ex2" style="width:100%;margin-top:6px;">Comprobar los 5 Errores</button>
+        <div id="res-ex2" style="margin-top:10px;font-weight:700;font-size:14px;color:var(--primary);"></div>
+        <div id="fb-ex2" class="exp-box hidden"></div>
+      </div>
+
+      <!-- EXAMEN 3 -->
+      <div id="ex-3" class="card hidden">
+        <h2>Examen Práctico 3 · Placa de Montaje y AutoCAD</h2>
+        <p style="margin-top:0;">Observa el plano de alzado de la placa de montaje (izquierda) y la planta en AutoCAD en cámara de máquinas (derecha), y resuelve las <strong>4 cuestiones</strong>:</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 740 250" style="width:100%;min-width:540px;height:auto;" fill="none" stroke="#f8fafc" stroke-width="1.5">
+            <rect x="20" y="15" width="310" height="220" rx="4" fill="#1e293b" />
+            <text x="30" y="32" fill="#38bdf8" stroke="none" font-size="12" font-weight="bold">Alzado Placa Montaje 800×600 mm</text>
+            <rect x="32" y="42" width="286" height="12" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <rect x="32" y="42" width="14" height="180" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <rect x="304" y="42" width="14" height="180" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <text x="52" y="52" fill="#e2e8f0" stroke="none" font-size="12">Canaleta Potencia (Izq) | Control 24V (Der)</text>
+
+            <rect x="60" y="80" width="75" height="65" stroke="#38bdf8" />
+            <text x="68" y="112" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">-U1 VFD</text>
+            <text x="62" y="73" fill="#7dd3fc" stroke="none" font-size="12">↕ Aire ≥75mm</text>
+            <text x="62" y="159" fill="#7dd3fc" stroke="none" font-size="12">↕ Aire ≥75mm</text>
+
+            <rect x="165" y="82" width="128" height="42" />
+            <text x="172" y="106" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">PLC + Reserva 20%</text>
+
+            <rect x="60" y="188" width="233" height="24" />
+            <text x="66" y="204" fill="#fb923c" stroke="none" font-size="12">-X1 Fuerza | -X2 24V | Borna Naranja Ext.</text>
+
+            <line x1="365" y1="15" x2="365" y2="235" stroke-dasharray="4 4" opacity="0.4" />
+            <text x="385" y="32" fill="#38bdf8" stroke="none" font-size="12" font-weight="bold">Planta AutoCAD (XREF: GA_EngineRoom.dwg)</text>
+            <line x1="390" y1="55" x2="710" y2="55" stroke-width="3" />
+            <text x="575" y="49" fill="#94a3b8" stroke="none" font-size="12">Mamparo Buque (XREF)</text>
+            <rect x="430" y="55" width="140" height="42" fill="#1e293b" />
+            <text x="448" y="80" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">Cuadro 600×250</text>
+            <line x1="430" y1="97" x2="430" y2="215" stroke="#38bdf8" stroke-dasharray="4 3" />
+            <path d="M 570 97 A 140 118 0 0 1 430 215" stroke="#38bdf8" stroke-dasharray="5 3" />
+            <text x="452" y="158" fill="#7dd3fc" stroke="none" font-size="12" font-weight="bold">Arco puerta 90°</text>
+            <text x="582" y="145" fill="#e2e8f0" stroke="none" font-size="12">Pasillo libre</text>
+            <text x="582" y="161" fill="#e2e8f0" stroke="none" font-size="12">mín. 800 mm</text>
+          </svg>
+        </div>
+        <div class="link-row">
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=autocad+referencias+externas+xref+espa%C3%B1ol" target="_blank" rel="noopener">▶️ Vídeo: XREF en AutoCAD</a>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=diseno+placa+montaje+cuadro+electrico+eplan+2d" target="_blank" rel="noopener">▶️ Vídeo: Placa Montaje EPLAN 2D</a>
+        </div>
+        <div id="ex3-box"></div>
+        <button type="button" class="btn pri" id="btn-ex3" style="width:100%;margin-top:6px;">Corregir Examen Práctico 3</button>
+        <div id="res-ex3" style="margin-top:10px;font-weight:700;font-size:14px;color:var(--primary);"></div>
+      </div>
+    </div>
+
+    <!-- TEST 20 -->
+    <div id="sec-test" class="card hidden">
+      <div class="pills">
+        <button type="button" class="pill active cat-sw" data-cat="all">Todas (20)</button>
+        <button type="button" class="pill cat-sw" data-cat="eplan">EPLAN/CAD</button>
+        <button type="button" class="pill cat-sw" data-cat="cuadros">Cuadros</button>
+        <button type="button" class="pill cat-sw" data-cat="naval">Naval</button>
+        <button type="button" class="pill cat-sw" data-cat="mistakes">🔁 Fallos (<span id="m-cnt">0</span>)</button>
       </div>
       <div class="prog-bar"><div class="prog-fill" id="p-fill" style="width:5%"></div></div>
       <div id="q-view"></div>
-      <div style="text-align:right; margin-top:10px;">
-        <button onclick="resetAll()" style="background:none;border:none;color:var(--muted);text-decoration:underline;font-size:12px;cursor:pointer;">Reiniciar respuestas</button>
+      <div style="text-align:right;margin-top:10px;">
+        <button type="button" id="btn-reset" style="background:none;border:none;color:var(--muted);text-decoration:underline;font-size:12px;cursor:pointer;">Reiniciar test</button>
       </div>
     </div>
 
-    <!-- PRACTICAS -->
-    <div id="sec-prac" class="hidden">
-      <div class="card">
-        <h2>Simulacro 1 · Examen de EPLAN P8 (75 min)</h2>
-        <p><strong>El que cae el 80% de las veces:</strong> Armario <code>+CUADRO1</code> (3x400V+PE) con 1 motor arranque directo 5,5 kW (<code>-M1</code>), 1 motor 7,5 kW con variador (<code>-U1</code> / <code>-M2</code>), fuente 24VDC protegida en primario y secundario, seta emergencia y 4 entradas / 2 salidas PLC + informes automáticos.</p>
-        <div class="check-item"><input type="checkbox" /><span>Estructura clara: Portada → Índice → Fuerza → Mando 24VDC → PLC → Informes.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Flechas de potencial (puntos de interrupción) bien casadas entre páginas.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Bobina <code>-K1</code> en Mando enlazada con referencia cruzada automática a sus contactos de Fuerza.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Definición de manguera <code>-W2</code> (<code>4G2,5</code> apantallada) en salida de variador con pantalla a PE.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Puentes reales creados en Navegador de bornas para repartir <code>+24V</code> y <code>0V</code>.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Pasar <code>Proyecto → Comprobar</code> y <code>Evaluaciones → Actualizar</code> (BOM, bornes y cables) antes de entregar.</span></div>
-      </div>
-
-      <div class="card">
-        <h2>Simulacro 2 · Cazar los 6 Fallos en Papel (20 min)</h2>
-        <ul>
-          <li><strong>Inversión de giro sin enclavamiento:</strong> Faltan contactos NC cruzados entre K1 y K2 (cortocircuito si entran juntos).</li>
-          <li><strong>Secundario 24VDC sin proteger:</strong> Protegen primario 400V pero dejan salida 24VDC sin fusible/magnetotérmico.</li>
-          <li><strong>Sección mal elegida:</strong> Guardamotor de 25A con cable de 1,5 mm².</li>
-          <li><strong>Tensión de bobina errónea:</strong> Mando a 24VDC con contactor de bobina 230VAC en el BOM.</li>
-          <li><strong>Cable externo directo sin borna:</strong> Motor o boya conectado directo al PLC sin pasar por regletero <code>-X</code>.</li>
-          <li><strong>En barco (Red IT):</strong> Magnetotérmico 1P cortando solo un hilo cuando en red aislada naval debe ser <strong>2P / 3P omnipolar</strong>.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>Simulacro 3 · Layout Armario en AutoCAD (35 min)</h2>
-        <p>Armario 800×600×250 mm con capas ordenadas y XREF: separa canaletas de fuerza y control/PLC, deja 50–100 mm libres arriba y abajo del variador, 20% reserva en carril DIN y dibuja en planta el <strong>arco de apertura de puerta (90°–120°)</strong> con pasillo frontal libre de 700–800 mm.</p>
-      </div>
-    </div>
-
-    <!-- PLAN -->
-    <div id="sec-plan" class="hidden">
-      <div class="card">
-        <h2>Plan de 9 Horas (1,5 – 2 h al día · Cero agobios)</h2>
-        <p>Ya tienes 2 años reales de EPLAN en las manos. Con estos 5 bloques llegas al miércoles al 100%:</p>
-        <div id="plan-view"></div>
-      </div>
-    </div>
-
-    <!-- CHULETA -->
+    <!-- CHULETA & LINKS -->
     <div id="sec-chul" class="hidden">
       <div class="card">
         <h2>🎨 Colores de Cables en Cuadros (UNE-EN 60204-1)</h2>
@@ -265,67 +448,232 @@
           <li><strong>Azul oscuro:</strong> Mando en continua (24V DC).</li>
           <li><strong>Azul claro:</strong> Neutro (N).</li>
           <li><strong>Amarillo-Verde:</strong> Tierra protección (PE).</li>
-          <li><strong>Naranja (¡Clásica de examen!):</strong> Cables con tensión externa que siguen vivos aunque apagues el interruptor general del cuadro.</li>
+          <li><strong>Naranja (¡Clásica de examen!):</strong> Circuitos externos que siguen con tensión aunque apagues el interruptor general del cuadro.</li>
         </ul>
       </div>
       <div class="card">
         <h2>⚓ 4 Claves Navales de Insteimed</h2>
         <ul>
           <li><strong>Esquema IT (Neutro Aislado):</strong> En barcos el neutro NO se une al casco para que el 1.er fallo a tierra no dispare y te deje sin timón/motores; avisa un <strong>Vigilador de Aislamiento (IMD / Bender)</strong>.</li>
-          <li><strong>Corte omnipolar:</strong> En red IT naval se protegen y cortan todos los conductores activos (2P / 3P).</li>
-          <li><strong>Cables marinos IEC 60092:</strong> Siempre libres de halógenos (<code>LSZH / HF</code>) y cobre estañado. (<code>4G2,5</code> = con hilo tierra; <code>4x2,5</code> = sin hilo tierra).</li>
-          <li><strong>Tensión de buque:</strong> Fíjate en el cajetín: muchos buques van a <strong>440V / 60 Hz</strong>.</li>
+          <li><strong>Corte omnipolar:</strong> En red IT naval se protegen y cortan todos los polos activos (2P / 3P).</li>
+          <li><strong>Cables marinos IEC 60092:</strong> Libres de halógenos (<code>LSZH / HF</code>) y cobre estañado. (<code>4G2,5</code> = con tierra; <code>4x2,5</code> = sin tierra).</li>
+          <li><strong>Tensión de buque:</strong> Revisa el cajetín: muchos barcos van a <strong>440V / 60 Hz</strong>.</li>
         </ul>
       </div>
       <div class="card">
-        <h2>⌨️ Atajos EPLAN + Cálculos Rápidos</h2>
-        <ul>
-          <li><code>Insert</code> Centro inserción · <code>Tab</code> Girar/cambiar variante · <code>F</code> Ir a referencia cruzada · <code>U</code> Ver invisibles · <code>D</code> Duplicar.</li>
-          <li><strong>Motor 400V rápido:</strong> <code>Amperios ≈ kW × 2</code> (ej. 11 kW ≈ 21–22 A).</li>
-          <li><strong>Térmico en Estrella-Triángulo (debajo contactores):</strong> Ajustar a <code>0,58 × In</code> (<code>In / √3</code>).</li>
-        </ul>
+        <h2>🔗 Enlaces Directos para Ampliar</h2>
+        <div class="link-row">
+          <a class="ext-link" href="https://help.eplan.com/platform/2024/es-ES/help/EPLAN_Help.htm" target="_blank" rel="noopener">📘 Manual EPLAN Español</a>
+          <a class="ext-link" href="https://www.bender.es/conocimientos/tecnologia-it" target="_blank" rel="noopener">⚓ Bender: Redes IT Navales</a>
+          <a class="ext-link" href="https://www.youtube.com/@EplanEspana/videos" target="_blank" rel="noopener">▶️ YouTube EPLAN España</a>
+          <a class="ext-link" href="https://insteimed.com/proyectos/" target="_blank" rel="noopener">🚢 Proyectos Reales Insteimed</a>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const QS = [
-      { id:1, cat:'eplan', q:'En EPLAN P8 (IEC 81346), en "=BOMBAS+CUADRO1-Q2", ¿qué indica cada signo?', opts:['= Instalación/Función, + Lugar de montaje, - Componente','= Lugar, + Página, - Cable','= Cliente, + Nave, - Borna','= Tensión, + Columna, - Contactor'], ans:0, exp:'"=" es Función/Instalación, "+" el armario o ubicación física (+CUADRO1) y "-" el dispositivo (-Q2, -K1, -X1).' },
-      { id:2, cat:'eplan', q:'¿Qué diferencia hay entre Macro de ventana (.ema) y Macro de página (.emp)?', opts:['Ninguna, son iguales','La .ema inserta un bloque/circuito parcial en cualquier hoja; la .emp inserta páginas completas con cajetín','La .ema es solo para AutoCAD','La .ema borra los números de artículo'], ans:1, exp:'La .ema guarda un subcircuito reutilizable (ej. arrancador); la .emp genera una o más páginas completas.' },
-      { id:3, cat:'eplan', q:'Cambias 2 bornas a última hora en el examen de EPLAN. ¿Qué DOS pasos son obligatorios antes de entregar?', opts:['Exportar a JPG y cerrar','"Proyecto → Comprobar" y "Utilidades → Evaluaciones → Actualizar" (regenerar BOM, bornes y cables)','Reiniciar Windows','Borrar el índice'], ans:1, exp:'Si no actualizas Evaluaciones tras un cambio, el BOM y el plano de bornes no coincidirán con tu esquema.' },
-      { id:4, cat:'eplan', q:'¿Cómo se proyecta bien en EPLAN una manguera apantallada 4G2,5 entre variador y motor?', opts:['Con un rectángulo gráfico y texto suelto','Con línea de "Definición de cable" (-W), asignando 4G2,5, artículo y pantalla conectada a PE','Sin bornero ni cable','Con puntos de interrupción sueltos'], ans:1, exp:'La Definición de cable (-W) permite que EPLAN genere sola la Lista de mangueras y contemple la pantalla EMC.' },
-      { id:5, cat:'eplan', q:'Para repartir +24VDC en 6 bornas contiguas de -X2 y que el cuadrista vea el peine en el plano de bornes:', opts:['Pintas una raya encima a mano','Creas puente de bornas (esquema o Navegador de bornes) para que salga automático en el plano y en el BOM','Repites el mismo número 6 veces','No se puede en EPLAN'], ans:1, exp:'En el Navegador de bornas puedes seleccionarlas y crear puente; EPLAN lo dibuja en el informe automáticamente.' },
-      { id:6, cat:'eplan', q:'Debajo de la bobina de -K1 aparece una cruz de contactos con "/2.5". ¿Qué significa?', opts:['Consume 2,5 A','Cable de 2,5 mm²','Sus contactos están en la página 2, columna 5','Tiene 2 contactos abiertos y 5 cerrados'], ans:2, exp:'Referencia cruzada automática "/Página.Columna" donde están los contactos asociados a esa bobina.' },
-      { id:7, cat:'eplan', q:'En AutoCAD te dan el plano general de un buque (GA.dwg) para situar tu armario sin tocar el dibujo del astillero. ¿Qué usas?', opts:['EXPLODE a todo el barco','Insertarlo como Referencia Externa (XREF / REFX) bloqueada y dibujar en tus capas propias','Captura de pantalla sin escala','Escalar el barco para meterlo en A4'], ans:1, exp:'Con XREF trabajas a escala real 1:1 sin ensuciar el archivo original y si el astillero revisa el casco se actualiza solo.' },
-      { id:8, cat:'cuadros', q:'Según UNE-EN 60204-1, ¿de qué color van los hilos que siguen CON TENSIÓN aunque apagues el seccionador general del cuadro?', opts:['Azul oscuro','Rojo','Naranja','Blanco'], ans:2, exp:'¡Pregunta fija! NARANJA = circuitos externos con tensión viva tras apagar el general. Negro=fuerza, Rojo=mando AC, Azul oscuro=24VDC.' },
-      { id:9, cat:'cuadros', q:'Motor trifásico de 11 kW a 400 V (cosφ=0,85, η=0,88). ¿Qué corriente nominal consume aprox.?', opts:['6 A','21 – 22 A','48 A','11 A'], ans:1, exp:'Regla mental rápida a 400V: multiplica kW × 2 (11 × 2 ≈ 22 A; cálculo exacto 21,2 A).' },
-      { id:10, cat:'cuadros', q:'Arranque Estrella-Triángulo de motor de 30 A: si el relé térmico va debajo de los contactores (en fase), ¿a cuánto se regula?', opts:['30 A','17,3 A (0,58 × In)','10 A','45 A'], ans:1, exp:'Por cada devanado en triángulo pasa In / √3 = 0,58 × 30 = 17,3 A.' },
-      { id:11, cat:'cuadros', q:'¿Qué curva magnetotérmica protege mejor el primario de un transformador de mando con fuerte pico de conexión?', opts:['Curva B','Curva Z','Curva D (10–20 In)','Diferencial puro'], ans:2, exp:'La Curva D soporta el pico magnético inicial (inrush) del transformador sin disparos falsos al energizar.' },
-      { id:12, cat:'cuadros', q:'Al distribuir la placa de montaje con variadores (VFD) y PLC con entradas analógicas:', opts:['Variador pegado al techo sin aire','Fuerza y 4-20mA juntos en la misma canaleta','Respetar cotas verticales de ventilación del VFD, separar canaletas potencia/control, pantalla EMC y ~20% reserva','Fuente debajo justo del PLC'], ans:2, exp:'Ventilación vertical + separación EMC potencia/señal + 20% reserva son las 3 normas clave del cuadrista.' },
-      { id:13, cat:'cuadros', q:'Sensor inductivo PNP 3 hilos (Marrón, Azul, Negro) hacia entrada digital PLC 24VDC:', opts:['Marrón +24V, Azul 0V, Negro entrada PLC','Marrón 0V, Azul entrada, Negro +24V','Marrón Tierra, Azul Neutro, Negro +24V','Los tres juntos'], ans:0, exp:'Código estándar IEC: Marrón (BN) = +24VDC, Azul (BU) = 0VDC, Negro (BK) = señal salida PNP.' },
-      { id:14, cat:'cuadros', q:'Letras estándar IEC 81346 correctas en EPLAN:', opts:['-Q protección fuerza, -K contactor/relé, -X bornero, -W manguera, -M motor','-M magnetotérmico, -B borna, -C cable','-P PLC, -V variador, -T tierra','Cualquier letra libre'], ans:0, exp:'Q=protección fuerza, F=fusibles/protección mando, K=relés/contactores, U=variadores, X=bornas, W=cables, M=motores.' },
-      { id:15, cat:'naval', q:'⚓ CLAVE INSTEIMED: ¿Por qué en los barcos se usa red IT (Neutro Aislado del casco) con Vigilador de Aislamiento?', opts:['Para gastar menos cable','Porque el mar aísla','Para que el 1.er fallo a masa NO corte la energía ni deje al buque sin gobierno/propulsión; el vigilador avisa con alarma','Porque van a 12V'], ans:2, exp:'¡Vital en naval! Con esquema IT + vigilador Bender mantienes motores y timón funcionando al primer defecto mientras avisa a máquinas.' },
-      { id:16, cat:'naval', q:'⚓ En una red naval IT aislada, ¿cómo deben ser los magnetotérmicos de circuitos monofásicos/trifásicos?', opts:['Unipolares 1P','Omnipolares (2P / 3P), cortando y protegiendo todos los polos activos','Sin magnetotérmicos','Solo seccionador de neutro'], ans:1, exp:'En redes IT navales (IEC 60092) deben protegerse y cortarse todos los polos activos (2P o 3P).' },
-      { id:17, cat:'naval', q:'⚓ ¿Qué significan MSB, ESB y OPS en proyectos de Insteimed?', opts:['Marcas de sensores','Main Switchboard (Cuadro Principal), Emergency Switchboard (Emergencia) y Onshore Power Supply (Conexión a tierra en puerto)','Modelos de PLC','Tipos de bandejas'], ans:1, exp:'MSB = Cuadro Principal; ESB = Cuadro de Emergencia; OPS = conexión eléctrica buque-puerto para apagar motores auxiliares.' },
-      { id:18, cat:'naval', q:'⚓ ¿Qué exigen las normas IEC 60092 y sociedades como Lloyd\'s/RINA a los cables de un barco?', opts:['Ser de PVC barato','Ser libres de halógenos, baja emisión de humos y no propagadores de incendio (LSZH / HF)','Ser rígidos de aluminio','Ir sin cubierta'], ans:1, exp:'En un incendio a bordo el PVC genera humo tóxico y opaco; en naval todo cable es libre de halógenos (HF / LSZH).' },
-      { id:19, cat:'naval', q:'⚓ Atención al cajetín: Muchos buques internacionales trabajan en fuerza a...', opts:['440V / 60 Hz','15.000V en enchufes','5V USB','380V / 25 Hz'], ans:0, exp:'Muchísima flota mercante y superyates trabaja a 440V 60 Hz. Mirarlo antes de elegir aparamenta demuestra gran nivel.' },
-      { id:20, cat:'eplan', q:'En una manguera eléctrica, ¿qué diferencia hay entre "4G2,5" y "4x2,5"?', opts:['Ninguna','"4G2,5" incluye hilo Amarillo-Verde de tierra; "4x2,5" son 4 hilos SIN Amarillo-Verde','4G lleva antena móvil','4x2,5 son 4 mangueras'], ans:1, exp:'"G" indica con conductor de protección Amarillo-Verde (3 fases + PE); "x" indica sin Amarillo-Verde.' }
-    ];
+    function sGet(k, def) {
+      try { const v = window.localStorage.getItem(k); return v !== null ? JSON.parse(v) : def; }
+      catch (e) { return def; }
+    }
+    function sSet(k, v) {
+      try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
 
     const DAYS = [
-      { id:'d1', t:'Viernes · 1,5 h — Base Naval + 1ª vuelta al Test', d:'Lee la pestaña Chuleta (Red IT, colores IEC 60204-1, 4G vs 4x, MSB/ESB) y responde las 20 preguntas.' },
-      { id:'d2', t:'Sábado · 2,5 h — Simulacro #1 en EPLAN P8 (con reloj)', d:'Haz en casa el cuadro de 2 bombas (directo + variador) + mando 24VDC + 4 señales PLC en 75 min.' },
-      { id:'d3', t:'Domingo · 2,0 h — Informes Automáticos, Bornas y Puentes', d:'Practica Navegador de bornas (puentes +24V/0V), "Proyecto → Comprobar" y actualizar BOM, Bornes y Mangueras.' },
-      { id:'d4', t:'Lunes · 2,0 h — Simulacro #2 (Fallos) + #3 (AutoCAD)', d:'Practica un layout limpio de armario con XREF, ventilación de variador y arco de apertura de puerta en planta.' },
-      { id:'d5', t:'Martes · 1,0 h — Repaso de Fallos en el móvil y descansar', d:'Saca 20/20 en el test y descansa toda la tarde para ir fresco el miércoles a Paiporta.' }
+      { id:'sab', t:'Sábado · 1 hora — Chuleta + 10 preguntas Test + Práctico 1', d:'Lee 10 min la Chuleta naval, responde 10 preguntas del Test y resuelve el Examen Práctico 1 del cuadro de bombas EPLAN.', tab:'prac', ex:'1', btn:'▶ Abrir Examen Práctico 1' },
+      { id:'dom', t:'Domingo · 1 hora — Práctico 2 (Cazar Fallos) + resto del Test', d:'Haz el Examen Práctico 2 sobre el plano con errores y completa hasta la pregunta 20 del Test.', tab:'prac', ex:'2', btn:'▶ Abrir Examen Práctico 2' },
+      { id:'lun', t:'Lunes · 1 hora — Práctico 3 (Armario/AutoCAD) + Vídeos cortos', d:'Completa el Examen Práctico 3 de placa de montaje y mira 1 o 2 vídeos enlazados de bornas/mangueras.', tab:'prac', ex:'3', btn:'▶ Abrir Examen Práctico 3' },
+      { id:'mar', t:'Martes · 45 min – 1h (Tarde libre) — Dejar Fallos a 0 y descansar', d:'Usa el botón "Fallos" del Test hasta dejarlo en 0 y descansa toda la tarde para llegar fresco al miércoles.', tab:'test', ex:null, btn:'▶ Ir al Test de Repaso' }
     ];
 
-    let st = {
-      cat: 'all', idx: 0, ans: {},
-      mis: JSON.parse(localStorage.getItem('inst_mis') || '[]'),
-      best: parseInt(localStorage.getItem('inst_best') || '0', 10),
-      plan: JSON.parse(localStorage.getItem('inst_plan') || '{}')
+    const EX1 = [
+      { id:'e1_1', q:'1. Mirando el cajetín ("=ACHIQUE +CUADRO_SENTINA"), ¿cómo se identifica el guardamotor de Bomba 1 (IEC 81346)?', opts:['=ACHIQUE+CUADRO_SENTINA-Q1','+ACHIQUE=CUADRO_SENTINA-M1','-CUADRO_SENTINA+ACHIQUE=F1'], ans:0, exp:'"=" Función (=ACHIQUE), "+" Ubicación (+CUADRO_SENTINA) y "-Q1" para protección/maniobra de fuerza.' },
+      { id:'e1_2', q:'2. En la rama de Bomba 2 (11 kW a 400V con variador -U1), ¿qué corriente estimas y qué manguera "-W2" defines?', opts:['6 A → manguera 3x1,5 sin pantalla','21–22 A → manguera apantallada EMC 4G4 con pantalla conectada a PE','55 A → cables sueltos sin manguera'], ans:1, exp:'11 kW × 2 ≈ 22 A. En salida de variador siempre manguera apantallada EMC (4G = 3 fases + PE) y símbolo de pantalla a PE.' },
+      { id:'e1_3', q:'3. En Pág. 2 junto a -K1 sale "/3.2" y en Pág. 3 junto a la bobina sale "/2.1". ¿Cómo se hace en EPLAN?', opts:['Escribiendo textos a mano','Asignando el mismo IME (-K1) a bobina y contactos para que EPLAN cree sola la referencia cruzada','Con líneas de puntos'], ans:1, exp:'Al compartir el mismo IME (-K1) en la estructura, EPLAN enlaza sola la bobina con sus contactos.' },
+      { id:'e1_4', q:'4. En Pág. 3 repartes +24VDC en "-X2:1..6" con un puente peine para que salga en el plano del cuadrista:', opts:['Creas puente en el Navegador de bornas y generas el informe "Plano de bornes"','Lo apuntas en papel aparte','Conectas las boyas directo a la fuente sin bornero'], ans:0, exp:'Los puentes creados en el Navegador de bornas salen dibujados automáticos en el Plano de bornes y suman al BOM.' },
+      { id:'e1_5', q:'5. Últimos 5 minutos de tu hora de examen antes de avisar al responsable técnico:', opts:['Cerrar directamente','Pasar "Proyecto → Comprobar" + "Utilidades → Evaluaciones → Actualizar" (BOM, bornes y cables)','Explotar símbolos a líneas'], ans:1, exp:'Comprobar proyecto + actualizar evaluaciones asegura coherencia 100% entre esquema y listados.' }
+    ];
+
+    const EX2 = [
+      { id:1, txt:'[1] Guardamotor -Q1 (32A) con contacto auxiliar al PLC', err:false, why:'✅ [1] CORRECTO: para 15 kW (~29 A) un guardamotor rango 25-32A con auxiliar al PLC es correcto.' },
+      { id:2, txt:'[2] Inversor K1/K2 SIN contacto NC cruzado de enclavamiento', err:true, why:'❌ ERROR [2]: Sin enclavamiento NC cruzado (y mecánico), si entran K1 y K2 juntos provocan un cortocircuito franco.' },
+      { id:3, txt:'[3] Hilo de fuerza de 1,5 mm² para motor de 15 kW (~29 A)', err:true, why:'❌ ERROR [3]: 1,5 mm² se quemaría con 29 A; requiere mínimo 6 mm² / 10 mm².' },
+      { id:4, txt:'[4] Manguera exterior del motor directa al contactor sin borna -X1', err:true, why:'❌ ERROR [4]: Los cables exteriores deben pasar siempre por su regletero frontera (-X1).' },
+      { id:5, txt:'[5] Magnetotérmico 1P (un polo) en red naval IT aislada', err:true, why:'❌ ERROR [5]: En red IT de barco ambos polos activos están aislados del casco; debe ser omnipolar (2P).' },
+      { id:6, txt:'[6] Secundario de fuente 24VDC sin fusible ni protección secundaria', err:true, why:'❌ ERROR [6]: Hay que proteger siempre el secundario de 24VDC ante cortocircuitos en campo.' },
+      { id:7, txt:'[7] Seta de emergencia -S0 con contactos NC doble canal', err:false, why:'✅ [7] CORRECTO: paro de emergencia siempre con contactos NC de apertura positiva.' },
+      { id:8, txt:'[8] Hilo interno de mando 24VDC en color azul oscuro', err:false, why:'✅ [8] CORRECTO: UNE-EN 60204-1 asigna azul oscuro para mando DC.' }
+    ];
+
+    const EX3 = [
+      { id:'e3_1', q:'1. Mirando el alzado de la placa (izquierda), ¿por qué dejamos ≥75 mm libres arriba y abajo del variador -U1?', opts:['Solo por estética','Para respetar la convección térmica vertical del fabricante y evitar disparos por sobretemperatura','Para pegar cables analógicos al radiador'], ans:1, exp:'Tapar la ventilación vertical del variador con canaletas pegadas provoca sobrecalentamiento en pruebas FAT.' },
+      { id:'e3_2', q:'2. Abajo a la derecha ves "Borna Naranja Ext.". ¿Cuándo obliga UNE-EN 60204-1 a cablear en NARANJA?', opts:['Para tierras','En circuitos alimentados desde otro cuadro exterior que SIGUEN CON TENSIÓN al apagar tu interruptor general','Para alumbrado LED'], ans:1, exp:'El color naranja avisa a cualquier técnico de que ese hilo sigue vivo aunque el cuadro esté en OFF.' },
+      { id:'e3_3', q:'3. En la planta AutoCAD (derecha), sobre el plano del buque "GA_EngineRoom.dwg":', opts:['Lo enlazas como Referencia Externa (XREF) bloqueada y dibujas tu cuadro a 1:1 en capas propias','Borras líneas sobre el archivo original','Escalas el dibujo a ojo'], ans:0, exp:'XREF en modelo 1:1 + escala bloqueada en Layout es el estándar profesional en oficina técnica.' },
+      { id:'e3_4', q:'4. ¿Por qué dibujamos en planta el arco de apertura de puerta (90°) y el pasillo libre de 800 mm?', opts:['Por decoración','Para asegurar que en la cámara de máquinas la puerta abre sin chocar con tuberías/columnas y cumple espacio de mantenimiento','No hace falta'], ans:1, exp:'En salas estrechas de buques dibujar el abatimiento de puerta evita choques graves al montar a bordo.' }
+    ];
+
+    const QS = [
+      { id:1, cat:'eplan', q:'En EPLAN P8 (IEC 81346), en "=BOMBAS+CUADRO1-Q2", ¿qué indica cada signo?', opts:['= Instalación/Función, + Lugar de montaje, - Componente','= Lugar, + Página, - Cable','= Cliente, + Nave, - Borna','= Tensión, + Columna, - Contactor'], ans:0, exp:'"=" es Función/Instalación, "+" el armario (+CUADRO1) y "-" el dispositivo (-Q2, -K1, -X1).' },
+      { id:2, cat:'eplan', q:'¿Qué diferencia hay entre Macro de ventana (.ema) y Macro de página (.emp)?', opts:['Ninguna','La .ema inserta un subcircuito parcial en cualquier hoja; la .emp inserta páginas completas con cajetín','La .ema es solo para AutoCAD','La .ema borra los artículos'], ans:1, exp:'La .ema guarda un bloque funcional reutilizable; la .emp genera hojas enteras.' },
+      { id:3, cat:'eplan', q:'Cambias 2 bornas a última hora en el examen de EPLAN. ¿Qué DOS pasos son obligatorios antes de entregar?', opts:['Exportar a JPG y cerrar','"Proyecto → Comprobar" y "Utilidades → Evaluaciones → Actualizar" (regenerar BOM, bornes y cables)','Reiniciar el PC','Borrar el índice'], ans:1, exp:'Si no actualizas Evaluaciones tras editar, el BOM y el plano de bornes quedan desfasados.' },
+      { id:4, cat:'eplan', q:'¿Cómo proyectas bien en EPLAN una manguera apantallada 4G2,5 entre variador y motor?', opts:['Con un rectángulo gráfico suelto','Con línea de "Definición de cable" (-W), asignando 4G2,5, artículo y pantalla conectada a PE','Sin bornero ni cable','Con flechas sueltas'], ans:1, exp:'La Definición de cable (-W) genera sola la Lista de mangueras e incluye la pantalla EMC.' },
+      { id:5, cat:'eplan', q:'Para repartir +24VDC en 6 bornas contiguas de -X2 y que salga el peine en el plano de bornes:', opts:['Pintas una raya encima a mano','Creas puente de bornas (esquema o Navegador de bornas) para que salga automático en el plano y BOM','Repites el mismo número 6 veces','No se puede en EPLAN'], ans:1, exp:'En el Navegador de bornas seleccionas y creas puente; EPLAN lo dibuja en el informe sola.' },
+      { id:6, cat:'eplan', q:'Debajo de la bobina de -K1 aparece una cruz de contactos con "/2.5". ¿Qué significa?', opts:['Consume 2,5 A','Cable de 2,5 mm²','Sus contactos están en la página 2, columna 5','Tiene 2 abiertos y 5 cerrados'], ans:2, exp:'Referencia cruzada automática "/Página.Columna" donde están sus contactos asociados.' },
+      { id:7, cat:'eplan', q:'En AutoCAD te dan el plano general de un buque (GA.dwg) para situar tu armario sin tocar el dibujo del astillero. ¿Qué usas?', opts:['EXPLODE a todo el barco','Referencia Externa (XREF / REFX) bloqueada y tus capas propias','Captura de pantalla','Escalar el barco en A4'], ans:1, exp:'Con XREF trabajas a escala real 1:1 sin alterar el plano maestro del astillero.' },
+      { id:8, cat:'cuadros', q:'Según UNE-EN 60204-1, ¿de qué color van los hilos que siguen CON TENSIÓN aunque apagues el seccionador general?', opts:['Azul oscuro','Rojo','Naranja','Blanco'], ans:2, exp:'NARANJA = circuitos externos vivos tras apagar el general. Negro=fuerza, Rojo=mando AC, Azul oscuro=24VDC.' },
+      { id:9, cat:'cuadros', q:'Motor trifásico de 11 kW a 400 V (cosφ=0,85, η=0,88). ¿Corriente nominal aprox.?', opts:['6 A','21 – 22 A','48 A','11 A'], ans:1, exp:'Truco mental a 400V: multiplica kW × 2 (11 × 2 = 22 A; exacto 21,2 A).' },
+      { id:10, cat:'cuadros', q:'Arranque Estrella-Triángulo de motor de 30 A: si el relé térmico va debajo de los contactores (en fase), ¿a cuánto se regula?', opts:['30 A','17,3 A (0,58 × In)','10 A','45 A'], ans:1, exp:'Por cada devanado en triángulo circula In / √3 = 0,58 × 30 = 17,3 A.' },
+      { id:11, cat:'cuadros', q:'¿Qué curva magnetotérmica protege mejor el primario de un transformador con fuerte pico de conexión?', opts:['Curva B','Curva Z','Curva D (10–20 In)','Diferencial puro'], ans:2, exp:'La Curva D soporta el pico magnético inicial (inrush) sin disparos falsos.' },
+      { id:12, cat:'cuadros', q:'Al distribuir la placa de montaje con variadores (VFD) y PLC con entradas analógicas:', opts:['Variador pegado al techo','Fuerza y 4-20mA juntos','Respetar ventilación vertical del VFD, separar canaletas potencia/control, pantalla EMC y ~20% reserva','Fuente bajo el PLC'], ans:2, exp:'Ventilación vertical + separación EMC + 20% reserva son las 3 reglas clave.' },
+      { id:13, cat:'cuadros', q:'Sensor inductivo PNP 3 hilos (Marrón, Azul, Negro) hacia entrada digital PLC 24VDC:', opts:['Marrón +24V, Azul 0V, Negro entrada PLC','Marrón 0V, Azul entrada, Negro +24V','Marrón Tierra, Azul Neutro','Los tres juntos'], ans:0, exp:'Estándar IEC: Marrón = +24VDC, Azul = 0VDC, Negro = señal salida PNP.' },
+      { id:14, cat:'cuadros', q:'Letras estándar IEC 81346 correctas en EPLAN:', opts:['-Q protección fuerza, -K contactor/relé, -X bornero, -W manguera, -M motor','-M magnetotérmico, -B borna, -C cable','-P PLC, -V variador, -T tierra','Libre'], ans:0, exp:'Q=fuerza, F=fusibles, K=relés/contactores, U=variadores, X=bornas, W=cables, M=motores.' },
+      { id:15, cat:'naval', q:'⚓ CLAVE INSTEIMED: ¿Por qué en los barcos se usa red IT (Neutro Aislado del casco) con Vigilador de Aislamiento?', opts:['Para gastar menos cable','Porque el mar aísla','Para que el 1.er fallo a masa NO corte la energía ni deje al buque sin gobierno/propulsión; el vigilador avisa con alarma','Porque van a 12V'], ans:2, exp:'Con esquema IT + vigilador Bender mantienes motores y timón operativos al primer defecto mientras da alarma.' },
+      { id:16, cat:'naval', q:'⚓ En una red naval IT aislada, ¿cómo deben ser los magnetotérmicos?', opts:['Unipolares 1P','Omnipolares (2P / 3P), cortando y protegiendo todos los polos activos','Sin protecciones','Solo en neutro'], ans:1, exp:'En redes IT navales (IEC 60092) se protegen y cortan todos los conductores activos (2P o 3P).' },
+      { id:17, cat:'naval', q:'⚓ ¿Qué significan MSB, ESB y OPS en proyectos de Insteimed?', opts:['Sensores','Main Switchboard (Principal), Emergency Switchboard (Emergencia) y Onshore Power Supply (Conexión tierra-buque en puerto)','Marcas de PLC','Bandejas'], ans:1, exp:'MSB = Cuadro Principal; ESB = Emergencia; OPS = conexión eléctrica en puerto para apagar motores auxiliares.' },
+      { id:18, cat:'naval', q:'⚓ ¿Qué exigen IEC 60092 y sociedades como Lloyds o RINA a los cables de un barco?', opts:['Ser de PVC barato','Ser libres de halógenos, baja emisión de humos y no propagadores de incendio (LSZH / HF)','Ser rígidos de aluminio','Ir desnudos'], ans:1, exp:'En un incendio a bordo el PVC suelta humo tóxico y ácido; en naval todo cable es libre de halógenos (HF / LSZH).' },
+      { id:19, cat:'naval', q:'⚓ Atención al cajetín: Muchos buques internacionales trabajan en fuerza a...', opts:['440V / 60 Hz','15.000V','5V USB','380V / 25 Hz'], ans:0, exp:'Muchos buques y superyates van a 440V 60 Hz. Mirarlo en el cajetín demuestra mucho oficio.' },
+      { id:20, cat:'eplan', q:'En una manguera eléctrica, ¿qué diferencia hay entre "4G2,5" y "4x2,5"?', opts:['Ninguna','"4G2,5" incluye hilo Amarillo-Verde de tierra; "4x2,5" son 4 hilos SIN Amarillo-Verde','4G lleva antena','4x2,5 son 4 cables'], ans:1, exp:'"G" indica con conductor Amarillo-Verde; "x" indica sin Amarillo-Verde.' }
+    ];
+
+    const st = {
+      cat: 'all', idx: 0,
+      ans: sGet('im3_ans', {}),
+      mis: sGet('im3_mis', []),
+      plan: sGet('im3_plan4', {}),
+      prac: sGet('im3_prac', {}),
+      e1: sGet('im3_e1', {}),
+      e2: sGet('im3_e2', {}),
+      e3: sGet('im3_e3', {}),
+      tmSec: 3600, tmId: null
     };
+
+    function openTab(k) {
+      ['plan','prac','test','chul'].forEach(x => document.getElementById('sec-' + x).classList.toggle('hidden', x !== k));
+      document.querySelectorAll('.tab-b').forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === k));
+    }
+    function openEx(n) {
+      ['1','2','3'].forEach(x => document.getElementById('ex-' + x).classList.toggle('hidden', x !== String(n)));
+      document.querySelectorAll('.ex-sw').forEach(t => t.classList.toggle('active', t.getAttribute('data-ex') === String(n)));
+    }
+
+    function syncTop() {
+      const pDone = DAYS.filter(d => st.plan[d.id]).length;
+      const qOk = QS.filter(q => st.ans[q.id] === q.ans).length;
+      const prOk = ['ex1','ex2','ex3'].filter(k => st.prac[k]).length;
+
+      document.getElementById('st-plan').textContent = `${pDone}/4`;
+      document.getElementById('st-best').textContent = `${qOk}/20`;
+      document.getElementById('st-prac').textContent = `${prOk}/3`;
+      document.getElementById('m-cnt').textContent = st.mis.length;
+
+      document.getElementById('bg-e1').textContent = st.prac.ex1 ? '✅' : '';
+      document.getElementById('bg-e2').textContent = st.prac.ex2 ? '✅' : '';
+      document.getElementById('bg-e3').textContent = st.prac.ex3 ? '✅' : '';
+
+      const pct = Math.round((pDone / 4) * 30 + (prOk / 3) * 35 + (qOk / 20) * 35);
+      document.getElementById('g-pct').textContent = pct + '%';
+      document.getElementById('g-fill').style.width = Math.max(2, pct) + '%';
+    }
+
+    function drawPlan() {
+      const box = document.getElementById('plan-view');
+      box.innerHTML = '';
+      DAYS.forEach(d => {
+        const dn = !!st.plan[d.id];
+        const card = document.createElement('div');
+        card.className = 'day-card' + (dn ? ' done' : '');
+
+        const top = document.createElement('div');
+        top.className = 'day-top';
+        top.innerHTML = `<input type="checkbox" ${dn?'checked':''} /><div><strong style="font-size:14px;${dn?'text-decoration:line-through':''}">${d.t}</strong><p style="margin:3px 0 8px;font-size:13px;">${d.d}</p></div>`;
+        top.addEventListener('click', () => {
+          st.plan[d.id] = !st.plan[d.id];
+          sSet('im3_plan4', st.plan);
+          syncTop(); drawPlan();
+        });
+
+        const jb = document.createElement('button');
+        jb.type = 'button';
+        jb.className = 'btn pri';
+        jb.style.cssText = 'width:100%;padding:8px 12px;font-size:12.5px;';
+        jb.textContent = d.btn;
+        jb.addEventListener('click', () => {
+          openTab(d.tab);
+          if (d.ex) openEx(d.ex);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        card.appendChild(top);
+        card.appendChild(jb);
+        box.appendChild(card);
+      });
+    }
+
+    function drawExMulti(arr, boxId, map, skey, graded) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      arr.forEach(it => {
+        const blk = document.createElement('div');
+        blk.className = 'ex-block';
+        const qEl = document.createElement('div');
+        qEl.style.cssText = 'font-weight:700;font-size:13.5px;margin-bottom:8px;';
+        qEl.textContent = it.q;
+        blk.appendChild(qEl);
+
+        it.opts.forEach((op, i) => {
+          const pk = map[it.id] === i;
+          const b = document.createElement('button');
+          b.type = 'button';
+          let cls = 'opt';
+          if (!graded && pk) cls += ' sel';
+          if (graded) {
+            if (i === it.ans) cls += ' correct';
+            else if (pk) cls += ' wrong';
+          }
+          b.className = cls;
+          b.innerHTML = `<span class="opt-let">${String.fromCharCode(65+i)}</span><span>${op}</span>`;
+          b.addEventListener('click', () => {
+            map[it.id] = i; sSet(skey, map);
+            drawExMulti(arr, boxId, map, skey, false);
+          });
+          blk.appendChild(b);
+        });
+
+        if (graded) {
+          const ex = document.createElement('div');
+          ex.className = 'exp-box';
+          ex.innerHTML = `<strong>${map[it.id]===it.ans?'✅ Bien:':'💡 Corrección:'}</strong> ${it.exp}`;
+          blk.appendChild(ex);
+        }
+        box.appendChild(blk);
+      });
+    }
+
+    function drawEx2(graded) {
+      const box = document.getElementById('ex2-box');
+      box.innerHTML = '';
+      EX2.forEach(it => {
+        const ck = !!st.e2[it.id];
+        const b = document.createElement('button');
+        b.type = 'button';
+        let cls = 'opt';
+        if (!graded && ck) cls += ' sel';
+        if (graded) {
+          if (it.err && ck) cls += ' correct';
+          else if (it.err && !ck) cls += ' missed';
+          else if (!it.err && ck) cls += ' wrong';
+        }
+        b.className = cls;
+        b.innerHTML = `<span class="opt-let">${ck?'✓':' '}</span><span>${it.txt}</span>`;
+        b.addEventListener('click', () => {
+          st.e2[it.id] = !st.e2[it.id]; sSet('im3_e2', st.e2);
+          drawEx2(false);
+        });
+        box.appendChild(b);
+      });
+    }
 
     function listQs() {
       if (st.cat === 'all') return QS;
@@ -333,50 +681,13 @@
       return QS.filter(x => x.cat === st.cat);
     }
 
-    function syncTop() {
-      const dn = Object.values(st.plan).filter(Boolean).length;
-      document.getElementById('st-plan').textContent = dn + ' / 5 días';
-      document.getElementById('st-best').textContent = st.best > 0 ? st.best + ' / 20' : '— / 20';
-      document.getElementById('m-cnt').textContent = st.mis.length;
-    }
-
-    function goTab(k) {
-      ['test','prac','plan','chul'].forEach(x => {
-        document.getElementById('sec-' + x).classList.toggle('hidden', x !== k);
-        document.getElementById('tb-' + x).classList.toggle('active', x === k);
-      });
-    }
-
-    function setCat(c) {
-      st.cat = c; st.idx = 0;
-      ['all','eplan','cuadros','naval','mistakes'].forEach(x => {
-        document.getElementById('pl-' + x).classList.toggle('active', x === c);
-      });
-      drawQ();
-    }
-
-    function resetAll() { st.ans = {}; st.idx = 0; drawQ(); }
-
-    function pick(id, i) {
-      if (st.ans[id] !== undefined) return;
-      st.ans[id] = i;
-      const q = QS.find(x => x.id === id);
-      if (i !== q.ans) { if (!st.mis.includes(id)) st.mis.push(id); }
-      else { st.mis = st.mis.filter(x => x !== id); }
-      localStorage.setItem('inst_mis', JSON.stringify(st.mis));
-      if (Object.keys(st.ans).length === QS.length) {
-        const sc = QS.filter(x => st.ans[x.id] === x.ans).length;
-        if (sc > st.best) { st.best = sc; localStorage.setItem('inst_best', String(sc)); }
-      }
-      syncTop(); drawQ();
-    }
-
     function drawQ() {
       const arr = listQs();
       const box = document.getElementById('q-view');
+      box.innerHTML = '';
       if (!arr.length) {
         document.getElementById('p-fill').style.width = '100%';
-        box.innerHTML = '<div style="text-align:center;padding:22px 8px;"><h3>🎉 ¡Cero fallos pendientes!</h3><p>Selecciona otra categoría arriba para seguir practicando.</p></div>';
+        box.innerHTML = '<div style="text-align:center;padding:22px 8px;"><h3>🎉 ¡Cero fallos pendientes!</h3><p>Elige otra categoría arriba para seguir practicando.</p></div>';
         return;
       }
       if (st.idx >= arr.length) st.idx = arr.length - 1;
@@ -386,43 +697,121 @@
       const okCnt = arr.filter(x => st.ans[x.id] === x.ans).length;
       document.getElementById('p-fill').style.width = Math.max(5, Math.round(((st.idx + 1) / arr.length) * 100)) + '%';
 
-      const opts = q.opts.map((o, i) => {
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = `<span>Pregunta <strong>${st.idx + 1}/${arr.length}</strong></span><span>Aciertos: <strong>${okCnt}/${ansCnt}</strong></span>`;
+      box.appendChild(meta);
+
+      const qt = document.createElement('div');
+      qt.className = 'q-title';
+      qt.textContent = q.q;
+      box.appendChild(qt);
+
+      q.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
         let cls = 'opt';
-        let letTxt = String.fromCharCode(65 + i);
+        let lt = String.fromCharCode(65 + i);
         if (ch !== undefined) {
-          if (i === q.ans) { cls += ' correct'; letTxt = '✓'; }
-          else if (i === ch) { cls += ' wrong'; letTxt = '✗'; }
+          if (i === q.ans) { cls += ' correct'; lt = '✓'; }
+          else if (i === ch) { cls += ' wrong'; lt = '✗'; }
         }
-        return `<button class="${cls}" onclick="pick(${q.id},${i})" ${ch!==undefined?'disabled':''}><span class="opt-let">${letTxt}</span><span>${o}</span></button>`;
-      }).join('');
+        b.className = cls;
+        b.innerHTML = `<span class="opt-let">${lt}</span><span>${o}</span>`;
+        if (ch === undefined) {
+          b.addEventListener('click', () => {
+            st.ans[q.id] = i; sSet('im3_ans', st.ans);
+            if (i !== q.ans) { if (!st.mis.includes(q.id)) st.mis.push(q.id); }
+            else { st.mis = st.mis.filter(x => x !== q.id); }
+            sSet('im3_mis', st.mis);
+            syncTop(); drawQ();
+          });
+        }
+        box.appendChild(b);
+      });
 
-      const exp = ch !== undefined ? `<div class="exp-box"><strong>${ch===q.ans?'✅ ¡Exacto!':'💡 Clave para el miércoles:'}</strong><br>${q.exp}</div>` : '';
+      if (ch !== undefined) {
+        const ex = document.createElement('div');
+        ex.className = 'exp-box';
+        ex.innerHTML = `<strong>${ch===q.ans?'✅ ¡Exacto!':'💡 Clave para el miércoles:'}</strong><br>${q.exp}`;
+        box.appendChild(ex);
+      }
 
-      box.innerHTML = `
-        <div class="q-meta"><span>Pregunta <strong>${st.idx + 1}/${arr.length}</strong></span><span>Aciertos: <strong>${okCnt}/${ansCnt}</strong></span></div>
-        <div class="q-title">${q.q}</div>
-        ${opts}
-        ${exp}
-        <div class="nav-row">
-          <button class="btn" onclick="st.idx--;drawQ()" ${st.idx===0?'disabled':''}>← Anterior</button>
-          <button class="btn pri" onclick="st.idx++;drawQ()" ${st.idx===arr.length-1?'disabled':''}>Siguiente →</button>
-        </div>`;
+      const nav = document.createElement('div');
+      nav.className = 'nav-row';
+      const pb = document.createElement('button');
+      pb.type = 'button'; pb.className = 'btn'; pb.style.flex='1'; pb.disabled = st.idx === 0; pb.textContent = '← Anterior';
+      pb.addEventListener('click', () => { if (st.idx > 0) { st.idx--; drawQ(); } });
+      const nb = document.createElement('button');
+      nb.type = 'button'; nb.className = 'btn pri'; nb.style.flex='1'; nb.disabled = st.idx === arr.length - 1; nb.textContent = 'Siguiente →';
+      nb.addEventListener('click', () => { if (st.idx < arr.length - 1) { st.idx++; drawQ(); } });
+      nav.appendChild(pb); nav.appendChild(nb);
+      box.appendChild(nav);
     }
 
-    function togDay(id) {
-      st.plan[id] = !st.plan[id];
-      localStorage.setItem('inst_plan', JSON.stringify(st.plan));
-      syncTop(); drawPlan();
-    }
+    // Stopwatch 60:00
+    function fmtT(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+    document.getElementById('tm-go').addEventListener('click', (e) => {
+      if (st.tmId) { clearInterval(st.tmId); st.tmId = null; e.target.textContent = 'Reanudar'; }
+      else {
+        e.target.textContent = 'Pausar';
+        st.tmId = setInterval(() => {
+          if (st.tmSec > 0) { st.tmSec--; document.getElementById('tm-txt').textContent = fmtT(st.tmSec); }
+          else { clearInterval(st.tmId); st.tmId = null; }
+        }, 1000);
+      }
+    });
+    document.getElementById('tm-rst').addEventListener('click', () => {
+      if (st.tmId) { clearInterval(st.tmId); st.tmId = null; }
+      st.tmSec = 3600; document.getElementById('tm-txt').textContent = '60:00';
+      document.getElementById('tm-go').textContent = 'Iniciar';
+    });
 
-    function drawPlan() {
-      document.getElementById('plan-view').innerHTML = DAYS.map(d => {
-        const dn = !!st.plan[d.id];
-        return `<div class="day-row ${dn?'done':''}" onclick="togDay('${d.id}')"><input type="checkbox" ${dn?'checked':''} /><div><strong style="font-size:14px;${dn?'text-decoration:line-through':''}">${d.t}</strong><p style="margin:3px 0 0;font-size:13px;">${d.d}</p></div></div>`;
-      }).join('');
-    }
+    document.querySelectorAll('.tab-b').forEach(b => b.addEventListener('click', () => openTab(b.getAttribute('data-tab'))));
+    document.querySelectorAll('.ex-sw').forEach(b => b.addEventListener('click', () => openEx(b.getAttribute('data-ex'))));
+    document.querySelectorAll('.cat-sw').forEach(b => {
+      b.addEventListener('click', () => {
+        st.cat = b.getAttribute('data-cat'); st.idx = 0;
+        document.querySelectorAll('.cat-sw').forEach(t => t.classList.toggle('active', t.getAttribute('data-cat') === st.cat));
+        drawQ();
+      });
+    });
 
-    syncTop(); drawQ(); drawPlan();
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      st.ans = {}; sSet('im3_ans', {}); st.idx = 0; syncTop(); drawQ();
+    });
+
+    document.getElementById('btn-ex1').addEventListener('click', () => {
+      drawExMulti(EX1, 'ex1-box', st.e1, 'im3_e1', true);
+      const h = EX1.filter(x => st.e1[x.id] === x.ans).length;
+      document.getElementById('res-ex1').textContent = `Nota: ${h}/5 ${h>=4?'✅ ¡Examen 1 Superado!':'— Revisa las correcciones'}`;
+      if (h >= 4) { st.prac.ex1 = true; sSet('im3_prac', st.prac); syncTop(); }
+    });
+
+    document.getElementById('btn-ex2').addEventListener('click', () => {
+      drawEx2(true);
+      const h = EX2.filter(x => x.err && st.e2[x.id]).length;
+      const fp = EX2.filter(x => !x.err && st.e2[x.id]).length;
+      document.getElementById('res-ex2').textContent = `Errores detectados: ${h}/5 · Falsas alarmas: ${fp}`;
+      const fb = document.getElementById('fb-ex2');
+      fb.classList.remove('hidden');
+      fb.innerHTML = '<strong>Solución detallada de los 8 puntos:</strong><br>' + EX2.map(x => `<div style="margin-top:5px;">${x.why}</div>`).join('');
+      if (h >= 4 && fp === 0) { st.prac.ex2 = true; sSet('im3_prac', st.prac); syncTop(); }
+    });
+
+    document.getElementById('btn-ex3').addEventListener('click', () => {
+      drawExMulti(EX3, 'ex3-box', st.e3, 'im3_e3', true);
+      const h = EX3.filter(x => st.e3[x.id] === x.ans).length;
+      document.getElementById('res-ex3').textContent = `Nota: ${h}/4 ${h>=3?'✅ ¡Examen 3 Superado!':'— Revisa las correcciones'}`;
+      if (h >= 3) { st.prac.ex3 = true; sSet('im3_prac', st.prac); syncTop(); }
+    });
+
+    syncTop();
+    drawPlan();
+    drawExMulti(EX1, 'ex1-box', st.e1, 'im3_e1', false);
+    drawEx2(false);
+    drawExMulti(EX3, 'ex3-box', st.e3, 'im3_e3', false);
+    drawQ();
   </script>
 </body>
 </html>
