@@ -8,10 +8,12 @@ __pycache__/
 */.ipynb_checkpoints/*
 
 # Virtual environments
+.venv/
 venv/
 .env/
 env/
 ENV/
+.vscode/
 
 # OS generated files
 .DS_Store
