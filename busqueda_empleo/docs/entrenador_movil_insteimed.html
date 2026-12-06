@@ -258,139 +258,856 @@
     ];
 
     const ALL_Q = [
-      { id:1, b:'b1', q:'1. Tienes una resistencia calefactora monofásica de 2.300 W a 230 V (cosφ = 1). ¿Qué corriente Ib consume y qué magnetotérmico y cable eliges?', opts:['Consume 10 A → al ser continua 100%, eliges Magnetotérmico de 16 A Curva B/C y cable de 2,5 mm² (Iz ~24 A)','Consume 23 A → Magnetotérmico de 10 A y cable de 1 mm²','Consume 4,5 A → Magnetotérmico de 6 A','Consume 100 A → Cable de 35 mm²'], ans:0, exp:'I = 2.300 / 230 = 10 A. En carga continua subes a In = 16 A y cable de 2,5 mm² (cumpliendo 10 A ≤ 16 A ≤ 24 A).' },
-      { id:2, b:'b1', q:'2. ¿Cuál de estas combinaciones VIOLA la regla Ib ≤ In ≤ Iz y quemaría el cable sin saltar el automático?', opts:['Ib = 12 A · Magnetotérmico 16 A · Cable 2,5 mm² (Iz = 24 A)','Ib = 18 A · Magnetotérmico 25 A · Cable 1,5 mm² (soporta solo Iz = 16 A)','Ib = 20 A · Magnetotérmico 25 A · Cable 4 mm² (Iz = 32 A)','Ib = 27 A · Magnetotérmico 32 A · Cable 6 mm² (Iz = 41 A)'], ans:1, exp:'Con cable de 1,5 mm² (aguanta 16 A) bajo un PIA de 25 A, a 22 A el cable arde sin que el automático de 25 A salte.' },
-      { id:3, b:'b1', q:'3. ¿Qué corriente nominal consume un motor trifásico de 7,5 kW a 3×400 V (cosφ = 0,85, η = 0,88)?', opts:['7,5 A','Unos 14,5 – 15 A (atajo rápido: 7,5 × 2 = 15 A)','32,6 A','3,8 A'], ans:1, exp:'Exacto: I = 7.500 / (1,732 × 400 × 0,85 × 0,88) = 14,48 A. El atajo kW × 2 lo clava al instante.' },
-      { id:4, b:'b1', q:'4. Si ese MISMO motor de 7,5 kW se conecta en un barco a 3×440 V · 60 Hz, ¿qué ocurre con los amperios?', opts:['Suben al doble (30 A)','Bajan un ~10% a unos 13,1 A (a más tensión, menos corriente para dar la misma potencia)','Consume 0 A','Se multiplican por 60'], ans:1, exp:'I = 7.500 / (1,732 × 440 × 0,85 × 0,88) = 13,16 A (atajo naval 440V: kW × 1,8).' },
-      { id:5, b:'b1', q:'5. A 24V DC alimentas a la vez una electroválvula de 48 W y una baliza de 12 W. ¿Cuántos amperios suman?', opts:['0,25 A','2,5 A (60 W totales / 24 V = 2,5 A)','60 A','12 A'], ans:1, exp:'En continua DC es directo: I = P / V = (48 + 12) / 24 = 2,5 A → proteges con PIA/fusible DC de 4 A.' },
-      { id:6, b:'b1', q:'6. Un subcuadro trifásico tiene un consumo calculado Ib = 27 A. ¿Qué magnetotérmico comercial (In) y sección mínima de cobre eliges?', opts:['PIA 25 A y cable 2,5 mm²','PIA 32 A (siguiente calibre comercial sobre 27 A) y manguera de 6 mm² (soporta ~40 A > 32 A)','PIA 28 A y cable 1,5 mm²','PIA 100 A y cable 4 mm²'], ans:1, exp:'Sobre 27 A el siguiente escalón comercial es 32 A, y para 32 A la sección segura es 6 mm².' },
-      { id:7, b:'b1', q:'7. Quieres proteger con 6 A una CPU de PLC y tarjetas electrónicas sensibles. ¿Qué curva corta más rápido ante un corto?', opts:['Curva D (60–120 A)','Curva Z (disparo magnético 2–3×In = 12–18 A) o Curva B','Curva MA','Seccionador sin fusibles'], ans:1, exp:'La Curva Z (2–3 In) está diseñada específicamente para electrónica sensible y circuitos de PLC.' },
-      { id:8, b:'b1', q:'8. Un transformador 400V/230V de 1.000 VA protegido en primario con 4 A Curva C hace saltar el automático al energizar en vacío. ¿Cómo lo solucionas?', opts:['Tirando el transformador','Cambiando a 4 A Curva D (10–20×In) para soportar el pico magnético inicial (inrush) sin perder la protección térmica de 4 A','Bajando a Curva Z','Quitando tierra'], ans:1, exp:'El pico magnetizante inicial de un trafo ronda 12–15×In durante milisegundos: por eso en primarios de trafo se usa Curva D.' },
-      { id:9, b:'b1', q:'9. Calcula la corriente de PRIMARIO (400V) y de SECUNDARIO (24V) de un transformador monofásico de 630 VA:', opts:['Primario = 630 A · Secundario = 630 A','Primario = 630/400 = 1,58 A · Secundario = 630/24 = 26,25 A','Primario = 26,25 A · Secundario = 1,58 A','Ambos 10 A'], ans:1, exp:'Arriba a 400V pasan solo 1,58 A (cable 1,5 mm²), pero abajo a 24V salen 26,25 A (¡necesita protección de 25/32A y cable de 4 o 6 mm²!).' },
-      { id:10, b:'b1', q:'10. ¿Qué pasa con los amperios que aguanta una manguera (Iz) si va agrupada con otros 8 cables en una cámara de máquinas a 45 °C?', opts:['Aguanta más corriente','Baja su Iz (en barcos siempre se diseña a 45 °C ambiente + factor de agrupamiento), obligando a menudo a subir un escalón de sección','No cambia nada','Puedes poner hilo más fino'], ans:1, exp:'En normativa naval IEC 60092 la temperatura ambiente base de cálculo es 45 °C: siempre reduce la Iz respecto a un cable suelto a 25 °C.' },
-      { id:11, b:'b1', q:'11. Compresor trifásico de 22 kW a 3×400 V (cosφ=0,86, η=0,91). ¿Corriente Ib y sección orientativa?', opts:['Ib ≈ 40,5 A → protección 50 A (o guardamotor ajustado a 41A) y cable de 10 mm² (o 16 mm²)','Ib ≈ 12 A → 1,5 mm²','Ib ≈ 110 A → 70 mm²','Ib ≈ 22 A → 2,5 mm²'], ans:0, exp:'22 kW a 400V son ~40,6 A → escalón 50 A (o guardamotor 37-50A) y sección 10 / 16 mm².' },
-      { id:12, b:'b1', q:'12. ¿Cuál de estos NO existe como calibre comercial estándar de magnetotérmico fijo?', opts:['16 A','25 A','28 A','40 A'], ans:2, exp:'Serie comercial estándar: 6 · 10 · 16 · 20 · 25 · 32 · 40 · 50 · 63 · 80 · 100 · 125 A.' },
-      { id:13, b:'b1', q:'13. ¿Cuál de estas NO es una sección comercial europea normalizada en mm²?', opts:['4 mm²','6 mm²','8 mm²','10 mm²'], ans:2, exp:'De 6 mm² se salta directamente a 10 mm² (1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 · 35 · 50 mm²).' },
-      { id:14, b:'b1', q:'14. Cuadro con Bomba A (12 A), Bomba B (12 A), Servicios (6 A) y una Bomba C de reserva enclavada (12 A, nunca entra a la vez que A+B). ¿Cómo dimensionas el general (+20% reserva)?', opts:['42×2 = 84 A → 125 A','Simultáneo real = 12 + 12 + 6 = 30 A → +20% reserva = 36 A → General de 40 A (o 63 A)','General de 16 A','General de 10 A'], ans:1, exp:'Aplicar simultaneidad real (descontando reserva enclavada) + 20% de margen futuro es el cálculo exacto de cabecera.' },
-      { id:15, b:'b1', q:'15. Diferencia entre "Interruptor Magnetotérmico" e "Interruptor Seccionador en carga":', opts:['Son idénticos','El Seccionador solo abre/cierra a mano para aislar el cuadro pero NO dispara solo ante sobrecarga ni cortocircuito; el Magnetotérmico sí dispara automáticamente','El seccionador dispara antes','El magnetotérmico no tiene palanca'], ans:1, exp:'Nunca pongas un simple seccionador sin protección aguas arriba o abajo creyendo que va a saltar ante un corto.' },
-
-      { id:16, b:'b2', q:'1. Motor trifásico 5,5 kW a 400 V (In = 11,2 A) en arranque directo. Elige los 3 componentes exactos:', opts:['Guardamotor 9–14 A (ajustado a 11,2 A) + Contactor 12 A (AC-3) + Manguera 4G2,5 mm²','PIA fijo 10 A + Contactor 6 A + Hilo 0,75 mm²','Guardamotor 24–32 A + Contactor 9 A + 1,5 mm²','Diferencial puro + Contactor 12 A'], ans:0, exp:'Guardamotor cuyo rango abrace 11,2 A (9–14 A) + Contactor AC-3 ≥ 11,2 A (12 A) + Manguera 4G2,5 mm².' },
-      { id:17, b:'b2', q:'2. ¿Cuándo usas "Disyuntor solo magnético MA (o fusibles aM) + Contactor + Relé Térmico" en vez de guardamotor todo-en-uno?', opts:['Nunca','Cuando quieres que una sobrecarga abra por maniobra la bobina del contactor (permitiendo rearme remoto/señalización separada) sin caer la maneta mecánica de fuerza','En juguetes','Para poner 2 térmicos repetidos'], ans:1, exp:'Con fusible aM / magnético MA + contactor + térmico separas el corte de cortocircuito del corte por sobrecarga.' },
-      { id:18, b:'b2', q:'3. ESTRELLA-TRIÁNGULO completo para motor 22 kW / 400V (In = 40 A). Elige Contactores Línea (KM1), Triángulo (KM3), Estrella (KM2) y ajuste del Térmico debajo de KM1:', opts:['Todos de 40 A','KM1 y KM3 (0,58×40 = 23,2A) → 25 A AC-3; KM2 Estrella (0,33×40 = 13,2A) → 18 A AC-3; Relé Térmico ajustado a 23,2 A','KM1=9A, KM2=50A','Solo lleva 1 contactor'], ans:1, exp:'Línea y Triángulo = 58% In (23,2A → 25A); Estrella = 33% In (13,2A → 18A); Térmico en fase = 23,2 A.' },
-      { id:19, b:'b2', q:'4. Para hacer ese Estrella-Triángulo en una red de 3×400 V, ¿qué placa DEBE llevar el motor?', opts:['230 / 400 V','400 / 690 V (porque en Triángulo recibe los 400 V directos en cada bobina)','12 / 24 V','110 / 220 V'], ans:1, exp:'La primera tensión de la placa indica Triángulo (Δ): en red de 400 V exige motor 400/690 V.' },
-      { id:20, b:'b2', q:'5. Y si en ese Estrella-Triángulo (motor 40 A) pusieras el relé térmico ARRIBA en la línea general antes de bifurcarse a KM1 y KM3, ¿a cuánto se regula?', opts:['A 23,2 A','A 40 A (100% In), porque arriba en línea pasa la corriente total','A 13,2 A','A 0 A'], ans:1, exp:'Arriba pasa el 100% de In (40 A); debajo de la bifurcación pasa In/√3 (23,2 A).' },
-      { id:21, b:'b2', q:'6. Alimentas un Variador de Frecuencia trifásico (VFD) de 11 kW. ¿Qué diferencial y precauciones aplicas si la red lleva diferencial?', opts:['Diferencial doméstico 30mA Tipo AC (saltará en falso y se cegará)','Diferencial Tipo B (industria 300 mA selectivo/superinmunizado), manguera apantallada a motor y no cortar con contactor la salida en marcha sin cortar antes STO','Usar cable sin tierra','Cortar neutro solo'], ans:1, exp:'Variadores trifásicos generan fugas DC lisas → exigen Diferencial Tipo B (y en barcos IT llevan vigilador Bender).' },
-      { id:22, b:'b2', q:'7. ¿Para qué sirve la entrada "STO" (Safe Torque Off, doble canal 24VDC) de un variador?', opts:['Para WiFi','Para bloquear de forma segura certificada (SIL3/PLe) el par del motor desde la seta/relé de seguridad sin necesitar contactores gordos de corte en fuerza','Para cargar baterías','Para medir temperatura'], ans:1, exp:'El STO ahorra espacio, dinero y desgaste mecánico de contactores en paradas de emergencia.' },
-      { id:23, b:'b2', q:'8. Consumo en 24VDC: PLC (1,2A) + HMI (0,9A) + Router (0,4A) + Sensores (0,4A) + 8 bobinas de 4W simultáneas (8×4/24 = 1,35A). ¿Qué fuente eliges?', opts:['Suma = 4,25 A → con +30% margen (5,5A), eliges fuente comercial de 24VDC / 10 A (240 W)','Fuente de 2 A','Fuente de 12VDC','Sin fuente'], ans:0, exp:'De los calibres estándar (2,5A · 5A · 10A · 20A), con 4,25 A reales la de 5 A iría al límite; eliges 10 A.' },
-      { id:24, b:'b2', q:'9. ¿Por qué a la salida de una fuente conmutada 24VDC/10A es mejor un protector electrónico selectivo multicanal que varios magnetotérmicos C6?', opts:['Porque ante un corto lejano la fuente limita a ~12 A y un C6 (necesita 30–60 A para disparo magnético) no salta instantáneo, cayendo a 0V el PLC entero','Por el color','Porque 24V explota','Son iguales'], ans:0, exp:'Los módulos electrónicos 24VDC cortan solo la rama en corto en milisegundos manteniendo los 24V intactos en el PLC.' },
-      { id:25, b:'b2', q:'10. Para proteger contra cortocircuitos un motor de 15 A que ya lleva contactor + relé térmico, ¿qué cartucho fusible eliges?', opts:['16 A gG','16 A aM (acompañamiento de Motor: soporta el arranque sin fundirse)','2 A gG','Alambre'], ans:1, exp:'Motor con relé térmico = Fusible "aM". Línea general sin térmico = Fusible "gG".' },
-      { id:26, b:'b2', q:'11. ¿Cuándo conviene elegir un Arrancador Suave (Softstarter) en vez de un Variador de Frecuencia (VFD)?', opts:['Cuando solo necesitas suavizar el pico de arranque/parada de una bomba o ventilador que luego gira siempre al 100% de velocidad fija (más barato, compacto y menos calor)','Cuando necesitas regular velocidad al 40% todo el día','Son iguales','En continua'], ans:0, exp:'El Softstarter hace bypass tras arrancar, disipando muchísimo menos calor dentro del armario que un VFD.' },
-      { id:27, b:'b2', q:'12. Pides un contactor de 65 A para un motor de 400V, pero tu maniobra de PLC es a 24V DC. ¿De qué tensión pides la bobina A1-A2?', opts:['400V AC','24V DC (con diodo/supresor integrado)','230V AC','Sin bobina'], ans:1, exp:'Los polos L1-L2-L3 aguantan hasta 690V AC, pero la referencia de bobina A1-A2 debe coincidir siempre con tu tensión de mando (24VDC).' },
-      { id:28, b:'b2', q:'13. Ese contactor grande de 65A pide 1 A (24W) al cerrar su bobina 24VDC, y la salida transistor de tu PLC da máx. 0,5 A. ¿Cómo lo proyectas?', opts:['Intercalando un relé interfaz auxiliar (consume 0,015 A del PLC y su contacto ataca la bobina de 1 A del contactor)','Directo quemando la tarjeta PLC','A 400V','Sin cable'], ans:0, exp:'Contactores grandes o electroválvulas de >0,5 A siempre se comandan mediante relé interfaz.' },
-      { id:29, b:'b2', q:'14. En cualquier relé térmico, ¿qué diferencia hay entre bornes "95-96" y "97-98"?', opts:['95-96 es NC (abre al disparar) y 97-98 es NO (cierra para piloto/alarma de fallo)','Son bornes de 400V','Ambos son abiertos','Antena'], ans:0, exp:'Estándar mundial en relés térmicos: 95-96 (NC) y 97-98 (NO).' },
-      { id:30, b:'b2', q:'15. En contactos auxiliares (EN 50005), ¿cómo distingues de un vistazo "13-14" de "21-22"?', opts:['Terminados en ".3-.4" (13-14, 43-44) son Abiertos NO; terminados en ".1-.2" (21-22, 31-32) son Cerrados NC','Por el tamaño','Ambos son cerrados','Son fusibles'], ans:0, exp:'Segunda cifra: 1-2 = NC (cerrado), 3-4 = NO (abierto). ¡Infalible!' },
-
-      { id:31, b:'b3', q:'1. Motor 400V (20 A) a 140 metros en proa: con 4 mm² aguanta por amperios pero la caída de tensión sale 6,5% (>5% máx.). ¿Qué haces?', opts:['Subir el generador a 500V','Subir la manguera a 6 mm² (o 10 mm²) para bajar la caída de tensión por debajo del 5% (<20 V)','Subir el magnetotérmico a 63A','Poner fusible pequeño'], ans:1, exp:'Siempre manda la sección MÁS GRANDE entre el cálculo térmico (Iz) y el cálculo por caída de tensión (ΔU).' },
-      { id:32, b:'b3', q:'2. ¿Cuántos Voltios máximos puede caer la tensión en Alumbrado 230V (3%) y en Fuerza 400V (5%)?', opts:['Máx. 6,9 V en 230V (3%) · Máx. 20 V en 400V (5%)','50 V en ambos','0,5 V','Sin límite'], ans:0, exp:'230 × 0,03 = 6,9 V; 400 × 0,05 = 20 V.' },
-      { id:33, b:'b3', q:'3. Tiras 90 metros de hilo 0,75 mm² a 24V DC para una electroválvula de 2 A y no llega a abrir (llegan 17V). ¿Por qué sufre tanto 24V DC con la distancia?', opts:['Porque perder 6-7V sobre solo 24V es perder casi el 30% de tensión (y cuenta ida+vuelta 2×L); hay que subir sección o poner relé local','Porque DC no pasa de 10m','Falta pintura','El cobre bloquea DC'], ans:0, exp:'En 24VDC cualquier caída de 4 o 5 voltios representa un porcentaje enorme.' },
-      { id:34, b:'b3', q:'4. En barras de un Cuadro Principal (MSB) con 32 kA de corriente de cortocircuito prevista, ¿sirve un PIA doméstico de 6 kA para una salida de 40 A?', opts:['Sí, vale igual','NO, reventaría ante un corto; necesitas interruptor MCCB / industrial con poder de corte Icu ≥ 36 kA o 50 kA','Un diferencial puro','Sin protección'], ans:1, exp:'En embarrados principales MSB siempre debes verificar que los kA de corte superan la Icc en barras.' },
-      { id:35, b:'b3', q:'5. Regla rápida de taller para pletinas de cobre en embarrados (ej. 30×5 mm = 150 mm²):', opts:['Soportan del orden de ~2 a 3 A por mm² (~350–400 A en 30×5 mm según tablas DIN 43671)','1.000 A por mm²','1 A en total','No se calientan'], ans:0, exp:'Chequeo mental muy útil para detectar si una pletina está bien dimensionada.' },
-      { id:36, b:'b3', q:'6. Generador con corriente máxima de 360 A: ¿qué Transformadores de Intensidad (TI) eliges para el analizador de redes?', opts:['Relación 400 / 5 A, con cable secundario mín. 2,5 mm² y bornas seccionables cortocircuitables (jamás dejar secundario abierto)','100 / 5 A','5.000 / 5 A','Directo sin TI'], ans:0, exp:'360 A → calibre inmediatamente superior 400/5 A + bornas cortocircuitables.' },
-      { id:37, b:'b3', q:'7. ⚓ En un buque 3×440V · 60Hz IT sin neutro, piden 4,5 kVA a 230V para enchufes y PCs. ¿Qué equipo proyectas?', opts:['Un hilo entre fase 440V y el casco','Transformador reductor/separador 440V / 230V de ≥5 kVA con PIA 2P Curva D arriba y PIAs 2P omnipolares abajo','Una resistencia','Una pila'], ans:1, exp:'Los servicios de 230V en buques de 440V salen de transformadores 440/230V con protecciones 2P.' },
-      { id:38, b:'b3', q:'8. ⚓ Calcula las corrientes de ese transformador monofásico naval 440V / 230V de 5.000 VA (5 kVA):', opts:['Primario (440V) = 11,4 A (PIA 16A 2P Curva D) · Secundario (230V) = 21,7 A (PIA 25A 2P Curva C y 4 mm²)','Primario 50A · Secundario 5A','Ambos 100A','Al revés'], ans:0, exp:'I1 = 5000/440 = 11,36 A → 16A Curva D; I2 = 5000/230 = 21,74 A → 25A Curva C.' },
-      { id:39, b:'b3', q:'9. ⚓ ¿Por qué en red IT naval de 230V está prohibido el magnetotérmico "1P+N" y es obligatorio "2P"?', opts:['Porque en 1P+N el polo N no lleva protección térmica/magnética, y en red IT ambos hilos son activos aislados del casco','Por el peso','No existen los 2P','Por color'], ans:0, exp:'En red IT ambos conductores requieren protección magnetotérmica completa (2P).' },
-      { id:40, b:'b3', q:'10. ¿Cómo se gobierna la resistencia anticondensación interna de un gran motor marino?', opts:['Siempre encendida a la vez que el motor','Por contacto NC del contactor del motor (calienta SOLO con motor parado) + termostato, señalizada con cable naranja si viene de fuente viva externa','A 12V','Sin fusible'], ans:1, exp:'Evita condensación de humedad marina cuando el motor está frío y parado.' },
-      { id:41, b:'b3', q:'11. Orden correcto de Diferenciales según qué fugas detectan:', opts:['AC (solo alterna pura) → A (pulsante) → F (variador monofásico) → B (variador trifásico, fotovoltaica, BESS y continua lisa)','Z → Y → X','Todos valen para todo','C → D'], ans:0, exp:'Escalera AC → A → F → B: fundamental para variadores, cargadores VE y solar.' },
-      { id:42, b:'b3', q:'12. En Fotovoltaica o baterías BESS a 600V DC, ¿vale un magnetotérmico normal de alterna 400V AC?', opts:['Sí','¡NO! En DC no hay paso por cero y el arco no se apaga (se incendia); exige fusibles gPV o automáticos específicos DC','No lleva protección','Vale un timbre'], ans:1, exp:'Corriente continua de media/alta tensión exige siempre aparamenta extinguible DC.' },
-      { id:43, b:'b3', q:'13. En el cable industrial "RZ1-K (AS)", ¿qué significan "Z1" y "-K"?', opts:['Z1 = libre de halógenos y -K = cobre flexible clase 5 para instalación fija','Aluminio rígido','Cable de audio','Con plomo'], ans:0, exp:'"-K" (flexible) + "Z1" (libre halógenos) es el estándar rey en cuadros e industria.' },
-      { id:44, b:'b3', q:'14. Ventilador de armario de 0,25 A cableado con 1,5 mm² (soporta 15 A). ¿Pones PIA de 16 A o de 2 A?', opts:['63 A','2 A (cumple 0,25A ≤ 2A ≤ 15A y además protege el ventilador si se bloquea)','Sin protección directo a barras','32 A'], ans:1, exp:'Proteger ajustado al receptor pequeño (2 A) protege tanto el cable como el propio ventilador.' },
-      { id:45, b:'b3', q:'15. Ese tramo corto que va desde las barras principales de 630 A hasta la entrada del fusible/PIA de 2 A del voltímetro o Bender debe ser:', opts:['De 8 metros suelto','Ultracorto, con aislamiento reforzado a prueba de cortocircuito y fusible/PIA de alto poder de corte acorde a las barras','Sin aislante','De 0,14 mm²'], ans:1, exp:'Regla constructiva IEC 61439 para derivaciones auxiliares desde embarrados principales.' },
-
-      { id:46, b:'b4', q:'CASO 1/15 · Motor bomba 15 kW a 3×400 V arranque directo. Elige todo el conjunto:', opts:['Ib ≈ 29 A → Guardamotor 24–32 A + Contactor 32 A AC-3 + Manguera 4G6 mm² (y si es bomba contraincendios pura sin corte por sobrecarga, magnético MA 32A)','Guardamotor 10–16 A + Contactor 9 A + 4G1,5','PIA 16 A Curva B','Fusible 2 A'], ans:0, exp:'15 kW × 2 ≈ 29 A → 32 A comercial y manguera de 6 mm².' },
-      { id:47, b:'b4', q:'CASO 2/15 · ⚓ Grupo timón con 2 motores de 7,5 kW a 3×440V 60Hz que en emergencia pueden funcionar LOS DOS a la vez. ¿Cómo dimensionas la acometida?', opts:['Para 1 solo motor','Cada motor ≈ 13,2 A → los dos = 26,4 A + mando + 20% margen ≈ 34 A → General 40 A 3P y manguera 10 mm² libre de halógenos','General 16 A y 1,5 mm²','1P 250 A'], ans:1, exp:'Si pueden coincidir en emergencia, la acometida debe soportar ambos motores al 100%.' },
-      { id:48, b:'b4', q:'CASO 3/15 · ⚓ En ese cuadro a 3×440V SIN neutro necesitas 24VDC (8 A máx.). ¿Qué fuente eliges?', opts:['Fuente industrial de entrada 380–500V AC (2F o 3F) → salida 24VDC / 10 A, protegida arriba con 2P/3P Curva C/D apto 440V y abajo protección selectiva 24VDC','Fuente doméstica 230V conectada entre dos fases de 440V (¡explota!)','Directo a 440V','Pila'], ans:0, exp:'Sin neutro hay 440V entre fases: necesitas fuente entrada 400-500V AC o trafo previo 440/230V.' },
-      { id:49, b:'b4', q:'CASO 4/15 · A un cuadro industrial solo llegan L1, L2, L3 y PE (SIN Neutro) y tienes un ventilador de 230V AC. ¿Qué está PROHIBIDÍSIMO hacer?', opts:['Usar el cable Amarillo-Verde (PE) como Neutro para sacar 230V; debes usar ventilador de 400V/24VDC o poner transformador 400/230V','Poner un transformador 400/230V','Usar ventilador de 24VDC','Usar ventilador de 400V'], ans:0, exp:'Usar PE como neutro electrifica el chasis y mata o dispara protecciones: siempre trafo o equipo a 400V/24V.' },
-      { id:50, b:'b4', q:'CASO 5/15 · Lista de materiales (BOM) completa para inversor de giro de cabrestante 3 kW / 400V (Ib = 6,5 A):', opts:['1 Guardamotor 6–10A + auxiliar + 2 Contactores 9A AC-3 (K1, K2) + Enclavamiento mecánico K1-K2 + Bornero 4 bornas + Manguera 4G1,5/2,5','Solo 1 contactor','Sin enclavamiento','1 diferencial'], ans:0, exp:'No olvidar nunca en el BOM la pieza de enclavamiento mecánico entre ambos contactores.' },
-      { id:51, b:'b4', q:'CASO 6/15 · En el esquema multifilar del inversor de giro, ¿cómo inviertes el sentido del motor?', opts:['Cortocircuitando las 3 fases','Manteniendo L1-L2-L3 arriba y permutando DOS fases a la salida entre K1 y K2 (ej. intercambiar L1 con L3 dejando L2 igual)','Cambiando tierra por fase','Cambiando el color del cable'], ans:1, exp:'Intercambiar dos fases cualesquiera invierte el giro de cualquier motor trifásico.' },
-      { id:52, b:'b4', q:'CASO 7/15 · Conectar Variador 4 kW con PLC (Marcha, Velocidad 0-100% y Avería):', opts:['Salida digital 24V a DI1 (Run) + Salida analógica 4-20mA apantallada a AI1 + Contacto relé de fallo del VFD a entrada digital del PLC','Todo sin pantalla junto a 400V','400V al PLC','No se puede'], ans:0, exp:'Esquema universal de control de variador por cableado tradicional con PLC.' },
-      { id:53, b:'b4', q:'CASO 8/15 · Un motor trae 2 hilitos de sonda térmica interna "PTC". ¿Dónde los conectas?', opts:['A 230V AC directos (la quemas al instante)','A la entrada específica T1-T2 de un relé de termistancia PTC (o entrada PTC del variador) con cable separado/apantallado','A tierra','En serie con 400V'], ans:1, exp:'Meter 24V o 230V directos a una PTC quema la sonda interna del bobinado.' },
-      { id:54, b:'b4', q:'CASO 9/15 · Acometida corta (12 m) a cuadro de 55 A en 3×400V. ¿General y sección de cobre XLPE?', opts:['In = 63 A + Sección 16 mm² (soporta ~76 A > 63 A)','In = 50 A y 6 mm²','In = 25 A y 2,5 mm²','In = 250 A y 1,5 mm²'], ans:0, exp:'55 A ≤ 63 A (calibre comercial) ≤ ~76 A (sección 16 mm²).' },
-      { id:55, b:'b4', q:'CASO 10/15 · Regla de sección del conductor Tierra (PE) respecto a las fases:', opts:['Igual a las fases hasta 16 mm² inclusive (4G2,5..4G16); 16 mm² para fases de 25-35 mm²; y mitad (S/2) a partir de >35 mm²','Siempre 0,5 mm²','El doble','Sin tierra'], ans:0, exp:'Por eso hasta 16 mm² usamos mangueras simétricas 4G / 5G.' },
-      { id:56, b:'b4', q:'CASO 11/15 · Paro de emergencia seguro (PLd / SIL2) sobre 2 motores:', opts:['Solo a una entrada de PLC básico','Seta doble canal NC a Relé de Seguridad (Pilz/Preventa) cortando doble contactor en serie (o STO de variadores) con lazo de retroalimentación NC','Un interruptor simple','Sin relé'], ans:1, exp:'Seguridad de máquinas exige relé de seguridad (o PLC Failsafe amarillo) + doble canal + EDM.' },
-      { id:57, b:'b4', q:'CASO 12/15 · Armario IP66 con variador disipando 500 W dentro de una sala sucia que ya está a 40 °C ambiente:', opts:['Un ventilador mete aire a 40°C y lo calienta aún más (además de perder IP66); necesitas Climatizador de cuadro (aire acondicionado industrial) o intercambiador aire-agua','Dejar la puerta abierta','Quitar envolvente','No pasa nada'], ans:0, exp:'Cuando T_exterior ≥ T_objetivo_interior (35°C), la ventilación natural/forzada no enfría: requiere refrigeración activa.' },
-      { id:58, b:'b4', q:'CASO 13/15 · Al meter bornas pasantes de 4 mm² en el BOM, ¿qué accesorios mecánicos añades siempre?', opts:['Tapa final aislante (End cover), Topes de retención de carril DIN a ambos extremos, Puentes peine y Marcadores','Ninguno','Tornillos de madera','Cinta adhesiva'], ans:0, exp:'Sin tapa final queda tensión viva lateral expuesta en la última borna.' },
-      { id:59, b:'b4', q:'CASO 14/15 · Conectas por error una bobina marcada "24V 50/60Hz" a tu fuente de "24V DC". ¿Qué ocurre?', opts:['Funciona igual','Se quema en minutos (sin la reactancia de 50/60Hz absorbe corriente excesiva en DC)','Gira al revés','Gasta menos'], ans:1, exp:'Verifica siempre si la bobina de 24V es AC o DC en el catálogo antes de pedirla.' },
-      { id:60, b:'b4', q:'CASO 15/15 · Tus 4 pasos en papel en 60 segundos cuando te den un motor de X kW el miércoles:', opts:['1º Saco Ib (kW×2 a 400V / kW×1,8 a 440V) → 2º Elijo Guardamotor que abrace Ib (omnipolar en IT) → 3º Contactor AC-3 ≥ Ib (bobina acorde al mando) → 4º Manguera con Iz > In (4G apantallada si lleva VFD)','Dibujar sin calcular','Poner todo de 1,5 mm² y 16 A','No poner artículos'], ans:0, exp:'¡Con estos 4 pasos dominas de principio a fin la elección eléctrica de cualquier cuadro!' }
-    ];
+  {
+    "id": 1,
+    "b": "b1",
+    "q": "1. Alimentas una batería de resistencias calefactoras monofásicas de 3.450 W a 230 V AC (cosφ = 1) que trabaja de forma continua al 100% durante horas. ¿Qué corriente Ib consume y qué protección y sección eliges?",
+    "opts": [
+      "Ib = 15,0 A · Magnetotérmico 16 A Curva Z · Cable 1,5 mm² (Iz = 15 A)",
+      "Ib = 8,6 A · Magnetotérmico 10 A Curva B · Cable 1,5 mm² (Iz = 15 A)",
+      "Ib = 15,0 A · Magnetotérmico 20 A Curva B/C · Cable 4 mm² (Iz = 31 A)",
+      "Ib = 17,6 A · Magnetotérmico 25 A Curva D · Cable 4 mm² (Iz = 31 A)"
+    ],
+    "ans": 2,
+    "exp": "Cálculo: Ib = 3.450 W ÷ 230 V = 15,0 A. En régimen continuo 100% aplicas margen ×1,25 (15 × 1,25 = 18,75 A) → eliges In = 20 A Curva B/C y cable de 4 mm² (soporta 31 A; si te salió 8,6 A dividiste por 400 V en vez de 230 V)."
+  },
+  {
+    "id": 2,
+    "b": "b1",
+    "q": "2. Revisa estas 4 salidas proyectadas en un cuadro secundario. Tres cumplen la regla Ib ≤ In ≤ Iz y UNA quemaría el aislamiento del cable sin disparar el automático. ¿Cuál es la INCORRECTA?",
+    "opts": [
+      "Consumo Ib = 13,5 A · Magnetotérmico In = 16 A · Manguera 2,5 mm² (Iz = 23 A)",
+      "Consumo Ib = 26,0 A · Magnetotérmico In = 32 A · Manguera 6 mm² (Iz = 40 A)",
+      "Consumo Ib = 35,0 A · Magnetotérmico In = 40 A · Manguera 10 mm² (Iz = 54 A)",
+      "Consumo Ib = 19,0 A · Magnetotérmico In = 25 A · Manguera 2,5 mm² (Iz = 21 A)"
+    ],
+    "ans": 3,
+    "exp": "En la D se incumple In ≤ Iz: el magnetotérmico es de 25 A pero el cable de 2,5 mm² solo soporta Iz = 21 A. A 24 A el cable se funde sin que el PIA de 25 A dispare (para 25 A necesita mínimo 4 mm²)."
+  },
+  {
+    "id": 3,
+    "b": "b1",
+    "q": "3. Calcula con la fórmula completa la corriente nominal Ib de un motor trifásico de 11 kW conectado a 3×400 V AC, con datos de catálogo cosφ = 0,85 y rendimiento η = 0,90:",
+    "opts": [
+      "Ib = 15,9 A",
+      "Ib = 20,8 A",
+      "Ib = 27,5 A",
+      "Ib = 36,0 A"
+    ],
+    "ans": 1,
+    "exp": "Fórmula: Ib = 11.000 W ÷ (1,732 × 400 × 0,85 × 0,90) = 11.000 ÷ 530 = 20,76 A ≈ 20,8 A. (15,9 A sale si olvidas cosφ y η; 36,0 A sale si olvidas dividir por √3 = 1,732)."
+  },
+  {
+    "id": 4,
+    "b": "b1",
+    "q": "4. En un buque con red trifásica 3×440 V · 60 Hz montas una bomba centrífuga de 18,5 kW (cosφ = 0,86, rendimiento η = 0,91). ¿Qué corriente Ib consume a 440 V y qué guardamotor eliges?",
+    "opts": [
+      "Ib = 34,1 A · Guardamotor rango 30–40 A · Contactor 40 A AC-3",
+      "Ib = 31,0 A · Guardamotor rango 24–32 A · Contactor 32 A AC-3",
+      "Ib = 42,0 A · Guardamotor rango 37–50 A · Contactor 50 A AC-3",
+      "Ib = 24,3 A · Guardamotor rango 20–25 A · Contactor 25 A AC-3"
+    ],
+    "ans": 1,
+    "exp": "A 440 V: Ib = 18.500 ÷ (1,732 × 440 × 0,86 × 0,91) = 18.500 ÷ 596,4 = 31,0 A → Guardamotor 24–32 A y Contactor 32 A AC-3. (34,1 A es el error de dividir por 400 V en lugar de 440 V; 24,3 A olvida cosφ y η)."
+  },
+  {
+    "id": 5,
+    "b": "b1",
+    "q": "5. Una rama de 24 V DC alimenta a la vez: 4 electroválvulas hidráulicas de 18 W cada una, 1 sirena de 12 W y 1 pantalla HMI de 24 W. ¿Qué corriente total Ib circula y qué PIA DC eliges?",
+    "opts": [
+      "Ib = 4,50 A · Magnetotérmico DC 6 A · Hilo 1,5 mm²",
+      "Ib = 2,25 A · Magnetotérmico DC 4 A · Hilo 1,5 mm²",
+      "Ib = 5,40 A · Magnetotérmico DC 10 A · Hilo 2,5 mm²",
+      "Ib = 1,80 A · Magnetotérmico DC 2 A · Hilo 1,5 mm²"
+    ],
+    "ans": 0,
+    "exp": "Potencia total = (4 × 18 W) + 12 W + 24 W = 72 + 12 + 24 = 108 W. En continua DC: Ib = 108 W ÷ 24 V = 4,50 A → siguiente escalón comercial In = 6 A DC e hilo de 1,5 mm²."
+  },
+  {
+    "id": 6,
+    "b": "b1",
+    "q": "6. Un subcuadro auxiliar trifásico tiene un consumo simultáneo Ib = 43 A. Con manguera XLPE 90 °C en bandeja perforada, ¿qué interruptor automático fijo comercial y sección seleccionas?",
+    "opts": [
+      "Magnetotérmico 40 A Curva C · Manguera 10 mm² (Iz = 60 A)",
+      "Magnetotérmico 63 A Curva D · Manguera 10 mm² (Iz = 60 A)",
+      "Magnetotérmico 50 A Curva C · Manguera 6 mm² (Iz = 44 A)",
+      "Magnetotérmico 50 A Curva C · Manguera 10 mm² (Iz = 60 A)"
+    ],
+    "ans": 3,
+    "exp": "Para Ib = 43 A: el de 40 A saltaría (43 > 40); en la B el de 63 A supera los 60 A del cable (63 > 60); en la C el cable de 6 mm² solo aguanta 44 A (< 50 A). Solo la D cumple 43 A ≤ 50 A ≤ 60 A."
+  },
+  {
+    "id": 7,
+    "b": "b1",
+    "q": "7. Proteges un circuito electrónico con un magnetotérmico de In = 6 A y necesitas asegurar que el disparo magnético instantáneo actúe como máximo a 18 A. ¿Qué curva cumple ese requisito?",
+    "opts": [
+      "Magnetotérmico 6 A Curva C",
+      "Magnetotérmico 6 A Curva B",
+      "Magnetotérmico 6 A Curva Z",
+      "Magnetotérmico 6 A Curva D"
+    ],
+    "ans": 2,
+    "exp": "Multiplica por In = 6 A: Curva Z dispara entre 2 y 3×In (12 – 18 A, garantiza corte ≤18 A). Curva B es 3–5×In (18 – 30 A, podría tardar hasta 30 A), Curva C es 30 – 60 A y Curva D es 60 – 120 A."
+  },
+  {
+    "id": 8,
+    "b": "b1",
+    "q": "8. Tienes un transformador monofásico de aislamiento 400 V / 230 V de 1.600 VA. Calcula la corriente nominal del PRIMARIO (400 V) y elige su magnetotérmico de cabecera:",
+    "opts": [
+      "I_prim = 4,0 A · Magnetotérmico 2P de 6 A Curva D",
+      "I_prim = 7,0 A · Magnetotérmico 2P de 10 A Curva C",
+      "I_prim = 4,7 A · Magnetotérmico 2P de 6 A Curva B",
+      "I_prim = 2,3 A · Magnetotérmico 2P de 4 A Curva D"
+    ],
+    "ans": 0,
+    "exp": "En transformadores (VA, sin cosφ): I_prim = 1.600 VA ÷ 400 V = 4,0 A (7,0 A es el secundario a 230 V; 2,3 A es el error de meter √3 siendo monofásico). En primario de trafo se pone Curva D (6 A 2P) por el pico magnetizante."
+  },
+  {
+    "id": 9,
+    "b": "b1",
+    "q": "9. Calcula la corriente en primario y secundario de un transformador monofásico 400 V / 24 V AC de 1.000 VA y elige las protecciones y cable de salida de 24 V:",
+    "opts": [
+      "Primario 2,5 A (PIA 4 A Curva C) · Secundario 25,0 A (PIA 25 A Curva D + 4 mm²)",
+      "Primario 4,3 A (PIA 6 A Curva D) · Secundario 41,7 A (PIA 50 A Curva C + 10 mm²)",
+      "Primario 2,5 A (PIA 4 A Curva D) · Secundario 24,0 A (PIA 25 A Curva C + 4 mm²)",
+      "Primario 2,5 A (PIA 4 A Curva D) · Secundario 41,7 A (PIA 50 A Curva C + 10 mm²)"
+    ],
+    "ans": 3,
+    "exp": "Primario: 1.000 ÷ 400 = 2,5 A → PIA 4 A Curva D. Secundario: 1.000 ÷ 24 = 41,67 A → siguiente escalón comercial In = 50 A Curva C con sección de 10 mm² (soporta ~55-60 A)."
+  },
+  {
+    "id": 10,
+    "b": "b1",
+    "q": "10. Una manguera de 6 mm² tiene en tabla Iz_base = 44 A. Se instala en sala de máquinas a 45 °C (k_temp = 0,87) agrupada con otros 6 circuitos (k_agrup = 0,75). ¿Qué Iz_real soporta y qué PIA máximo admite?",
+    "opts": [
+      "Soporta Iz_real = 38,3 A · Admite magnetotérmico hasta 32 A",
+      "Soporta Iz_real = 28,7 A · Admite magnetotérmico máximo de 25 A",
+      "Soporta Iz_real = 33,0 A · Admite magnetotérmico hasta 32 A",
+      "Soporta Iz_real = 24,2 A · Admite magnetotérmico máximo de 20 A"
+    ],
+    "ans": 1,
+    "exp": "Cálculo: Iz_real = 44 A × 0,87 × 0,75 = 28,71 A. Con Iz_real = 28,7 A YA NO admite un PIA de 32 A (32 > 28,7); el máximo PIA admisible para ese cable es 25 A (o habría que subir el cable a 10 mm² para poner 32 A)."
+  },
+  {
+    "id": 11,
+    "b": "b1",
+    "q": "11. Un compresor trifásico de 30 kW trabaja a 3×400 V (cosφ = 0,86, η = 0,92). Calcula su Ib exacta y elige interruptor automático de línea y sección (con Iz ya corregida en bandeja):",
+    "opts": [
+      "Ib = 54,8 A · Automático 63 A · Sección 16 mm² (Iz_corr = 68 A)",
+      "Ib = 43,3 A · Automático 50 A · Sección 10 mm² (Iz_corr = 52 A)",
+      "Ib = 54,8 A · Automático 50 A · Sección 16 mm² (Iz_corr = 68 A)",
+      "Ib = 62,1 A · Automático 80 A · Sección 16 mm² (Iz_corr = 68 A)"
+    ],
+    "ans": 0,
+    "exp": "Ib = 30.000 ÷ (1,732 × 400 × 0,86 × 0,92) = 30.000 ÷ 548,1 = 54,73 A ≈ 54,8 A → Automático comercial superior In = 63 A y cable 16 mm² (54,8 ≤ 63 ≤ 68 A)."
+  },
+  {
+    "id": 12,
+    "b": "b1",
+    "q": "12. Un delineante entrega el listado de materiales de 4 circuitos europeos IEC. ¿En cuál de las 4 líneas ha puesto un calibre o sección que NO existe en el catálogo comercial estándar?",
+    "opts": [
+      "Línea A: Magnetotérmico 20 A Curva C · Manguera 3G4 mm²",
+      "Línea B: Magnetotérmico 28 A Curva C · Manguera 4G6 mm²",
+      "Línea C: Magnetotérmico 40 A Curva D · Manguera 4G10 mm²",
+      "Línea D: Magnetotérmico 80 A Curva C · Manguera 4G25 mm²"
+    ],
+    "ans": 1,
+    "exp": "El magnetotérmico fijo de 28 A NO existe comercialmente (la serie salta de 25 A a 32 A: ...16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A)."
+  },
+  {
+    "id": 13,
+    "b": "b1",
+    "q": "13. Un calderín resistivo trifásico equilibrado de 18 kW se conecta a 3×400 V (carga resistiva pura: cosφ = 1, η = 1). ¿Qué corriente circula por fase y qué protección eliges con margen continuo?",
+    "opts": [
+      "Ib = 36,0 A · Magnetotérmico 3P 40 A Curva C · Cable 10 mm²",
+      "Ib = 45,0 A · Magnetotérmico 3P 50 A Curva C · Cable 10 mm²",
+      "Ib = 26,0 A · Magnetotérmico 3P 32 A Curva B/C · Cable 6 mm²",
+      "Ib = 19,5 A · Magnetotérmico 3P 25 A Curva B · Cable 4 mm²"
+    ],
+    "ans": 2,
+    "exp": "¡No uses el atajo kW×2 de motores en resistencias! Con cosφ = 1 y η = 1: Ib = 18.000 ÷ (1,732 × 400 × 1) = 25,98 A ≈ 26,0 A. Con margen continuo (×1,23) eliges PIA 32 A y cable de 6 mm²."
+  },
+  {
+    "id": 14,
+    "b": "b1",
+    "q": "14. Calcula el Interruptor General (+25% reserva) para un cuadro con: 2 bombas titulares de 14 A c/u, 1 bomba de reserva de 14 A (enclavada, nunca entra con las dos titulares), alumbrado 5 A y tomas 7 A:",
+    "opts": [
+      "Simultáneo 54,0 A → Con +25% = 67,5 A → Interruptor General 80 A",
+      "Simultáneo 26,0 A → Con +25% = 32,5 A → Interruptor General 40 A",
+      "Simultáneo 40,0 A → Con +25% = 45,0 A → Interruptor General 40 A",
+      "Simultáneo 40,0 A → Con +25% = 50,0 A → Interruptor General 50 A"
+    ],
+    "ans": 3,
+    "exp": "Consumo simultáneo = 14 + 14 + 5 + 7 = 40,0 A (la 3ª bomba enclavada no suma). Con +25% de margen: 40,0 × 1,25 = 50,0 A → Interruptor General de 50 A (o 63 A para mayor holgura)."
+  },
+  {
+    "id": 15,
+    "b": "b1",
+    "q": "15. Un subcuadro lleva en puerta un «Interruptor Seccionador de 63 A» alimentado desde el cuadro principal con manguera de 10 mm² (Iz = 54 A). ¿Qué debes montar al inicio de esa manguera en el cuadro principal?",
+    "opts": [
+      "Un magnetotérmico de 50 A Curva C aguas arriba de la manguera",
+      "Un magnetotérmico de 63 A Curva C igualando al seccionador rotativo",
+      "Ninguna protección adicional porque el seccionador de 63 A ya protege",
+      "Un interruptor diferencial puro de 63 A / 300 mA Clase A selectivo"
+    ],
+    "ans": 0,
+    "exp": "El seccionador en carga NO dispara ante sobrecargas ni cortos, y el cable de 10 mm² aguanta máximo 54 A: aguas arriba debes poner un magnetotérmico In ≤ 54 A → 50 A."
+  },
+  {
+    "id": 16,
+    "b": "b2",
+    "q": "1. Selecciona la rama completa de arranque directo (DOL) para un motor trifásico de 7,5 kW a 3×400 V cuya placa indica In = 14,8 A:",
+    "opts": [
+      "Guardamotor 9–14 A (a 14,0 A) · Contactor 12 A AC-3 · Manguera 4G2,5 mm²",
+      "Guardamotor 13–18 A (a 14,8 A) · Contactor 18 A AC-3 · Manguera 4G2,5 mm²",
+      "Guardamotor 13–18 A (a 18,0 A) · Contactor 12 A AC-3 · Manguera 4G1,5 mm²",
+      "Guardamotor 17–23 A (a 20,0 A) · Contactor 25 A AC-1 · Manguera 4G4 mm²"
+    ],
+    "ans": 1,
+    "exp": "Para In = 14,8 A: Guardamotor rango 13–18 A regulado al 100% (14,8 A) + Contactor categoría AC-3 inmediatamente superior (de 12 A pasa a 18 A AC-3) + Manguera 4G2,5 mm² (Iz > 21 A)."
+  },
+  {
+    "id": 17,
+    "b": "b2",
+    "q": "2. Un motor trifásico de 15 kW a 400 V (placa In = 28,5 A) arranca directo con seccionador portafusibles + contactor + relé térmico. ¿Qué combinación exacta pides?",
+    "opts": [
+      "Fusibles 32 A gG · Contactor 25 A AC-3 · Relé térmico 23–32 A (a 28,5 A)",
+      "Fusibles 25 A aM · Contactor 32 A AC-3 · Relé térmico 30–40 A (a 35,0 A)",
+      "Fusibles 32 A aM · Contactor 32 A AC-3 · Relé térmico 23–32 A (a 28,5 A)",
+      "Fusibles 50 A gG · Contactor 32 A AC-1 · Relé térmico 23–32 A (a 28,5 A)"
+    ],
+    "ans": 2,
+    "exp": "Para motor con relé térmico se usa fusible clase aM (acompañamiento motor) de 32 A + Contactor 32 A categoría AC-3 + Relé térmico 23–32 A ajustado exactamente a 28,5 A."
+  },
+  {
+    "id": 18,
+    "b": "b2",
+    "q": "3. ESTRELLA-TRIÁNGULO: Motor de 30 kW a 400 V con corriente de placa In = 55 A. Calcula los contactores AC-3 de Línea (KM1), Triángulo (KM3), Estrella (KM2) y el ajuste del Relé Térmico situado debajo de KM1:",
+    "opts": [
+      "KM1 = 32 A · KM3 = 32 A · KM2 = 18 A · Térmico ajustado a 31,9 A",
+      "KM1 = 65 A · KM3 = 65 A · KM2 = 32 A · Térmico ajustado a 55,0 A",
+      "KM1 = 40 A · KM3 = 40 A · KM2 = 25 A · Térmico ajustado a 55,0 A",
+      "KM1 = 32 A · KM3 = 25 A · KM2 = 32 A · Térmico ajustado a 18,3 A"
+    ],
+    "ans": 0,
+    "exp": "Cálculo Y-Δ sobre In = 55 A: KM1 y KM3 pasan 0,58 × 55 = 31,9 A → Contactor 32 A AC-3. Térmico debajo de KM1 pasa la misma corriente de fase = 31,9 A. Estrella KM2 pasa 0,33 × 55 = 18,15 A → 18 A (o 25 A) AC-3."
+  },
+  {
+    "id": 19,
+    "b": "b2",
+    "q": "4. En una fábrica con red trifásica de 3×400 V · 50 Hz quieres montar un arranque Estrella-Triángulo. ¿Qué tensión nominal debe figurar grabada en la placa de características del motor?",
+    "opts": [
+      "Placa motor: Δ 230 V / Y 400 V",
+      "Placa motor: Δ 400 V / Y 690 V",
+      "Placa motor: Δ 127 V / Y 220 V",
+      "Placa motor: Δ 690 V / Y 1000 V"
+    ],
+    "ans": 1,
+    "exp": "Al pasar a régimen permanente en Triángulo (Δ), cada bobinado recibe los 400 V de línea de la red: por tanto la tensión en Δ (la cifra menor de la placa) debe ser obligatoriamente 400 V (Δ 400 V / Y 690 V)."
+  },
+  {
+    "id": 20,
+    "b": "b2",
+    "q": "5. En un Estrella-Triángulo de un motor de 18,5 kW (In = 35 A), montas un Guardamotor magnetotérmico ARRIBA en la acometida de la rama (antes de dividirse hacia KM1 y KM3). ¿A qué corriente ajustas su térmico?",
+    "opts": [
+      "Lo ajustas a 20,3 A (0,58 × In)",
+      "Lo ajustas a 11,6 A (0,33 × In)",
+      "Lo ajustas a 43,8 A (1,25 × In)",
+      "Lo ajustas a 35,0 A (1,00 × In)"
+    ],
+    "ans": 3,
+    "exp": "Al estar colocado ARRIBA antes de la bifurcación del triángulo, por ese guardamotor pasa el 100% de la corriente de línea del motor (35,0 A). Solo se ajusta a 0,58×In cuando el térmico va debajo de KM1."
+  },
+  {
+    "id": 21,
+    "b": "b2",
+    "q": "6. En una planta industrial (red TT) alimentas un variador de frecuencia trifásico de 15 kW (Ib ≈ 29 A) con filtro EMC integrado. ¿Qué interruptor diferencial eliges en cabecera?",
+    "opts": [
+      "Diferencial 4P 40 A · Sensibilidad 30 mA · Clase AC",
+      "Diferencial 4P 25 A · Sensibilidad 300 mA · Clase B",
+      "Diferencial 4P 40 A · Sensibilidad 300 mA · Clase B",
+      "Diferencial 4P 40 A · Sensibilidad 30 mA · Clase F"
+    ],
+    "ans": 2,
+    "exp": "Para variador trifásico fijo: calibre ≥ 29 A (40 A, en la B 25 A se quema), Clase B (detecta fugas de continua lisa del puente trifásico; Clase F es para monofásicos) y 300 mA industrial para no saltar por el filtro EMC."
+  },
+  {
+    "id": 22,
+    "b": "b2",
+    "q": "7. Calcula la Fuente de 24 V DC comercial (+30% margen) para un cuadro con: PLC (1,4 A), HMI (0,8 A), switch (0,3 A), 20 sensores inductivos (0,025 A c/u) y 6 electroválvulas de 12 W c/u activas a la vez:",
+    "opts": [
+      "Consumo 3,5 A → Con +30% = 4,55 A → Fuente 24 V DC / 5 A",
+      "Consumo 6,0 A → Con +30% = 7,80 A → Fuente 24 V DC / 10 A",
+      "Consumo 9,2 A → Con +30% = 12,0 A → Fuente 24 V DC / 20 A",
+      "Consumo 4,8 A → Con +30% = 6,24 A → Fuente 24 V DC / 5 A"
+    ],
+    "ans": 1,
+    "exp": "Sensores = 20 × 0,025 = 0,5 A. Válvulas = (6 × 12 W) ÷ 24 V = 3,0 A. Suma = 1,4 + 0,8 + 0,3 + 0,5 + 3,0 = 6,0 A. Con +30% margen: 6,0 × 1,30 = 7,80 A → Fuente comercial de 10 A (240 W)."
+  },
+  {
+    "id": 23,
+    "b": "b2",
+    "q": "8. Cuelgas de una fuente conmutada de 24 V DC / 5 A (que limita cortocircuitos electrónicamente a 6,5 A) un magnetotérmico modular C4 para sensores y otro C2 para el PLC. Hay un corto franco tras el C4. ¿Qué pasa?",
+    "opts": [
+      "Dispara en 10 ms únicamente el magnetotérmico C4 al pasar 6,5 A por su bobina",
+      "Disparan a la vez el C4 y el C2 por acoplamiento magnético en el embarrado",
+      "Se funde el fusible primario de 230 V AC antes de que caiga la barra de 24 V DC",
+      "El C4 no salta instantáneo; la fuente limita a 6,5 A cayendo a 0 V y apaga el PLC"
+    ],
+    "ans": 3,
+    "exp": "Un C4 necesita 5–10 × 4 A = 20–40 A para disparo magnético instantáneo. Al limitar la fuente a 6,5 A, no salta el C4 y cae la tensión de toda la barra de 24 V DC apagando el PLC (se evita con protector electrónico selectivo)."
+  },
+  {
+    "id": 24,
+    "b": "b2",
+    "q": "9. Una salida digital a transistor del PLC soporta máx. 0,5 A a 24 V DC. Quieres activar con ella un contactor de 80 A cuya bobina de 24 V DC consume 21,6 W en llamada. ¿Qué ocurre y qué haces?",
+    "opts": [
+      "Consume 0,90 A (> 0,5 A); debes intercalar un relé interfaz auxiliar de 24 V DC",
+      "Consume 0,45 A (< 0,5 A); puedes conectarla directa poniendo diodo antiparalelo",
+      "Consume 0,90 A (> 0,5 A); basta puentear dos salidas del PLC en paralelo directo",
+      "Consume 0,27 A (< 0,5 A); funciona directa si el cable es de 1,5 mm²"
+    ],
+    "ans": 0,
+    "exp": "Cálculo: I_bobina = 21,6 W ÷ 24 V = 0,90 A, casi el doble de los 0,5 A máximos de la salida del PLC. Se intercala siempre un relé interfaz (cuya bobina pide solo ~0,017 A)."
+  },
+  {
+    "id": 25,
+    "b": "b2",
+    "q": "10. Proteges una línea general de distribución (sin motores directos, Ib = 34 A) con base portafusibles NH00 y manguera de 10 mm² (Iz = 54 A). ¿Qué cartucho fusible debes instalar?",
+    "opts": [
+      "Cartucho NH00 de 40 A clase aM",
+      "Cartucho NH00 de 32 A clase gG",
+      "Cartucho NH00 de 63 A clase gG",
+      "Cartucho NH00 de 40 A clase gG"
+    ],
+    "ans": 3,
+    "exp": "En líneas generales (sin relé térmico) es obligatorio fusible clase gG (sobrecarga + corto), y para cumplir 34 A (Ib) ≤ In ≤ 54 A (Iz) el calibre exacto es 40 A gG."
+  },
+  {
+    "id": 26,
+    "b": "b2",
+    "q": "11. Un banco calefactor trifásico de 24 kW a 3×400 V (cosφ = 1) es gobernado por un contactor. Calcula su corriente por fase y la categoría de empleo IEC para seleccionarlo:",
+    "opts": [
+      "Ib = 48,0 A · Categoría de empleo AC-3",
+      "Ib = 34,6 A · Categoría de empleo AC-1",
+      "Ib = 34,6 A · Categoría de empleo AC-4",
+      "Ib = 60,0 A · Categoría de empleo AC-1"
+    ],
+    "ans": 1,
+    "exp": "Ib = 24.000 W ÷ (1,732 × 400 × 1) = 34,64 A, y al ser carga resistiva no inductiva (cosφ ≥ 0,95) se dimensiona en categoría AC-1 (AC-3 es para arranque de motores jaula de ardilla)."
+  },
+  {
+    "id": 27,
+    "b": "b2",
+    "q": "12. En un barco a 3×440 V · 60 Hz tienes un motor de 11 kW (Ib = 19,2 A) gobernado desde salidas de 24 V DC de un PLC. ¿Qué contactor pides en el listado de materiales?",
+    "opts": [
+      "Contactor 25 A AC-3 · Bobina A1-A2 de 440 V AC 60 Hz",
+      "Contactor 18 A AC-3 · Bobina A1-A2 de 24 V DC con supresor",
+      "Contactor 25 A AC-3 · Bobina A1-A2 de 24 V AC 50/60 Hz",
+      "Contactor 25 A AC-3 · Bobina A1-A2 de 24 V DC con supresor"
+    ],
+    "ans": 3,
+    "exp": "Calibre fuerza ≥ 19,2 A → 25 A AC-3 (18 A se queda corto). Bobina de mando A1-A2 acorde al PLC → 24 V DC con diodo/supresor integrado (una bobina 24 V AC se quemaría en continua)."
+  },
+  {
+    "id": 28,
+    "b": "b2",
+    "q": "13. En EPLAN cableas un relé térmico (-F1): quieres que al saltar corte la alimentación de la bobina (-K1) y a la vez encienda un piloto de fallo (-H1). ¿Qué bornes conectas a cada uno?",
+    "opts": [
+      "95-96 en serie con -K1 · 97-98 hacia el piloto -H1",
+      "97-98 en serie con -K1 · 95-96 hacia el piloto -H1",
+      "13-14 en serie con -K1 · 21-22 hacia el piloto -H1",
+      "95-98 en serie con -K1 · 96-97 hacia el piloto -H1"
+    ],
+    "ans": 0,
+    "exp": "En todo relé térmico: 95-96 es NC (se abre en sobrecarga cortando -K1) y 97-98 es NO (se cierra en sobrecarga encendiendo el piloto -H1)."
+  },
+  {
+    "id": 29,
+    "b": "b2",
+    "q": "14. Un bloque auxiliar adosado a un contactor tiene los bornes «13-14, 21-22, 31-32, 43-44». Según EN 50005, ¿qué combinación exacta de contactos lleva dentro?",
+    "opts": [
+      "3 contactos NO y 1 contacto NC",
+      "1 contacto NO y 3 contactos NC",
+      "2 contactos NO y 2 contactos NC",
+      "4 contactos conmutados NO/NC"
+    ],
+    "ans": 2,
+    "exp": "Segunda cifra .3-.4 = Abierto NO (13-14 y 43-44 → 2 NO); segunda cifra .1-.2 = Cerrado NC (21-22 y 31-32 → 2 NC)."
+  },
+  {
+    "id": 30,
+    "b": "b2",
+    "q": "15. Para alcanzar nivel SIL3 / PLe usando el STO (Safe Torque Off) integrado en un variador de frecuencia sin contactor de red aguas arriba, ¿cómo debes cablear la parada de emergencia?",
+    "opts": [
+      "Un contacto NC simple de la seta directo a la entrada digital Run (DI1)",
+      "Doble canal seguro de 24 V DC hacia las entradas redundantes STOA y STOB",
+      "Un contacto NC cortando el positivo de la señal analógica 4–20 mA",
+      "Un contactor tripolar intercalado entre la salida U-V-W del variador y el motor"
+    ],
+    "ans": 1,
+    "exp": "El paro seguro STO certificado exige cortar en doble canal redundante de 24 V DC los bornes STOA y STOB para bloquear por hardware el disparo de los IGBT."
+  },
+  {
+    "id": 31,
+    "b": "b3",
+    "q": "1. CAÍDA DE TENSIÓN 3F: Alimentas un motor a 3×400 V (Ib = 28 A, cosφ = 0,85, PIA 32 A) situado a L = 210 metros (cobre caliente γ = 48). Si el máximo permitido es el 5% (20 V), ¿qué sección mínima comercial eliges?",
+    "opts": [
+      "Sale S = 5,2 mm² → eliges manguera comercial de 4G6 mm²",
+      "Sale S = 9,0 mm² → eliges manguera comercial de 4G10 mm²",
+      "Sale S = 14,8 mm² → eliges manguera comercial de 4G16 mm²",
+      "Sale S = 18,0 mm² → eliges manguera comercial de 4G25 mm²"
+    ],
+    "ans": 1,
+    "exp": "Cálculo 3F: S = (1,732 × 210 m × 28 A × 0,85) ÷ (48 × 20 V) = 8.656,5 ÷ 960 = 9,02 mm². Aunque por calentamiento (PIA 32 A) bastaba 6 mm², por los 210 m de distancia debes subir a 10 mm² (si te dio 10,4 o 18 mm² metiste ×2 en vez de √3)."
+  },
+  {
+    "id": 32,
+    "b": "b3",
+    "q": "2. Calcula en Voltios la caída de tensión máxima admisible para: (1) un circuito de alumbrado monofásico a 230 V (máx. 3%) y (2) un motor naval a 440 V (máx. 5%):",
+    "opts": [
+      "Alumbrado máx. 6,9 V · Motor naval máx. 22,0 V",
+      "Alumbrado máx. 11,5 V · Motor naval máx. 13,2 V",
+      "Alumbrado máx. 3,0 V · Motor naval máx. 5,0 V",
+      "Alumbrado máx. 6,9 V · Motor naval máx. 20,0 V"
+    ],
+    "ans": 0,
+    "exp": "Alumbrado (3% de 230 V): 0,03 × 230 = 6,9 V. Fuerza naval (5% de 440 V): 0,05 × 440 = 22,0 V (20,0 V sería sobre 400 V)."
+  },
+  {
+    "id": 33,
+    "b": "b3",
+    "q": "3. CAÍDA EN 24 V DC: Tiras una manguera de 1,5 mm² de L = 70 metros (solo ida) hasta una electroválvula de 24 V DC que consume Ib = 3 A (cobre γ = 56). ¿Cuántos voltios caen en el cable y qué porcentaje supone?",
+    "opts": [
+      "Caen ΔU = 2,50 V · Supone un 10,4% de pérdida sobre 24 V",
+      "Caen ΔU = 1,12 V · Supone un 4,7% de pérdida sobre 24 V",
+      "Caen ΔU = 4,33 V · Supone un 18,0% de pérdida sobre 24 V",
+      "Caen ΔU = 5,00 V · Supone un 20,8% de pérdida sobre 24 V"
+    ],
+    "ans": 3,
+    "exp": "En continua DC cuenta ida + vuelta (×2): ΔU = (2 × 70 m × 3 A) ÷ (56 × 1,5 mm²) = 420 ÷ 84 = 5,00 V. Sobre 24 V supone (5 ÷ 24) × 100 = 20,8% (¡solo llegan 19 V!). Si te dio 2,50 V olvidaste el ×2 de ida y vuelta."
+  },
+  {
+    "id": 34,
+    "b": "b3",
+    "q": "4. En el embarrado principal de un Cuadro Principal (MSB) con 2 generadores acoplados, la corriente de cortocircuito prevista es Icc = 34 kA. ¿Qué interruptor eliges para una salida de 50 A conectada a esas barras?",
+    "opts": [
+      "Magnetotérmico modular carril DIN 3P 50 A · Icu = 6 kA",
+      "Magnetotérmico modular industrial 3P 50 A · Icu = 15 kA",
+      "Interruptor automático caja moldeada 3P 50 A · Icu = 36 kA",
+      "Interruptor seccionador rotativo en carga 3P 63 A · Icw = 10 kA"
+    ],
+    "ans": 2,
+    "exp": "Regla Icu ≥ Icc: como en barras hay 34 kA de cortocircuito, tanto 6 kA como 15 kA explotarían al abrir un corto; debes instalar caja moldeada MCCB de al menos 36 kA o 50 kA."
+  },
+  {
+    "id": 35,
+    "b": "b3",
+    "q": "5. Usando la regla práctica de taller (~2,5 A por mm² en pletina media ventilada / DIN 43671), ¿qué sección de pletina de cobre por fase se aproxima para un embarrado de 400 A?",
+    "opts": [
+      "Pletina de cobre de 12 × 2 mm (24 mm²)",
+      "Pletina de cobre de 20 × 3 mm (60 mm²)",
+      "Pletina de cobre de 30 × 5 mm (150 mm²)",
+      "Pletina de cobre de 100 × 10 mm (1.000 mm²)"
+    ],
+    "ans": 2,
+    "exp": "30 × 5 mm = 150 mm² (en DIN 43671 soporta ~380–425 A según temperatura/pintado; 20×3 solo aguanta ~200 A y 100×10 es para >1.500 A)."
+  },
+  {
+    "id": 36,
+    "b": "b3",
+    "q": "6. Vas a medir con un analizador de redes un generador marino de 250 kVA a 3×440 V. Calcula su corriente nominal y elige la relación comercial de los Transformadores de Intensidad (TI):",
+    "opts": [
+      "I_gen = 328 A → TIs relación 400 / 5 A y secundario ≥ 2,5 mm²",
+      "I_gen = 568 A → TIs relación 600 / 5 A y secundario ≥ 2,5 mm²",
+      "I_gen = 328 A → TIs relación 250 / 5 A y secundario ≥ 1,5 mm²",
+      "I_gen = 361 A → TIs relación 300 / 5 A y secundario ≥ 2,5 mm²"
+    ],
+    "ans": 0,
+    "exp": "Fórmula 3F en kVA: I = 250.000 VA ÷ (1,732 × 440 V) = 250.000 ÷ 762,1 = 328,0 A. (568 A sale si olvidas √3; 361 A si usas 400 V). Primario TI comercial inmediatamente superior a 328 A → 400 / 5 A con hilo ≥ 2,5 mm²."
+  },
+  {
+    "id": 37,
+    "b": "b3",
+    "q": "7. ⚓ NAVAL (440 V IT): Desde un embarrado de 3×440 V sin neutro necesitas alimentar un cuadro de camarotes a 230 V monofásico con consumo simultáneo de 5.200 VA (+20% margen). ¿Qué transformador eliges?",
+    "opts": [
+      "Transformador monofásico 440 V / 230 V de 4,0 kVA",
+      "Autotransformador 400 V / 230 V de 5,0 kVA conectado a tierra",
+      "Transformador separador 440 V / 230 V de 6,3 kVA (o 7,5 kVA)",
+      "Fuente conmutada 440 V AC / 24 V DC de 6,3 kVA"
+    ],
+    "ans": 2,
+    "exp": "5.200 VA × 1,20 = 6.240 VA → eliges un transformador separador (aislamiento galvánico, nunca autotransformador en marino IT) 440 V / 230 V de 6,3 kVA comerciales."
+  },
+  {
+    "id": 38,
+    "b": "b3",
+    "q": "8. ⚓ Calcula las corrientes nominales de primario (440 V) y secundario (230 V) de ese transformador monofásico naval de 6,3 kVA (6.300 VA) y sus automáticos:",
+    "opts": [
+      "Primario 8,3 A (PIA 10 A 2P D) · Secundario 15,8 A (PIA 20 A 2P C)",
+      "Primario 14,3 A (PIA 16 A 2P D) · Secundario 27,4 A (PIA 32 A 2P C)",
+      "Primario 14,3 A (PIA 16 A 1P+N C) · Secundario 27,4 A (PIA 32 A 1P+N C)",
+      "Primario 27,4 A (PIA 32 A 2P D) · Secundario 14,3 A (PIA 16 A 2P C)"
+    ],
+    "ans": 1,
+    "exp": "Monofásico (sin √3): Primario = 6.300 ÷ 440 = 14,32 A → PIA 16 A 2P Curva D. Secundario = 6.300 ÷ 230 = 27,39 A → PIA 32 A 2P Curva C (en la A dividiste por √3 siendo monofásico; en la C usaste 1P+N prohibido en IT)."
+  },
+  {
+    "id": 39,
+    "b": "b3",
+    "q": "9. ⚓ En una red naval IT de 230 V aislada de tierra (salida de trafo 440/230 V con vigilador Bender), ¿qué diferencia hay entre montar magnetotérmicos «1P+N» frente a «2P» en los circuitos de enchufes?",
+    "opts": [
+      "Son equivalentes en IT porque ambos abren los dos conductores simultáneamente",
+      "El 1P+N es preferible en barcos porque reduce a la mitad el espacio en carril DIN",
+      "El 2P solo está permitido en líneas de corriente continua de 24 V DC y baterías",
+      "El 1P+N no lleva protección en el polo N y está prohibido en IT; se exige 2P"
+    ],
+    "ans": 3,
+    "exp": "En una red IT aislada ambos conductores son activos (no hay neutro puesto a tierra); ante un segundo fallo a masa en otro circuito el corto puede retornar solo por el segundo polo, que en un 1P+N no tiene protección."
+  },
+  {
+    "id": 40,
+    "b": "b3",
+    "q": "10. Un motor marino principal lleva una resistencia anticondensación interna (Space Heater) de 115 W a 230 V AC. ¿Cómo debe gobernarse en el esquema de EPLAN para no dañar el aislamiento ni condensar humedad?",
+    "opts": [
+      "En paralelo directo con la bobina A1-A2 del contactor principal del motor",
+      "A través de un contacto auxiliar NO del contactor principal del motor",
+      "A través de un contacto auxiliar NC del contactor principal del motor",
+      "Conectada en serie con la sonda térmica PTC del devanado estatórico"
+    ],
+    "ans": 2,
+    "exp": "La resistencia caldea el motor únicamente cuando está PARADO (contacto NC del contactor principal); en cuanto el motor arranca, el NC se abre desconectando el caldeo."
+  },
+  {
+    "id": 41,
+    "b": "b3",
+    "q": "11. En un hub de recarga de vehículos eléctricos o inversor fotovoltaico sin aislamiento galvánico puede producirse una fuga a tierra en corriente continua lisa (> 6 mA DC). ¿Qué diferencial es el único que no se satura?",
+    "opts": [
+      "Interruptor diferencial Clase AC superinmunizado",
+      "Interruptor diferencial Clase A selectivo de cabecera",
+      "Interruptor diferencial Clase F multifrecuencia",
+      "Interruptor diferencial Clase B para continua lisa"
+    ],
+    "ans": 3,
+    "exp": "Una corriente continua lisa satura magnéticamente el toroide de los diferenciales Clase AC, A y F dejándolos ciegos; solo el Clase B incorpora detección fluxgate para continua lisa."
+  },
+  {
+    "id": 42,
+    "b": "b3",
+    "q": "12. Dimensionas la protección de un string solar fotovoltaico que trabaja a 750 V DC e Isc = 13 A. ¿Qué protección eliges en la caja de strings?",
+    "opts": [
+      "Magnetotérmico modular estándar 2P 16 A Curva C (400 V AC)",
+      "Base seccionable y cartuchos fusibles 16 A clase gPV (1.000 V DC)",
+      "Base seccionable y cartuchos fusibles 16 A clase aM (690 V AC)",
+      "Interruptor diferencial modular 2P 25 A / 30 mA Clase AC"
+    ],
+    "ans": 1,
+    "exp": "A 750 V en corriente continua (sin paso por cero de onda) un PIA de 400 V AC arde sin apagar el arco; en strings fotovoltaicos se exigen fusibles clase gPV (1.000/1.500 V DC) o interruptores DC para esa tensión."
+  },
+  {
+    "id": 43,
+    "b": "b3",
+    "q": "13. En una especificación técnica piden manguera «RZ1-K (AS) 0,6/1 kV 4G16». ¿Qué significan exactamente las siglas Z1, -K y 4G16?",
+    "opts": [
+      "Z1 = cubierta PVC · -K = cobre rígido clase 1 · 4G16 = 4 fases sin tierra de 16 mm²",
+      "Z1 = libre halógenos · -K = cobre flexible · 4G16 = 3 fases + PE de 16 mm²",
+      "Z1 = armado acero · -K = conductor aluminio · 4G16 = 4 hilos de calibre 16 AWG",
+      "Z1 = pantalla cobre · -K = goma silicona · 4G16 = 4 pares trenzados de 1,6 mm²"
+    ],
+    "ans": 1,
+    "exp": "R = aislamiento XLPE 90°C; Z1 = poliolefina libre de halógenos; -K = cobre flexible clase 5 para instalación fija; y la 'G' en 4G16 indica que uno de los 4 conductores es Amarillo-Verde (4X16 sería sin Amarillo-Verde)."
+  },
+  {
+    "id": 44,
+    "b": "b3",
+    "q": "14. Alimentas un ventilador de techo de armario (45 W a 230 V AC) usando hilo de 1,5 mm² (Iz = 15 A). ¿Qué corriente consume y qué magnetotérmico es más adecuado proyectar?",
+    "opts": [
+      "Ib = 0,20 A · Magnetotérmico 16 A Curva C acorde al hilo de 1,5 mm²",
+      "Ib = 5,10 A · Magnetotérmico 6 A Curva C acorde al consumo nominal",
+      "Ib = 0,20 A · Conexión directa a barras sin PIA por usar hilo 1,5 mm²",
+      "Ib = 0,20 A · Magnetotérmico 2 A Curva C protegiendo cable y equipo"
+    ],
+    "ans": 3,
+    "exp": "I = 45 W ÷ 230 V ≈ 0,20 A. Poner un PIA de 16 A incumpliría In ≤ Iz (16 > 15) y dejaría desprotegido el bobinado fino del ventilador; un PIA de 2 A protege tanto el hilo de 1,5 mm² como el equipo."
+  },
+  {
+    "id": 45,
+    "b": "b3",
+    "q": "15. En un cuadro principal MSB de 800 A (Icc = 35 kA) sacas 3 hilos para alimentar los fusibles del voltímetro y del vigilador Bender. ¿Cómo se ejecuta ese tramo corto desde las pletinas hasta los portafusibles?",
+    "opts": [
+      "Con hilo estándar de 0,5 mm² canalizado junto a las mangueras de entradas analógicas",
+      "Con cable de doble aislamiento en tramo ultracorto hasta fusibles de alto poder de corte",
+      "Intercalando un diferencial modular de 25 A / 30 mA atornillado directo a las pletinas",
+      "Con manguera apantallada de bus de campo Profinet embornada directa a las tres pletinas"
+    ],
+    "ans": 1,
+    "exp": "Todo tramo aguas arriba de la primera protección que nace de barras principales de alta Icc se realiza lo más corto posible con cable unipolar de aislamiento reforzado 1,8/3 kV (NSGAFÖU) hacia fusibles de alto poder de corte."
+  },
+  {
+    "id": 46,
+    "b": "b4",
+    "q": "CASO 1/15 · Enunciado: «Bomba de achique de servicio normal de 15 kW a 3×400 V · 50 Hz (cosφ = 0,85, η = 0,89) en arranque directo». Calcula Ib y selecciona toda su rama:",
+    "opts": [
+      "Ib = 28,6 A · Guardamotor 24–32 A · Contactor 32 A AC-3 · Manguera 4G6 mm²",
+      "Ib = 21,7 A · Guardamotor 20–25 A · Contactor 25 A AC-3 · Manguera 4G4 mm²",
+      "Ib = 28,6 A · Guardamotor 20–25 A · Contactor 25 A AC-3 · Manguera 4G4 mm²",
+      "Ib = 36,2 A · Guardamotor 30–40 A · Contactor 40 A AC-3 · Manguera 4G10 mm²"
+    ],
+    "ans": 0,
+    "exp": "Ib = 15.000 ÷ (1,732 × 400 × 0,85 × 0,89) = 15.000 ÷ 524,1 = 28,62 A → Guardamotor 24–32 A ajustado a 28,6 A + Contactor 32 A AC-3 + Manguera 4G6 mm² (soporta ~40 A)."
+  },
+  {
+    "id": 47,
+    "b": "b4",
+    "q": "CASO 2/15 · Enunciado: «Central hidráulica de timón a 3×440 V · 60 Hz (IT) con 2 motores de 7,5 kW (cosφ=0,85, η=0,88) que en maniobra de emergencia entran LOS DOS a la vez + 1,5 A auxiliares (+20% margen)». Calcula la acometida:",
+    "opts": [
+      "Ib total = 14,7 A → Con +20% = 17,6 A → General 3P 20 A y manguera 4G4 mm²",
+      "Ib total = 31,5 A → Con +20% = 37,8 A → General 4P 40 A y manguera 5G6 mm²",
+      "Ib total = 27,8 A → Con +20% = 33,4 A → General 3P 40 A y manguera 4G10 mm²",
+      "Ib total = 44,2 A → Con +20% = 53,0 A → General 3P 63 A y manguera 4G16 mm²"
+    ],
+    "ans": 2,
+    "exp": "Cada motor 7,5 kW a 440 V: 7.500 ÷ (1,732 × 440 × 0,85 × 0,88) = 13,16 A. Los dos juntos + aux = (2 × 13,16) + 1,5 = 27,82 A. Con +20% margen = 33,4 A → General 3P 40 A (sin neutro en 440 V IT, no 4P/5G!) y manguera 4G10 mm²."
+  },
+  {
+    "id": 48,
+    "b": "b4",
+    "q": "CASO 3/15 · En ese cuadro de timón donde SOLO llegan L1, L2, L3 (3×440 V AC sin neutro) y PE, necesitas 24 V DC (consumo simultáneo 7,2 A + 25% margen). ¿Qué fuente y protección de entrada proyectas?",
+    "opts": [
+      "Fuente entrada 100–240 V AC conectada entre L1 y PE · Salida 24 V DC / 10 A",
+      "Fuente entrada 380–500 V AC (2F/3F) con PIA 2P/3P D · Salida 24 V DC / 10 A",
+      "Fuente entrada 100–240 V AC conectada entre L1 y L2 · Salida 24 V DC / 10 A",
+      "Fuente entrada 380–500 V AC (2F/3F) con PIA 2P/3P D · Salida 24 V DC / 5 A"
+    ],
+    "ans": 1,
+    "exp": "Salida: 7,2 A × 1,25 = 9,0 A → Fuente de 10 A (5 A en la D se queda corta). Entrada: a 440 V sin neutro una fuente de 100–240 V estallaría entre L1-L2 y usar PE está prohibidísimo; eliges fuente industrial 380–500 V AC (o trafo previo 440/230 V)."
+  },
+  {
+    "id": 49,
+    "b": "b4",
+    "q": "CASO 4/15 · A un cuadro industrial solo llegan 3 fases + tierra (3×400 V + PE, sin Neutro). El cliente pide enchufe Schuko de 230 V AC (10 A máx. para portátil de programación) en el interior del armario. ¿Qué proyectas?",
+    "opts": [
+      "Conectar el enchufe entre fase L1 y barra de Tierra PE tras un diferencial 30 mA",
+      "Colocar un divisor resistivo de potencia entre L1 y L2 para reducir de 400 V a 230 V",
+      "Transformador 400/230 V de 250 VA con PIA primario 2P 2 A D y secundario 16 A C",
+      "Transformador 400/230 V de 2,5 kVA con PIA primario 2P 10 A D y secundario 10 A C"
+    ],
+    "ans": 3,
+    "exp": "10 A a 230 V requieren S = 230 V × 10 A = 2.300 VA → transformador 400/230 V de al menos 2,5 kVA (primario: 2.500 ÷ 400 = 6,25 A → PIA 10 A 2P Curva D). En la C un trafo de 250 VA solo da 1,1 A!"
+  },
+  {
+    "id": 50,
+    "b": "b4",
+    "q": "CASO 5/15 · Pides el BOM completo en EPLAN para un inversor de giro de una grúa de 4 kW a 3×400 V (cosφ = 0,83, η = 0,86). Calcula Ib y marca la lista de materiales correcta:",
+    "opts": [
+      "Ib = 8,1 A → 1 Guardamotor 6–10 A + 2 Contactores 9 A AC-3 + Enclavamiento + 4G2,5",
+      "Ib = 8,1 A → 2 Guardamotores 6–10 A + 1 Contactor 9 A AC-3 + Relé térmico + 4G2,5",
+      "Ib = 14,0 A → 1 Guardamotor 13–18 A + 2 Contactores 18 A AC-3 + Enclavamiento + 4G2,5",
+      "Ib = 5,8 A → 1 Guardamotor 4–6,3 A + 2 Contactores 9 A AC-1 + Enclavamiento + 4G1,5"
+    ],
+    "ans": 0,
+    "exp": "Ib = 4.000 ÷ (1,732 × 400 × 0,83 × 0,86) = 4.000 ÷ 494,5 = 8,09 A → 1 solo Guardamotor 6–10 A arriba + 2 Contactores de 9 A AC-3 (-K1 derecha, -K2 izquierda) con pieza de enclavamiento mecánico y contactos NC cruzados."
+  },
+  {
+    "id": 51,
+    "b": "b4",
+    "q": "CASO 6/15 · Al cablear la fuerza de ese inversor de giro entre los contactores -K1 (bornes 1-3-5 / 2-4-6) y -K2 (bornes 1-3-5 / 2-4-6), ¿qué puentes debes trazar en EPLAN?",
+    "opts": [
+      "Arriba puenteas 1-5, 3-3, 5-1 y abajo puenteas también 2-6, 4-4, 6-2",
+      "Arriba puenteas 1-1, 3-3, 5-5 y abajo puenteas también 2-2, 4-4, 6-6",
+      "Arriba puenteas 1-1, 3-3, 5-5 y abajo cruzas dos fases: 2-6, 4-4, 6-2",
+      "Arriba unes 1-3-5 juntos en estrella y abajo llevas 2-4-6 hacia el motor"
+    ],
+    "ans": 2,
+    "exp": "¡Trampa clásica la A! Si inviertes dos fases arriba Y las vuelves a invertir abajo, deshaces el cambio y gira hacia el mismo lado. Se puentea igual en un lado (1-1, 3-3, 5-5) y se cruzan dos fases SOLO en el otro lado (2-6, 4-4, 6-2)."
+  },
+  {
+    "id": 52,
+    "b": "b4",
+    "q": "CASO 7/15 · Un variador de 5,5 kW se gobierna desde PLC con: Marcha digital, Velocidad variable 4–20 mA (a 45 m de distancia) y Lectura de fallo. ¿Qué tarjetas de PLC y cables proyectas?",
+    "opts": [
+      "1 DO + 1 AO (4–20 mA apantallado) + 1 DI (desde contacto fallo del VFD)",
+      "1 DI + 1 AI (4–20 mA sin pantalla junto a los 400 V) + 1 DO (hacia fallo)",
+      "3 salidas digitales DO a relé por una única manguera de fuerza 7G1,5 mm²",
+      "1 salida analógica 0–10 V por hilo suelto sin pantalla pegado a salida U-V-W"
+    ],
+    "ans": 0,
+    "exp": "El PLC envía Marcha por Salida Digital (DO), envía consigna de velocidad por Salida Analógica (AO 4–20 mA, inmune a caída en 45 m con par apantallado) y recibe el contacto seco del VFD en una Entrada Digital (DI)."
+  },
+  {
+    "id": 53,
+    "b": "b4",
+    "q": "CASO 8/15 · De la caja de bornas de un motor de 22 kW salen 6 bornes de fuerza + 2 hilitos marcados «TP1 - TP2 (Sonda PTC)». ¿Cómo conectas TP1-TP2 en tu cuadro?",
+    "opts": [
+      "En serie directa con la alimentación de 230 V AC de la bobina del contactor",
+      "En serie con 24 V DC atacando directamente una entrada digital estándar del PLC",
+      "En paralelo con los bornes 95-96 del relé térmico bimetálico unidos a tierra PE",
+      "A los bornes T1-T2 de un relé evaluador de termistancias PTC o entrada PTC VFD"
+    ],
+    "ans": 3,
+    "exp": "Una termistancia PTC varía bruscamente su resistencia en ohmios y soporta solo ~2,5 V DC de medida: conectarla a 230 V AC la quema, y a una DI normal de 24 V DC tampoco dispara en el umbral normativo (requiere relé evaluador PTC o entrada PTC dedicada)."
+  },
+  {
+    "id": 54,
+    "b": "b4",
+    "q": "CASO 9/15 · Calcula la acometida trifásica 3×400 V (corta, L = 15 m, cosφ = 0,85) para un cuadro de maquinaria con consumo simultáneo Ib = 72 A (cables unipolares XLPE 90 °C en bandeja perforada):",
+    "opts": [
+      "Interruptor General 80 A · Conductores de fase de 25 mm² (Iz = 96 A) + PE 16 mm²",
+      "Interruptor General 63 A · Conductores de fase de 16 mm² (Iz = 76 A) + PE 16 mm²",
+      "Interruptor General 80 A · Conductores de fase de 16 mm² (Iz = 76 A) + PE 16 mm²",
+      "Interruptor General 100 A · Conductores de fase de 25 mm² (Iz = 96 A) + PE 6 mm²"
+    ],
+    "ans": 0,
+    "exp": "Con Ib = 72 A: 63 A es menor que Ib; el siguiente calibre es In = 80 A. En la C el cable de 16 mm² (Iz = 76 A) es menor que 80 A (incumple In ≤ Iz). Con 25 mm² (Iz = 96 A ≥ 80 A) y PE de 16 mm² cumple tanto Ib ≤ In ≤ Iz como la norma de tierra PE!"
+  },
+  {
+    "id": 55,
+    "b": "b4",
+    "q": "CASO 10/15 · Según IEC 60364 / REBT, tienes una acometida con fases de cobre de 50 mm² y otra salida con fases de 10 mm². ¿Qué sección mínima reglamentaria debe tener el conductor PE (Tierra) en cada una?",
+    "opts": [
+      "En la de 50 mm² → PE de 16 mm² · En la de 10 mm² → PE de 6 mm²",
+      "En la de 50 mm² → PE de 25 mm² · En la de 10 mm² → PE de 10 mm²",
+      "En la de 50 mm² → PE de 50 mm² · En la de 10 mm² → PE de 4 mm²",
+      "En la de 50 mm² → PE de 10 mm² · En la de 10 mm² → PE de 10 mm²"
+    ],
+    "ans": 1,
+    "exp": "Regla de secciones PE: 1) Para fases S ≤ 16 mm², el PE es IGUAL a la fase (10 mm² → PE 10 mm²); 2) Para fases S > 35 mm², el PE es al menos S ÷ 2 (50 ÷ 2 = 25 mm²)."
+  },
+  {
+    "id": 56,
+    "b": "b4",
+    "q": "CASO 11/15 · Un cliente exige parada de emergencia con nivel de prestaciones PLd (ISO 13849-1) sobre un motor gobernado por contactor (sin variador). ¿Qué arquitectura debes dibujar en EPLAN?",
+    "opts": [
+      "Seta 1NC a entrada DI de un PLC estándar cortando la salida DO por programa",
+      "Seta 2NC conectada directamente interrumpiendo el cable de red Ethernet Profinet",
+      "Seta 1NO accionando bobina de disparo a emisión de un PIA sin chequeo de estado",
+      "Seta 2NC a relé de seguridad cortando 2 contactores en serie con lazo NC (EDM)"
+    ],
+    "ans": 3,
+    "exp": "Para alcanzar PLd con contactores se requiere redundancia (2 canales en la seta + 2 contactores de fuerza en serie) y diagnóstico (lazo de retroalimentación EDM con contactos NC espejo en serie con el rearme del relé de seguridad)."
+  },
+  {
+    "id": 57,
+    "b": "b4",
+    "q": "CASO 12/15 · Un armario estanco en cubierta exterior disipa 600 W internos; la temperatura exterior en verano alcanza 42 °C y la electrónica interna no debe pasar de 35 °C manteniendo IP66. ¿Qué eliges?",
+    "opts": [
+      "Dos ventiladores con rejilla filtrante de gran caudal (350 m³/h) en lados opuestos",
+      "Una resistencia calefactora de 250 W gobernada por termostato e higrostato digital",
+      "Climatizador compresor de cuadro o intercambiador aire-agua manteniendo IP66",
+      "Un techo parasol ventilado con rejillas abiertas por convección natural sin filtro"
+    ],
+    "ans": 2,
+    "exp": "Como T_exterior (42 °C) es MAYOR que T_interna máxima (35 °C), meter aire de la calle con ventiladores calentaría aún más el armario (y perdería el IP66); es obligatorio enfriamiento activo (climatizador o aire-agua) en circuito cerrado."
+  },
+  {
+    "id": 58,
+    "b": "b4",
+    "q": "CASO 13/15 · Montas en EPLAN un regletero -X2 con 12 bornas pasantes de 6 mm² (Phoenix UT 6) puenteadas de 2 en 2. ¿Qué accesorios debes añadir al BOM para que taller pueda montarlo completo?",
+    "opts": [
+      "Únicamente las 12 bornas UT 6 porque la caja ya trae tapas, puentes y topes incluidos",
+      "12 bornas UT 6 + 1 tapa final + 2 topes carril DIN + 6 puentes 2P + marcadores",
+      "12 bornas UT 6 + 12 tapas finales aislantes intercaladas entre cada pareja del mismo polo",
+      "12 bornas UT 2,5 forzadas a 6 mm² + 1 puente peine continuo de 12 polos sin seccionar"
+    ],
+    "ans": 1,
+    "exp": "Las bornas vienen abiertas por una cara: el extremo libre del bloque lleva 1 tapa final aislante (más separadores si cambian tensiones distintas), 2 topes mecánicos a los extremos en el carril DIN, los 6 puentes enchufables de 2 polos y la rotulación."
+  },
+  {
+    "id": 59,
+    "b": "b4",
+    "q": "CASO 14/15 · En taller instalan por error un contactor con bobina grabada «24 V 50/60 Hz» (resistencia DC del hilo = 6 Ω, impedancia AC = 48 Ω) en un mando de 24 V DC continua. Calcula qué corriente pasa en DC:",
+    "opts": [
+      "Circulan I = 0,50 A (12 W) igual que en alterna y trabaja sin calentarse",
+      "Circulan I = 0,00 A (0 W) porque la continua no atraviesa el devanado",
+      "Circulan I = 0,25 A (6 W) y no tiene fuerza magnética para cerrar polos",
+      "Circulan I = 4,00 A (96 W) en lugar de 0,50 A y se quema la bobina"
+    ],
+    "ans": 3,
+    "exp": "En 50 Hz: I_AC = 24 V ÷ 48 Ω = 0,50 A (12 VA). Pero en continua DC (0 Hz) no hay reactancia inductiva y solo frena la resistencia óhmica: I_DC = 24 V ÷ 6 Ω = 4,00 A (P = 24 × 4 = 96 W → se quema en minutos!)."
+  },
+  {
+    "id": 60,
+    "b": "b4",
+    "q": "CASO 15/15 · CASO FINAL GLOBAL: Cuadro naval a 3×440 V · 60 Hz IT para un cabrestante de 11 kW (cosφ=0,85, η=0,89) situado a 180 metros (γ=48, ΔU máx. 5% = 22 V, mando 24VDC). Calcula Ib y la manguera final:",
+    "opts": [
+      "Ib = 19,1 A · Guardamotor 17–23 A · Contactor 25 A (24VDC) · Por caída sale 5,0 mm² → Manguera 4G6 mm² LSZH",
+      "Ib = 21,0 A · Guardamotor 20–25 A · Contactor 25 A (440VAC) · Por caída sale 3,1 mm² → Manguera 4G4 mm² PVC",
+      "Ib = 19,1 A · Guardamotor 17–23 A · Contactor 18 A (24VDC) · Por caída sale 2,4 mm² → Manguera 4G2,5 mm² LSZH",
+      "Ib = 14,4 A · Guardamotor 13–18 A · Contactor 18 A (24VDC) · Por caída sale 3,8 mm² → Manguera 4G4 mm² LSZH"
+    ],
+    "ans": 0,
+    "exp": "1º Ib a 440 V = 11.000 ÷ (1,732 × 440 × 0,85 × 0,89) = 19,08 A. 2º Guardamotor 17–23 A + Contactor 25 A AC-3 bobina 24VDC. 3º Por calentamiento bastaría 4 mm², PERO a 180 m: S = (1,732 × 180 × 19,1 × 0,85) ÷ (48 × 22) = 5.061 ÷ 1.056 = 4,79 mm² ≈ 5 mm² → subes a 4G6 mm² LSZH!"
+  }
+];
 
     const FORMULA_MAP = {
-      1:'Monofásica resistiva (cosφ = 1): Ib = P (W) ÷ U (230 V) · En carga continua 100%, sube a calibre comercial In ≥ Ib × 1,25 y elige cable con Iz > In.',
-      2:'Regla de coordinación: Ib (consumo) ≤ In (magnetotérmico) ≤ Iz (aguante del cable). Si In > Iz, el cable arde sin saltar el automático.',
-      3:'Motor Trifásico 400V: Ib = P (en W) ÷ (1,732 × 400 × cosφ × η) · Pasa kW a W multiplicando × 1.000 (7,5 kW = 7.500 W). Atajo rápido: Ib ≈ kW × 2.',
-      4:'Motor Trifásico Naval 440V: Ib = P (en W) ÷ (1,732 × 440 × cosφ × η) · A más tensión, menos corriente para dar la misma potencia (Atajo 440V: Ib ≈ kW × 1,8).',
-      5:'Corriente Continua (24V DC): Suma las potencias P_total (W) y divide Ib = P_total ÷ 24 V (sin √3 ni cosφ).',
-      6:'Aplica Ib ≤ In ≤ Iz · Calibres PIA: 16, 20, 25, 32, 40 A · Tabla rápida cables: 4 mm² (~31 A, máx 25A) | 6 mm² (~40 A, máx 32A).',
-      7:'Curvas magnéticas (a cuántos múltiplos de In dispara al instante): Z (2–3×In, electrónica/PLC) · B (3–5×In) · C (5–10×In) · D (10–20×In).',
-      8:'Pico magnético inicial (inrush) de un transformador ≈ 12–15 × In · Curva C salta a 5–10×In; Curva D aguanta 10–20×In sin perder el térmico de 4 A.',
-      9:'Transformador Monofásico (en VA, ¡SIN cosφ!): I_primario = VA ÷ U_primario · I_secundario = VA ÷ U_secundario.',
-      10:'Corrección real del cable: Iz_real = Iz_tabla × k_temperatura × k_agrupamiento (en barcos IEC 60092 se diseña siempre a 45 °C ambiente).',
-      11:'1º Calcula Ib = P (W) ÷ (1,732 × 400 × 0,86 × 0,91) (o atajo kW × 2) → 2º Elige In > Ib y sección Cu con Iz > In (10 mm² aguanta ~50–60 A).',
-      12:'Escala comercial estándar de magnetotérmicos: 2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A.',
-      13:'Escala europea IEC de secciones de cobre (mm²): 0,5 · 0,75 · 1 · 1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 · 35 · 50 · 70 · 95.',
-      14:'Interruptor General: I_diseño = (Suma solo de cargas que funcionan A LA VEZ) × 1,20 (+20% reserva) → Sube al siguiente calibre comercial.',
-      15:'Aparamenta: Seccionador = corte manual sin disparo automático · Magnetotérmico = corte manual + disparo automático térmico y magnético.',
-      16:'Arranque Directo: Guardamotor con rango que abrace Ib (ruleta al 100% de Ib) + Contactor AC-3 comercial ≥ Ib (9, 12, 18, 25 A) + Cable Iz > In.',
-      17:'Coordinación separada: Guardamotor magnético (MA) o fusibles aM cortan cortocircuitos; el Relé Térmico abre maniobra (95-96) en sobrecarga.',
-      18:'Estrella-Triángulo: KM1 (Línea) y KM3 (Δ) = 0,58 × In · Relé Térmico bajo KM1 = 0,58 × In · KM2 (Estrella) = 0,33 × In → Elige calibres AC-3 ≥ cada valor.',
-      19:'Regla placa motor Y-Δ: La tensión MENOR de la placa (conexión Δ) debe coincidir con la tensión entre fases de tu red (400 V).',
-      20:'Ubicación del térmico en Y-Δ: Arriba antes de bifurcar pasa el 100% de In; debajo de KM1 (dentro de fase triángulo) pasa In ÷ 1,732 = 0,58 × In.',
-      21:'Variadores VFD: Protección según tabla fabricante + manguera motor apantallada + si lleva diferencial en red TT/TN usar Tipo B 300 mA (30 mA AC salta por filtro EMC).',
-      22:'STO (Safe Torque Off): Doble canal 24VDC que apaga electrónicamente los IGBT del variador con nivel SIL3 / PLe.',
-      23:'Fuente 24VDC: Pasa W de bobinas a amperios con I = W ÷ 24 · Suma todos los amperios simultáneos · Multiplica × 1,30 (+30% margen) → Calibres: 2,5 · 5 · 10 · 20 A.',
-      24:'Disparo magnético C4 exige 20–40 A, pero una fuente conmutada de 10 A recorta corriente a ~12 A (cae a 0V sin saltar el C4) → Usar protector electrónico 24VDC.',
-      25:'Fusibles IEC: Clase gG = línea general (sobrecarga + corto) · Clase aM = acompañamiento Motor (aguanta pico arranque 7×In, exige relé térmico).',
-      26:'Softstarter (tiristores solo en rampa de arranque/paro, luego 50 Hz fijos) vs Variador VFD (controla revoluciones todo el tiempo).',
-      27:'En un contactor, los polos de fuerza L1-L2-L3 aguantan 690V, pero la bobina A1-A2 debe pedirse a la tensión del circuito de MANDO (24V DC).',
-      28:'Consumo bobina: I = P (W) ÷ 24 V · Compara con el máximo por salida digital a transistor del PLC (0,5 A máx. típico).',
-      29:'Contactos relé térmico: 95-96 = NC (abre para cortar bobina/paro) · 97-98 = NO (cierra para encender piloto o entrada de fallo).',
-      30:'Norma EN 50005 (mira la 2ª cifra): .1-.2 = Normalmente Cerrado (NC) · .3-.4 = Normalmente Abierto (NO).',
-      31:'Caída de tensión 3F: S = (1,732 × L × Ib × cosφ) ÷ (γ × ΔU_máx) · Límite fuerza = 5% de 400V (20 V). Se elige siempre la MAYOR entre sección por Iz y por ΔU.',
-      32:'Pasar % a Voltios: ΔU_máx (V) = (% ÷ 100) × U_nominal → Calcula el 3% de 230 V y el 5% de 400 V.',
-      33:'Caída en 24V DC (ida+vuelta ×2): ΔU = (2 × L × Ib) ÷ (56 × S) · % caída = (ΔU ÷ 24 V) × 100.',
-      34:'Poder de corte: Icu (kA interruptor) ≥ Icc (kA cortocircuito en barras). Con 32 kA en barras MSB hace falta caja moldeada MCCB ≥ 36 kA.',
-      35:'Chequeo rápido embarrados de cobre: ~2 a 3 A por mm² de sección transversal (Ancho × Grosor mm), confirmando en tabla DIN 43671.',
-      36:'Transformadores de Intensidad (TI): Elige primario comercial .../5 A inmediatamente superior a Ib_máx y cable secundario ≥ 2,5 mm².',
-      37:'En barco 3×440V IT sin neutro: Para alimentar cargas de 230V necesitas un transformador reductor/separador 440V / 230V (kVA ≥ consumo + margen).',
-      38:'Transformador monofásico 440V/230V (en VA = kVA × 1.000): I_prim = VA ÷ 440 V · I_sec = VA ÷ 230 V → Aplica Ib ≤ In ≤ Iz en ambos lados.',
-      39:'En redes IT aisladas no hay neutro a tierra (ambos hilos son activos): exigen corte Y protección térmica/magnética en ambos polos (2P, nunca 1P+N).',
-      40:'Resistencia caldeo motor (Space Heater): Debe encenderse SOLO a motor parado usando un contacto auxiliar NC del contactor del motor.',
-      41:'Jerarquía Diferenciales: Tipo AC (senoidal) < Tipo A (pulsante) < Tipo F (VFD 1F) < Tipo B (VFD 3F, fotovoltaica, cargadores VE y continua lisa).',
-      42:'En corriente continua (DC solar / baterías) no hay paso por cero de la onda: un automático AC no apaga el arco → usar fusibles gPV / PIA DC.',
-      43:'Designación cables: R = XLPE 90°C · Z1 = Libre halógenos · -K = Cobre flexible clase 5 (cuadros/bandejas) · (AS) = Alta seguridad.',
-      44:'Regla Ib ≤ In ≤ Iz: Con Ib = 0,25 A y cable Iz = 15 A, poner In = 2 A cumple 0,25 ≤ 2 ≤ 15 y protege mucho mejor el ventilador.',
-      45:'Derivación desde embarrado de alta potencia: Tramo corto (<1–3 m) con aislamiento reforzado a prueba de corto hasta fusible/PIA de alto poder de corte (kA).',
-      46:'Motor 400V: Ib ≈ kW × 2 (o 15.000 ÷ 518) → Guardamotor rango Ib + Contactor AC-3 ≥ Ib + Manguera 4G con Iz > In.',
-      47:'Motor 440V naval: Ib ≈ kW × 1,8 · Como en emergencia entran LOS DOS motores: I_total = (2 × Ib + mando) × 1,20 → General 3P + Sección Cu.',
-      48:'¡Mira la tensión de entrada! En red 440V sin neutro la fuente debe admitir 380–500V AC · Salida: I_fuente ≥ 8 A × 1,25 → Calibre comercial 10 A.',
-      49:'En acometida 3×400V + PE (sin N): Entre fases hay 400V y el PE es sagrado → usa equipos a 400V (2P) o pon Transformador de mando 400V/230V.',
-      50:'BOM Inversor de giro (Ib = 6,5 A): 1 Guardamotor (6–10A) + Auxiliar + 2 Contactores AC-3 ≥ 6,5A (9A) + Enclavamiento mecánico K1-K2 + Bornero + Cable.',
-      51:'Para invertir el giro de un motor trifásico: Mantén igual arriba L1-L2-L3 e intercambia DOS fases abajo entre la salida de K1 y K2 (ej. 2↔6).',
-      52:'Interfaz PLC ↔ Variador: 1 DO (Marcha) + 1 AO (4–20mA / 0–10V con cable apantallado) + Contacto relé de avería del VFD a DI del PLC.',
-      53:'Sonda PTC de motor: Funciona a muy baja tensión DC de medida → conectar solo a bornes T1-T2 de relé específico PTC o entrada PTC del variador.',
-      54:'Aplica Ib ≤ In ≤ Iz: Para Ib = 55 A → Siguiente escalón comercial In = 63 A → Sección de cobre con Iz > 63 A (16 mm² aguanta ~76 A).',
-      55:'Regla sección Tierra PE: Si fase ≤ 16 mm² → PE = misma sección que fase; si fase = 25 o 35 mm² → PE = 16 mm²; si fase > 35 mm² → PE ≥ mitad.',
-      56:'Paro emergencia PLd/SIL2: Seta doble canal NC → Relé de seguridad → 2 contactores en serie (o STO) + retroalimentación NC (EDM).',
-      57:'Térmica de armario: Si T_ambiente (40 °C) ≥ T_interna deseada (35 °C) o exigen mantener IP66 cerrado, un ventilador no sirve → Climatizador / intercambiador.',
-      58:'Bornas carril DIN: El número indica mm² nominales (UT 4 = 4 mm²) + en BOM añadir tapa final aislante, topes de carril DIN, puentes y marcadores.',
-      59:'Bobina 24V AC vs 24V DC: En DC (0 Hz) desaparece la reactancia inductiva de una bobina AC y pasa corriente excesiva quemándola.',
-      60:'Receta de 4 pasos: 1º Calcular Ib → 2º Elegir Protección In (2P/3P) → 3º Elegir Contactor AC-3 (y bobina) → 4º Elegir Sección Cu (por Iz y ΔU).'
-    };
+  "1": "Monofásica resistiva (cosφ = 1): Ib = P (W) ÷ 230 V · En carga continua 100%, calcula In ≥ Ib × 1,25 y elige cable con Iz > In.",
+  "2": "Comprueba en las 4 opciones la regla Ib ≤ In ≤ Iz: busca en cuál el calibre del magnetotérmico (In) supera lo que aguanta el cable (Iz).",
+  "3": "Motor Trifásico 400 V: Ib = P (en W) ÷ (1,732 × 400 × cosφ × η) · Pasa kW a W (×1.000).",
+  "4": "Motor Trifásico Naval 440 V: Ib = P (en W) ÷ (1,732 × 440 × cosφ × η) → Elige guardamotor cuyo rango incluya Ib y contactor AC-3 ≥ Ib.",
+  "5": "Continua 24 V DC: Suma todas las potencias (recuerda multiplicar 4 × 18 W) → Ib = P_total (W) ÷ 24 V.",
+  "6": "Aplica Ib ≤ In ≤ Iz para Ib = 43 A: descarta donde In < 43 A y donde In > Iz del cable.",
+  "7": "Multiplica In = 6 A por los umbrales magnéticos: Curva Z (2–3×In) · Curva B (3–5×In) · Curva C (5–10×In) · Curva D (10–20×In).",
+  "8": "Transformador Monofásico (en VA, sin cosφ ni √3): I_prim = S (VA) ÷ U_prim (400 V) + Curva D para soportar el pico de magnetización.",
+  "9": "Transformador 1F (sin cosφ): I_prim = 1.000 ÷ 400 V (Curva D) · I_sec = 1.000 ÷ 24 V → Elige PIA ≥ I_sec y cable con Iz > PIA.",
+  "10": "Capacidad corregida del cable: Iz_real = Iz_base × k_temp × k_agrup · El magnetotérmico máximo admisible debe cumplir In ≤ Iz_real.",
+  "11": "1º Ib = 30.000 ÷ (1,732 × 400 × 0,86 × 0,92) → 2º Aplica Ib ≤ In ≤ Iz_corr.",
+  "12": "Revisa la serie comercial de magnetotérmicos: 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A.",
+  "13": "Resistencia Trifásica (cosφ = 1 y η = 1): Ib = P (W) ÷ (1,732 × 400 × 1) + margen continuo ×1,25.",
+  "14": "Suma SOLO las cargas que pueden coincidir a la vez (no sumes la bomba de reserva enclavada) y multiplica el total × 1,25.",
+  "15": "Un seccionador no dispara solo: el automático aguas arriba debe proteger el cable (In ≤ Iz = 54 A) y no superar los 63 A del seccionador.",
+  "16": "Arranque Directo: Guardamotor rango que incluya Ib (ajustado al 100% Ib) + Contactor AC-3 comercial ≥ Ib (9, 12, 18, 25 A) + Cable.",
+  "17": "Motor con relé térmico: Fusibles clase aM (≥ In) + Contactor categoría AC-3 (≥ In) + Relé térmico regulado al 100% de In.",
+  "18": "Estrella-Triángulo: KM1 y KM3 = 0,58 × In · Relé térmico bajo KM1 = 0,58 × In · KM2 (Estrella) = 0,33 × In → Sube a calibres AC-3 (9, 12, 18, 25, 32, 40, 50, 65 A).",
+  "19": "En Estrella-Triángulo la tensión menor de la placa (conexión Δ) debe coincidir con la tensión entre fases de la red.",
+  "20": "Mira la posición en el esquema: arriba en la línea general (antes de bifurcar a KM1 y KM3) circula el 100% de In.",
+  "21": "Variador Trifásico en red TT: Calibre ≥ Ib + Clase B (continua lisa) + 300 mA industrial (para no saltar por fugas del filtro EMC).",
+  "22": "Pasa W de válvulas a A: I = (6 × 12 W) ÷ 24 V · Suma todos los consumos en A (incluyendo 20 × 0,025 A) · Multiplica × 1,30 → Fuente DIN (5, 10, 20 A).",
+  "23": "Calcula el disparo instantáneo de un C4 (5 a 10 × 4 A) y compáralo con los 6,5 A máximos que entrega la fuente en cortocircuito.",
+  "24": "Calcula I_bobina = P (W) ÷ 24 V y compárala con los 0,5 A máximos que soporta la salida a transistor del PLC.",
+  "25": "Línea general sin relé térmico = Fusible clase gG, cumpliendo Ib (34 A) ≤ In ≤ Iz (54 A).",
+  "26": "Carga resistiva trifásica: Ib = P (W) ÷ (1,732 × 400 × 1) · Categoría AC-1 = resistencias / AC-3 = motores jaula de ardilla.",
+  "27": "Calibre contactor AC-3 ≥ Ib (9, 12, 18, 25, 32 A) + Bobina A1-A2 a la tensión y tipo exacto (DC vs AC) del mando del PLC.",
+  "28": "Bornes normalizados relé térmico: 95-96 = NC (abre en fallo) · 97-98 = NO (cierra en fallo).",
+  "29": "Norma EN 50005 (mira la 2ª cifra de cada par): terminado en .1-.2 = NC · terminado en .3-.4 = NO.",
+  "30": "Parada segura STO SIL3 / PLe: requiere corte redundante bicanal de 24 V DC en las entradas seguras dedicadas del variador.",
+  "31": "Caída de tensión Trifásica: S = (1,732 × L × Ib × cosφ) ÷ (γ × ΔU) · Elige el calibre comercial de mm² inmediatamente superior a S.",
+  "32": "Pasa % a Voltios: ΔU (V) = (% ÷ 100) × U_red (calcula el 3% sobre 230 V y el 5% sobre 440 V).",
+  "33": "En 24 V DC (dos hilos, ida + vuelta): ΔU = (2 × L × Ib) ÷ (γ × S) · Luego % caída = (ΔU ÷ 24) × 100.",
+  "34": "Regla Poder de Corte: Icu (kA interruptor) ≥ Icc (34 kA en barras).",
+  "35": "Multiplica Ancho × Espesor = mm² de pletina y aplica ~2,5 A/mm² (o tabla DIN 43671) para llegar a ~400 A.",
+  "36": "Generador 3F en VA: I = S (VA) ÷ (1,732 × U) · Recuerda 250 kVA = 250.000 VA y U = 440 V → Elige primario TI comercial > I.",
+  "37": "Potencia aparente requerida = VA_simultáneos × 1,20 + aislamiento galvánico entre red 440 V y red 230 V.",
+  "38": "Transformador monofásico (sin √3): I_prim = 6.300 ÷ 440 V · I_sec = 6.300 ÷ 230 V + protecciones omnipolares 2P en red IT.",
+  "39": "Compara la protección interna de los dos polos en un 1P+N frente a un 2P ante un segundo defecto a tierra en red IT.",
+  "40": "¿Cuándo debe calentar la resistencia anticondensación del motor: en marcha o parado? Elige el contacto auxiliar (NO vs NC) que cumple eso.",
+  "41": "Recuerda qué clase de diferencial (AC, A, F o B) es capaz de medir corrientes de fuga continuas lisas sin saturar el núcleo.",
+  "42": "En corriente continua a 750 V DC no hay paso por cero: verifica tensión nominal DC y clase de fusible fotovoltaico (gPV).",
+  "43": "Desglosa código UNE/IEC: R (aislamiento) + Z1 (cubierta) + -K (flexibilidad cobre) + G (incluye conductor Amarillo-Verde).",
+  "44": "Calcula Ib = 45 W ÷ 230 V y aplica Ib ≤ In ≤ Iz ajustando In para proteger también al propio ventilador.",
+  "45": "Tramo sin proteger desde barras de 35 kA: requiere minimizar longitud y usar aislamiento reforzado a prueba de cortocircuito hasta los fusibles.",
+  "46": "1º Calcula Ib = 15.000 ÷ (1,732 × 400 × 0,85 × 0,89) → 2º Guardamotor rango Ib + Contactor AC-3 ≥ Ib + Manguera Iz > In.",
+  "47": "1º Ib de 1 motor a 440 V = 7.500 ÷ (1,732 × 440 × 0,85 × 0,88) → 2º Multiplica × 2 motores + 1,5 A → 3º Multiplica × 1,20 (sin neutro = 3P / 4G).",
+  "48": "1º Salida fuente ≥ 7,2 A × 1,25 · 2º Entrada fuente apta para 440 V entre fases (nunca 100–240 V directo entre L1-L2 ni usar PE).",
+  "49": "Potencia del enchufe: S = 230 V × 10 A = 2.300 VA → Dimensiona los kVA del trafo 400/230 V y calcula I_prim = VA ÷ 400 V.",
+  "50": "Calcula Ib = 4.000 ÷ (1,732 × 400 × 0,83 × 0,86) → Un inversor lleva 1 guardamotor común y 2 contactores AC-3 con enclavamiento.",
+  "51": "Para invertir el sentido de giro en 3F hay que permutar dos fases UNA sola vez (arriba igual y abajo cruzado, o viceversa).",
+  "52": "Ponte desde el lado del PLC: ¿enviar orden es DI o DO? ¿Enviar 4–20 mA es AI o AO? ¿Leer contacto de fallo es DI o DO?",
+  "53": "Las sondas PTC miden ohmios a muy baja tensión (< 3 V DC): revisa qué equipo evalúa su salto brusco de resistencia.",
+  "54": "Con Ib = 72 A: aplica Ib ≤ In ≤ Iz y recuerda que para fases de 25 mm² la tierra PE mínima reglamentaria es de 16 mm².",
+  "55": "Regla Tierra PE: Para S ≤ 16 mm² → PE = S; para S = 25 o 35 mm² → PE = 16 mm²; para S > 35 mm² → PE = S ÷ 2.",
+  "56": "Seguridad PLd (Cat. 3): requiere doble canal de entrada, lógica segura, doble corte en serie y lazo de retroalimentación NC (EDM).",
+  "57": "Compara T_exterior (42 °C) con T_máx_interna (35 °C): el calor nunca fluye solo de 35 °C hacia 42 °C con simples ventiladores.",
+  "58": "Cuenta qué piezas físicas van al extremo abierto de las bornas, a ambos lados sobre el carril DIN y uniendo parejas.",
+  "59": "Ley de Ohm: en AC divide U ÷ Z (48 Ω), pero en DC (0 Hz) no hay reactancia inductiva y divides U ÷ R_óhmica (6 Ω) → P = U × I.",
+  "60": "1º Ib a 440 V = 11.000 ÷ (1,732 × 440 × 0,85 × 0,89) → 2º S por caída = (1,732 × 180 × Ib × 0,85) ÷ (48 × 22) → Elige la MAYOR entre Iz y ΔU."
+};
 
     const st = {
       blk: 'b1', idx: 0, showHint: false,
-      ans: sGet('m3_ans', {}),
-      mis: sGet('m3_mis', []),
-      done: sGet('m3_done', {})
+      ans: sGet('m4_ans', {}),
+      mis: sGet('m4_mis', []),
+      done: sGet('m4_done', {})
     };
 
     function upCalc() {
@@ -447,7 +1164,7 @@
         const top = document.createElement('div');
         top.className = 'day-top';
         top.innerHTML = `<input type="checkbox" ${dn?'checked':''} /><div><strong style="font-size:13.5px;color:var(--primary);">${bl.w} · (${ok}/15)</strong><div style="font-weight:700;font-size:14px;margin-top:2px;${dn?'text-decoration:line-through':''}">${bl.t}</div><p style="margin:3px 0 8px;font-size:13px;">${bl.d}</p></div>`;
-        top.addEventListener('click', () => { st.done[bl.id] = !st.done[bl.id]; sSet('m3_done', st.done); drawSch(); });
+        top.addEventListener('click', () => { st.done[bl.id] = !st.done[bl.id]; sSet('m4_done', st.done); drawSch(); });
         const jb = document.createElement('button');
         jb.type = 'button'; jb.className = 'btn pri'; jb.style.width = '100%';
         jb.textContent = '▶ Practicar este Bloque (15 casos)';
@@ -532,10 +1249,10 @@
         b.innerHTML = `<span class="opt-let">${lt}</span><span>${o}</span>`;
         if (ch === undefined) {
           b.addEventListener('click', () => {
-            st.ans[q.id] = i; sSet('m3_ans', st.ans);
+            st.ans[q.id] = i; sSet('m4_ans', st.ans);
             if (i !== q.ans) { if (!st.mis.includes(q.id)) st.mis.push(q.id); }
             else { st.mis = st.mis.filter(x => x !== q.id); }
-            sSet('m3_mis', st.mis);
+            sSet('m4_mis', st.mis);
             syncTop(); drawSch(); drawQ();
           });
         }
@@ -567,7 +1284,7 @@
     document.querySelectorAll('.b-sw').forEach(b => b.addEventListener('click', () => setBlk(b.getAttribute('data-b'))));
     document.getElementById('b-rst').addEventListener('click', () => {
       listQs().forEach(q => { delete st.ans[q.id]; });
-      sSet('m3_ans', st.ans); st.idx = 0; syncTop(); drawSch(); drawQ();
+      sSet('m4_ans', st.ans); st.idx = 0; syncTop(); drawSch(); drawQ();
     });
 
     upCalc(); syncTop(); drawSch(); drawVids(); drawQ();
