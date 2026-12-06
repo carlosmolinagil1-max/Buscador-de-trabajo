@@ -192,6 +192,7 @@
       padding: 7px 10px;
       border-radius: 9px;
       text-decoration: underline;
+      cursor: pointer;
     }
     .timer-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -207,7 +208,7 @@
         <div>
           <div class="badge">⚓ Miércoles · Prueba de 1 Hora en Insteimed</div>
           <h1>Entrenador Todo-en-Uno: EPLAN, Cuadros y Naval</h1>
-          <p class="sub">Plan de <strong>1 hora al día desde el sábado (4h en total)</strong>. Planos, cuestionarios, links y progreso incluidos aquí dentro.</p>
+          <p class="sub">Plan adaptado empezando <strong>HOY DOMINGO (3 días: Dom, Lun y Mar · ~1h/día)</strong>. Todas las guías (incluida Bender Red IT) están integradas aquí dentro.</p>
         </div>
         <div class="pct-box">
           Progreso<strong id="g-pct">0%</strong>
@@ -215,27 +216,27 @@
       </div>
       <div class="g-bar"><div class="g-fill" id="g-fill" style="width:2%"></div></div>
       <div class="mini-stats">
-        <span>📅 Plan 1h/día: <strong id="st-plan">0/4</strong></span>
+        <span>📅 Plan (Dom–Mar): <strong id="st-plan">0/3</strong></span>
         <span>💻 Prácticos: <strong id="st-prac">0/3</strong></span>
         <span>🧠 Test: <strong id="st-best">0/20</strong></span>
       </div>
     </div>
 
     <div class="tabs">
-      <button type="button" class="tab-b active" data-tab="plan">📅 Plan 1h/día</button>
+      <button type="button" class="tab-b active" data-tab="plan">📅 Plan 3 Días</button>
       <button type="button" class="tab-b" data-tab="prac">💻 3 Exámenes</button>
       <button type="button" class="tab-b" data-tab="test">🧠 Test (20)</button>
-      <button type="button" class="tab-b" data-tab="chul">⚡ Chuleta y Links</button>
+      <button type="button" class="tab-b" data-tab="chul">📖 Guías y Chuleta</button>
     </div>
 
-    <!-- PLAN 4H (1H/DAY SAT-TUE) -->
+    <!-- PLAN 3 DIAS (DOM -> MAR) -->
     <div id="sec-plan" class="card">
-      <h2>Plan Ligero: 1 Hora al Día (Sábado → Martes)</h2>
-      <p style="margin-top:0;">Como la prueba en Insteimed dura <strong>1 hora</strong>, entrenamos en bloques de 1 hora. Pulsa el botón azul de cada día para abrir directamente su práctica y marca la casilla al terminar:</p>
+      <h2>Plan desde HOY Domingo (3 sesiones de ~1h)</h2>
+      <p style="margin-top:0;">Tranquilo por lo de ayer sábado: empezando hoy domingo vas con tiempo de sobra. Pulsa el botón azul de cada día y marca la casilla al acabar:</p>
       <div id="plan-view"></div>
     </div>
 
-    <!-- 3 PRACTICAL EXAMS WITH DRAWINGS, LINKS & QUIZ -->
+    <!-- 3 PRACTICAL EXAMS -->
     <div id="sec-prac" class="hidden">
       <div class="timer-bar">
         <span>⏱️ Cronómetro Examen 1h: <strong id="tm-txt" style="color:var(--primary);font-family:monospace;font-size:14px;">60:00</strong></span>
@@ -254,7 +255,7 @@
       <!-- EXAMEN 1 -->
       <div id="ex-1" class="card">
         <h2>Examen Práctico 1 · Proyecto EPLAN de 1 Hora</h2>
-        <p style="margin-top:0;">Observa el esquema modelo de bombas navales (<code>=ACHIQUE +CUADRO_SENTINA</code>) que suelen pedir montar en 1h y resuelve abajo las <strong>5 cuestiones clave</strong>:</p>
+        <p style="margin-top:0;">Observa el esquema modelo de bombas navales (<code>=ACHIQUE +CUADRO_SENTINA</code>) y resuelve abajo las <strong>5 cuestiones clave</strong>:</p>
         <div class="svg-box">
           <svg viewBox="0 0 740 245" style="width:100%;min-width:540px;height:auto;" fill="none" stroke="#f8fafc" stroke-width="1.5">
             <rect x="8" y="8" width="724" height="229" rx="6" stroke="#475569" />
@@ -306,9 +307,9 @@
           </svg>
         </div>
         <div class="link-row">
-          <a class="ext-link" href="https://www.youtube.com/results?search_query=eplan+electric+p8+navegador+de+bornes+puentes+espa%C3%B1ol" target="_blank" rel="noopener">▶️ Vídeo: Puentes en Bornas</a>
-          <a class="ext-link" href="https://www.youtube.com/results?search_query=eplan+electric+p8+definicion+de+cable+manguera+apantallada" target="_blank" rel="noopener">▶️ Vídeo: Manguera Apantallada (-W)</a>
-          <a class="ext-link" href="https://www.youtube.com/results?search_query=eplan+electric+p8+generar+evaluaciones+lista+materiales+planos+bornes" target="_blank" rel="noopener">▶️ Vídeo: Evaluaciones y BOM</a>
+          <button type="button" class="ext-link jmp-g" data-g="eplan">📖 Ver aquí Menús EPLAN paso a paso</button>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=eplan+electric+p8+navegador+de+bornes+puentes+espa%C3%B1ol" target="_blank" rel="noopener">▶️ YouTube: Puentes Bornas</a>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=eplan+electric+p8+definicion+de+cable+manguera+apantallada" target="_blank" rel="noopener">▶️ YouTube: Manguera (-W)</a>
         </div>
         <div id="ex1-box"></div>
         <button type="button" class="btn pri" id="btn-ex1" style="width:100%;margin-top:6px;">Corregir Examen Práctico 1</button>
@@ -366,8 +367,8 @@
           </svg>
         </div>
         <div class="link-row">
-          <a class="ext-link" href="https://www.bender.es/conocimientos/tecnologia-it" target="_blank" rel="noopener">📖 Guía Bender: Red IT Naval</a>
-          <a class="ext-link" href="https://www.youtube.com/results?search_query=inversion+de+giro+motor+trifasico+enclavamiento+eplan" target="_blank" rel="noopener">▶️ Vídeo: Enclavamiento Inversor Giro</a>
+          <button type="button" class="ext-link jmp-g" data-g="bender">📖 Abrir Guía Integrada: Bender Red IT Naval</button>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=sistema+IT+neutro+aislado+vigilador+aislamiento+bender" target="_blank" rel="noopener">▶️ YouTube: Red IT y Bender</a>
         </div>
         <div id="ex2-box"></div>
         <button type="button" class="btn pri" id="btn-ex2" style="width:100%;margin-top:6px;">Comprobar los 5 Errores</button>
@@ -378,7 +379,7 @@
       <!-- EXAMEN 3 -->
       <div id="ex-3" class="card hidden">
         <h2>Examen Práctico 3 · Placa de Montaje y AutoCAD</h2>
-        <p style="margin-top:0;">Observa el plano de alzado de la placa de montaje (izquierda) y la planta en AutoCAD en cámara de máquinas (derecha), y resuelve las <strong>4 cuestiones</strong>:</p>
+        <p style="margin-top:0;">Observa el alzado de la placa de montaje (izquierda) y la planta en AutoCAD en cámara de máquinas (derecha), y resuelve las <strong>4 cuestiones</strong>:</p>
         <div class="svg-box">
           <svg viewBox="0 0 740 250" style="width:100%;min-width:540px;height:auto;" fill="none" stroke="#f8fafc" stroke-width="1.5">
             <rect x="20" y="15" width="310" height="220" rx="4" fill="#1e293b" />
@@ -413,8 +414,8 @@
           </svg>
         </div>
         <div class="link-row">
-          <a class="ext-link" href="https://www.youtube.com/results?search_query=autocad+referencias+externas+xref+espa%C3%B1ol" target="_blank" rel="noopener">▶️ Vídeo: XREF en AutoCAD</a>
-          <a class="ext-link" href="https://www.youtube.com/results?search_query=diseno+placa+montaje+cuadro+electrico+eplan+2d" target="_blank" rel="noopener">▶️ Vídeo: Placa Montaje EPLAN 2D</a>
+          <button type="button" class="ext-link jmp-g" data-g="insteimed">🚢 Ver Cuadros Reales de Insteimed (MY Modus)</button>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=autocad+referencias+externas+xref+espa%C3%B1ol" target="_blank" rel="noopener">▶️ YouTube: XREF AutoCAD</a>
         </div>
         <div id="ex3-box"></div>
         <button type="button" class="btn pri" id="btn-ex3" style="width:100%;margin-top:6px;">Corregir Examen Práctico 3</button>
@@ -438,35 +439,80 @@
       </div>
     </div>
 
-    <!-- CHULETA & LINKS -->
+    <!-- INTEGRATED GUIDES & CHULETA -->
     <div id="sec-chul" class="hidden">
       <div class="card">
-        <h2>🎨 Colores de Cables en Cuadros (UNE-EN 60204-1)</h2>
-        <ul>
-          <li><strong>Negro:</strong> Fuerza / Potencia (AC y DC).</li>
-          <li><strong>Rojo:</strong> Mando en alterna (AC).</li>
-          <li><strong>Azul oscuro:</strong> Mando en continua (24V DC).</li>
-          <li><strong>Azul claro:</strong> Neutro (N).</li>
-          <li><strong>Amarillo-Verde:</strong> Tierra protección (PE).</li>
-          <li><strong>Naranja (¡Clásica de examen!):</strong> Circuitos externos que siguen con tensión aunque apagues el interruptor general del cuadro.</li>
-        </ul>
+        <h2>📖 Guías Técnicas Integradas (Se abren aquí mismo sin salir)</h2>
+        <div class="pills" style="margin-top:8px;">
+          <button type="button" class="pill active g-sw" data-g="bender">⚓ 1. Bender: Red IT Naval</button>
+          <button type="button" class="pill g-sw" data-g="eplan">💻 2. Menús EPLAN P8</button>
+          <button type="button" class="pill g-sw" data-g="insteimed">🚢 3. Proyectos Insteimed</button>
+        </div>
+
+        <div id="gd-bender" class="ex-block" style="margin-bottom:0;">
+          <h3 style="color:var(--primary);">⚓ Guía Bender Iberia: Sistema IT (Neutro Aislado) + ISOMETER® en Buques</h3>
+          <div class="svg-box">
+            <svg viewBox="0 0 680 155" style="width:100%;min-width:460px;height:auto;" fill="none" stroke="#f8fafc" stroke-width="1.5">
+              <text x="15" y="20" fill="#38bdf8" stroke="none" font-size="12" font-weight="bold">Generador Buque (Neutro NO conectado al casco)</text>
+              <line x1="20" y1="36" x2="645" y2="36" />
+              <line x1="20" y1="54" x2="645" y2="54" />
+              <line x1="20" y1="72" x2="645" y2="72" />
+              <text x="652" y="40" fill="#e2e8f0" stroke="none" font-size="12">L1</text>
+              <text x="652" y="58" fill="#e2e8f0" stroke="none" font-size="12">L2</text>
+              <text x="652" y="76" fill="#e2e8f0" stroke="none" font-size="12">L3</text>
+              <line x1="20" y1="138" x2="645" y2="138" stroke="#94a3b8" stroke-dasharray="6 3" stroke-width="2" />
+              <text x="20" y="151" fill="#94a3b8" stroke="none" font-size="12" font-weight="bold">Casco Metálico del Buque (Masa / PE)</text>
+              <line x1="160" y1="36" x2="160" y2="90" />
+              <line x1="180" y1="54" x2="180" y2="90" />
+              <rect x="130" y="90" width="132" height="32" fill="#1e293b" stroke="#38bdf8" />
+              <text x="138" y="110" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">Bender ISOMETER®</text>
+              <line x1="195" y1="122" x2="195" y2="138" />
+              <line x1="460" y1="72" x2="460" y2="105" />
+              <circle cx="460" cy="116" r="12" fill="#1e293b" />
+              <text x="454" y="120" fill="#f8fafc" stroke="none" font-size="12" font-weight="bold">M</text>
+              <line x1="472" y1="116" x2="505" y2="138" stroke="#f59e0b" stroke-dasharray="3 2" />
+              <text x="488" y="106" fill="#fbbf24" stroke="none" font-size="12" font-weight="bold">⚡ 1.er Fallo → NO corta, solo Alarma</text>
+            </svg>
+          </div>
+          <ul>
+            <li><strong>¿Por qué se usa en barcos?</strong> Si maniobrando en puerto entra humedad en un motor y saltase un diferencial como en una vivienda, el barco perdería timón o propulsión. Con <strong>neutro aislado (IT)</strong>, al 1.er contacto fase-casco no se cierra bucle de cortocircuito y <strong>todo sigue funcionando</strong>.</li>
+            <li><strong>¿Qué hace el Bender ISOMETER® (ej. iso685)?</strong> Va en el Cuadro Principal (<strong>MSB</strong>) midiendo continuamente los kΩ/MΩ entre fases y casco (incluso con variadores de frecuencia) y activa una <strong>alarma óptica y sonora</strong> para reparar el fallo sin parar el barco.</li>
+            <li><strong>Cómo afecta a tus esquemas EPLAN:</strong> Todas las protecciones magnetotérmicas deben ser <strong>omnipolares (2P o 3P)</strong> cortando todos los conductores activos, y el vigilador lleva sus propios fusibles de protección en la conexión a barras.</li>
+          </ul>
+        </div>
+
+        <div id="gd-eplan" class="ex-block hidden" style="margin-bottom:0;">
+          <h3 style="color:var(--primary);">💻 Rutas Exactas de Menú en EPLAN Electric P8</h3>
+          <ul>
+            <li><strong>1. Puentear Bornas:</strong> <em>Datos de proyecto → Bornas → Navegador</em> → selecciona bornas contiguas con Ctrl/Shift → Clic derecho → <em>Crear puente manual / de regleta</em>.</li>
+            <li><strong>2. Definir Manguera (-W):</strong> <em>Insertar → Definición de cable</em> cruzando los hilos. Rellena IME (<code>-W1</code>), conductores (<code>4G2,5</code>) y artículo. Pantalla: <em>Insertar → Apantallamiento</em> y lleva su borne a <code>PE</code>.</li>
+            <li><strong>3. Insertar Macros:</strong> Tecla <code>M</code> (o <em>Insertar → Macro de ventana</em>) y tecla <code>Tab</code> para cambiar variante antes de clicar.</li>
+            <li><strong>4. Numerar hilos:</strong> <em>Datos de proyecto → Conexiones → Numerar → Colocar designación</em>.</li>
+            <li><strong>5. Antes de entregar (Obligatorio):</strong> <em>Proyecto → Comprobar</em> y luego <em>Utilidades → Evaluaciones → Generar proyecto / Actualizar</em> (Lista de artículos BOM, Plano de bornes y Plano de cables).</li>
+          </ul>
+        </div>
+
+        <div id="gd-insteimed" class="ex-block hidden" style="margin-bottom:0;">
+          <h3 style="color:var(--primary);">🚢 3 Proyectos Reales de Insteimed (Para lucirte si charláis)</h3>
+          <ul>
+            <li><strong>Superyate MY Modus (40 m):</strong> Diseñaron y fabricaron en Paiporta un <strong>Cuadro Principal (MSB) desmontable en 4 bloques</strong> para meterlo por pasillos estrechos hasta cámara de máquinas, con gestión <em>PMS Deif PPM300</em>, HMI 15" y variadores, aprobado por <strong>RINA</strong>.</li>
+            <li><strong>Ferry Ciudad de Granada:</strong> Reforma del embarrado (<em>busbar</em>) del MSB con protecciones de generadores y sistema <strong>anti-blackout</strong>.</li>
+            <li><strong>Superyate MY North Star:</strong> Nuevo MSB + sistema de monitorización + convertidor de toma de puerto (<em>Shore Power</em>).</li>
+          </ul>
+        </div>
       </div>
+
       <div class="card">
-        <h2>⚓ 4 Claves Navales de Insteimed</h2>
+        <h2>🎨 Colores UNE-EN 60204-1 y Cálculos Rápidos</h2>
         <ul>
-          <li><strong>Esquema IT (Neutro Aislado):</strong> En barcos el neutro NO se une al casco para que el 1.er fallo a tierra no dispare y te deje sin timón/motores; avisa un <strong>Vigilador de Aislamiento (IMD / Bender)</strong>.</li>
-          <li><strong>Corte omnipolar:</strong> En red IT naval se protegen y cortan todos los polos activos (2P / 3P).</li>
-          <li><strong>Cables marinos IEC 60092:</strong> Libres de halógenos (<code>LSZH / HF</code>) y cobre estañado. (<code>4G2,5</code> = con tierra; <code>4x2,5</code> = sin tierra).</li>
-          <li><strong>Tensión de buque:</strong> Revisa el cajetín: muchos barcos van a <strong>440V / 60 Hz</strong>.</li>
+          <li><strong>Negro:</strong> Fuerza · <strong>Rojo:</strong> Mando AC · <strong>Azul oscuro:</strong> Mando 24VDC · <strong>Azul claro:</strong> Neutro.</li>
+          <li><strong>Naranja (¡Clásica de examen!):</strong> Cables externos que siguen CON TENSIÓN aunque apagues el interruptor general del cuadro.</li>
+          <li><strong>Motor 400V rápido:</strong> <code>Amperios ≈ kW × 2</code> (11 kW ≈ 22 A) · <strong>Térmico Y-Δ en fase:</strong> <code>0,58 × In</code>.</li>
         </ul>
-      </div>
-      <div class="card">
-        <h2>🔗 Enlaces Directos para Ampliar</h2>
         <div class="link-row">
-          <a class="ext-link" href="https://help.eplan.com/platform/2024/es-ES/help/EPLAN_Help.htm" target="_blank" rel="noopener">📘 Manual EPLAN Español</a>
-          <a class="ext-link" href="https://www.bender.es/conocimientos/tecnologia-it" target="_blank" rel="noopener">⚓ Bender: Redes IT Navales</a>
-          <a class="ext-link" href="https://www.youtube.com/@EplanEspana/videos" target="_blank" rel="noopener">▶️ YouTube EPLAN España</a>
-          <a class="ext-link" href="https://insteimed.com/proyectos/" target="_blank" rel="noopener">🚢 Proyectos Reales Insteimed</a>
+          <a class="ext-link" href="https://www.bender.es/" target="_blank" rel="noopener">🌐 Web Oficial Bender Iberia</a>
+          <a class="ext-link" href="https://insteimed.com/" target="_blank" rel="noopener">🌐 Web Oficial Insteimed</a>
+          <a class="ext-link" href="https://www.youtube.com/results?search_query=curso+eplan+electric+p8+espa%C3%B1ol+bornas+cables" target="_blank" rel="noopener">▶️ Vídeos EPLAN en YouTube</a>
         </div>
       </div>
     </div>
@@ -482,10 +528,9 @@
     }
 
     const DAYS = [
-      { id:'sab', t:'Sábado · 1 hora — Chuleta + 10 preguntas Test + Práctico 1', d:'Lee 10 min la Chuleta naval, responde 10 preguntas del Test y resuelve el Examen Práctico 1 del cuadro de bombas EPLAN.', tab:'prac', ex:'1', btn:'▶ Abrir Examen Práctico 1' },
-      { id:'dom', t:'Domingo · 1 hora — Práctico 2 (Cazar Fallos) + resto del Test', d:'Haz el Examen Práctico 2 sobre el plano con errores y completa hasta la pregunta 20 del Test.', tab:'prac', ex:'2', btn:'▶ Abrir Examen Práctico 2' },
-      { id:'lun', t:'Lunes · 1 hora — Práctico 3 (Armario/AutoCAD) + Vídeos cortos', d:'Completa el Examen Práctico 3 de placa de montaje y mira 1 o 2 vídeos enlazados de bornas/mangueras.', tab:'prac', ex:'3', btn:'▶ Abrir Examen Práctico 3' },
-      { id:'mar', t:'Martes · 45 min – 1h (Tarde libre) — Dejar Fallos a 0 y descansar', d:'Usa el botón "Fallos" del Test hasta dejarlo en 0 y descansa toda la tarde para llegar fresco al miércoles.', tab:'test', ex:null, btn:'▶ Ir al Test de Repaso' }
+      { id:'dom', t:'HOY DOMINGO · 1h 15m — Guía Bender Red IT + Práctico 1 + 10 preg. Test', d:'Lee la Guía integrada de Bender (Red IT Naval), completa el Examen Práctico 1 del cuadro de bombas EPLAN y haz la primera mitad del Test.', tab:'chul', ex:null, gd:'bender', btn:'▶ Empezar Hoy: Leer Guía Bender Red IT' },
+      { id:'lun', t:'LUNES · 1h 15m — Práctico 2 (Fallos) + Práctico 3 (Armario/CAD) + Test', d:'Haz el Examen Práctico 2 de cazar los 5 errores del esquema, completa el Práctico 3 de placa de montaje y termina las 20 preguntas del Test.', tab:'prac', ex:'2', gd:null, btn:'▶ Abrir Examen Práctico 2' },
+      { id:'mar', t:'MARTES · 45 min (Tarde libre) — Dejar Fallos a 0 + Menús EPLAN', d:'Usa el botón "Fallos" del Test hasta dejarlo en 0, repasa 5 min la guía de menús de EPLAN y descansa toda la tarde.', tab:'test', ex:null, gd:null, btn:'▶ Ir al Test de Repaso' }
     ];
 
     const EX1 = [
@@ -539,13 +584,13 @@
 
     const st = {
       cat: 'all', idx: 0,
-      ans: sGet('im3_ans', {}),
-      mis: sGet('im3_mis', []),
-      plan: sGet('im3_plan4', {}),
-      prac: sGet('im3_prac', {}),
-      e1: sGet('im3_e1', {}),
-      e2: sGet('im3_e2', {}),
-      e3: sGet('im3_e3', {}),
+      ans: sGet('im4_ans', {}),
+      mis: sGet('im4_mis', []),
+      plan: sGet('im4_plan3', {}),
+      prac: sGet('im4_prac', {}),
+      e1: sGet('im4_e1', {}),
+      e2: sGet('im4_e2', {}),
+      e3: sGet('im4_e3', {}),
       tmSec: 3600, tmId: null
     };
 
@@ -557,13 +602,17 @@
       ['1','2','3'].forEach(x => document.getElementById('ex-' + x).classList.toggle('hidden', x !== String(n)));
       document.querySelectorAll('.ex-sw').forEach(t => t.classList.toggle('active', t.getAttribute('data-ex') === String(n)));
     }
+    function openGd(g) {
+      ['bender','eplan','insteimed'].forEach(x => document.getElementById('gd-' + x).classList.toggle('hidden', x !== g));
+      document.querySelectorAll('.g-sw').forEach(t => t.classList.toggle('active', t.getAttribute('data-g') === g));
+    }
 
     function syncTop() {
       const pDone = DAYS.filter(d => st.plan[d.id]).length;
       const qOk = QS.filter(q => st.ans[q.id] === q.ans).length;
       const prOk = ['ex1','ex2','ex3'].filter(k => st.prac[k]).length;
 
-      document.getElementById('st-plan').textContent = `${pDone}/4`;
+      document.getElementById('st-plan').textContent = `${pDone}/3`;
       document.getElementById('st-best').textContent = `${qOk}/20`;
       document.getElementById('st-prac').textContent = `${prOk}/3`;
       document.getElementById('m-cnt').textContent = st.mis.length;
@@ -572,7 +621,7 @@
       document.getElementById('bg-e2').textContent = st.prac.ex2 ? '✅' : '';
       document.getElementById('bg-e3').textContent = st.prac.ex3 ? '✅' : '';
 
-      const pct = Math.round((pDone / 4) * 30 + (prOk / 3) * 35 + (qOk / 20) * 35);
+      const pct = Math.round((pDone / 3) * 30 + (prOk / 3) * 35 + (qOk / 20) * 35);
       document.getElementById('g-pct').textContent = pct + '%';
       document.getElementById('g-fill').style.width = Math.max(2, pct) + '%';
     }
@@ -590,7 +639,7 @@
         top.innerHTML = `<input type="checkbox" ${dn?'checked':''} /><div><strong style="font-size:14px;${dn?'text-decoration:line-through':''}">${d.t}</strong><p style="margin:3px 0 8px;font-size:13px;">${d.d}</p></div>`;
         top.addEventListener('click', () => {
           st.plan[d.id] = !st.plan[d.id];
-          sSet('im3_plan4', st.plan);
+          sSet('im4_plan3', st.plan);
           syncTop(); drawPlan();
         });
 
@@ -602,6 +651,7 @@
         jb.addEventListener('click', () => {
           openTab(d.tab);
           if (d.ex) openEx(d.ex);
+          if (d.gd) openGd(d.gd);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
@@ -668,7 +718,7 @@
         b.className = cls;
         b.innerHTML = `<span class="opt-let">${ck?'✓':' '}</span><span>${it.txt}</span>`;
         b.addEventListener('click', () => {
-          st.e2[it.id] = !st.e2[it.id]; sSet('im3_e2', st.e2);
+          st.e2[it.id] = !st.e2[it.id]; sSet('im4_e2', st.e2);
           drawEx2(false);
         });
         box.appendChild(b);
@@ -720,10 +770,10 @@
         b.innerHTML = `<span class="opt-let">${lt}</span><span>${o}</span>`;
         if (ch === undefined) {
           b.addEventListener('click', () => {
-            st.ans[q.id] = i; sSet('im3_ans', st.ans);
+            st.ans[q.id] = i; sSet('im4_ans', st.ans);
             if (i !== q.ans) { if (!st.mis.includes(q.id)) st.mis.push(q.id); }
             else { st.mis = st.mis.filter(x => x !== q.id); }
-            sSet('im3_mis', st.mis);
+            sSet('im4_mis', st.mis);
             syncTop(); drawQ();
           });
         }
@@ -749,7 +799,6 @@
       box.appendChild(nav);
     }
 
-    // Stopwatch 60:00
     function fmtT(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
     document.getElementById('tm-go').addEventListener('click', (e) => {
       if (st.tmId) { clearInterval(st.tmId); st.tmId = null; e.target.textContent = 'Reanudar'; }
@@ -769,6 +818,13 @@
 
     document.querySelectorAll('.tab-b').forEach(b => b.addEventListener('click', () => openTab(b.getAttribute('data-tab'))));
     document.querySelectorAll('.ex-sw').forEach(b => b.addEventListener('click', () => openEx(b.getAttribute('data-ex'))));
+    document.querySelectorAll('.g-sw').forEach(b => b.addEventListener('click', () => openGd(b.getAttribute('data-g'))));
+    document.querySelectorAll('.jmp-g').forEach(b => {
+      b.addEventListener('click', () => {
+        openTab('chul'); openGd(b.getAttribute('data-g'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
     document.querySelectorAll('.cat-sw').forEach(b => {
       b.addEventListener('click', () => {
         st.cat = b.getAttribute('data-cat'); st.idx = 0;
@@ -778,14 +834,14 @@
     });
 
     document.getElementById('btn-reset').addEventListener('click', () => {
-      st.ans = {}; sSet('im3_ans', {}); st.idx = 0; syncTop(); drawQ();
+      st.ans = {}; sSet('im4_ans', {}); st.idx = 0; syncTop(); drawQ();
     });
 
     document.getElementById('btn-ex1').addEventListener('click', () => {
-      drawExMulti(EX1, 'ex1-box', st.e1, 'im3_e1', true);
+      drawExMulti(EX1, 'ex1-box', st.e1, 'im4_e1', true);
       const h = EX1.filter(x => st.e1[x.id] === x.ans).length;
       document.getElementById('res-ex1').textContent = `Nota: ${h}/5 ${h>=4?'✅ ¡Examen 1 Superado!':'— Revisa las correcciones'}`;
-      if (h >= 4) { st.prac.ex1 = true; sSet('im3_prac', st.prac); syncTop(); }
+      if (h >= 4) { st.prac.ex1 = true; sSet('im4_prac', st.prac); syncTop(); }
     });
 
     document.getElementById('btn-ex2').addEventListener('click', () => {
@@ -796,21 +852,21 @@
       const fb = document.getElementById('fb-ex2');
       fb.classList.remove('hidden');
       fb.innerHTML = '<strong>Solución detallada de los 8 puntos:</strong><br>' + EX2.map(x => `<div style="margin-top:5px;">${x.why}</div>`).join('');
-      if (h >= 4 && fp === 0) { st.prac.ex2 = true; sSet('im3_prac', st.prac); syncTop(); }
+      if (h >= 4 && fp === 0) { st.prac.ex2 = true; sSet('im4_prac', st.prac); syncTop(); }
     });
 
     document.getElementById('btn-ex3').addEventListener('click', () => {
-      drawExMulti(EX3, 'ex3-box', st.e3, 'im3_e3', true);
+      drawExMulti(EX3, 'ex3-box', st.e3, 'im4_e3', true);
       const h = EX3.filter(x => st.e3[x.id] === x.ans).length;
       document.getElementById('res-ex3').textContent = `Nota: ${h}/4 ${h>=3?'✅ ¡Examen 3 Superado!':'— Revisa las correcciones'}`;
-      if (h >= 3) { st.prac.ex3 = true; sSet('im3_prac', st.prac); syncTop(); }
+      if (h >= 3) { st.prac.ex3 = true; sSet('im4_prac', st.prac); syncTop(); }
     });
 
     syncTop();
     drawPlan();
-    drawExMulti(EX1, 'ex1-box', st.e1, 'im3_e1', false);
+    drawExMulti(EX1, 'ex1-box', st.e1, 'im4_e1', false);
     drawEx2(false);
-    drawExMulti(EX3, 'ex3-box', st.e3, 'im3_e3', false);
+    drawExMulti(EX3, 'ex3-box', st.e3, 'im4_e3', false);
     drawQ();
   </script>
 </body>
