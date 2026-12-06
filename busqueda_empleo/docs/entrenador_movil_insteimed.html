@@ -143,6 +143,9 @@
         <span>Mar M: <strong id="s-b4">0/15</strong></span>
         <span>🔁 Fallos: <strong id="s-mis">0</strong></span>
       </div>
+      <div style="margin-top:10px;">
+        <a class="btn pri" style="width:100%;" href="Chuleta_Calculos_Electricos_Insteimed.pdf" target="_blank" rel="noopener">📄 Abrir / Descargar Chuleta A4 de Fórmulas (PDF)</a>
+      </div>
     </div>
 
     <div class="tabs">
@@ -320,8 +323,71 @@
       { id:60, b:'b4', q:'CASO 15/15 · Tus 4 pasos en papel en 60 segundos cuando te den un motor de X kW el miércoles:', opts:['1º Saco Ib (kW×2 a 400V / kW×1,8 a 440V) → 2º Elijo Guardamotor que abrace Ib (omnipolar en IT) → 3º Contactor AC-3 ≥ Ib (bobina acorde al mando) → 4º Manguera con Iz > In (4G apantallada si lleva VFD)','Dibujar sin calcular','Poner todo de 1,5 mm² y 16 A','No poner artículos'], ans:0, exp:'¡Con estos 4 pasos dominas de principio a fin la elección eléctrica de cualquier cuadro!' }
     ];
 
+    const FORMULA_MAP = {
+      1:'Monofásica resistiva (cosφ = 1): Ib = P (W) ÷ U (230 V) · En carga continua 100%, sube a calibre comercial In ≥ Ib × 1,25 y elige cable con Iz > In.',
+      2:'Regla de coordinación: Ib (consumo) ≤ In (magnetotérmico) ≤ Iz (aguante del cable). Si In > Iz, el cable arde sin saltar el automático.',
+      3:'Motor Trifásico 400V: Ib = P (en W) ÷ (1,732 × 400 × cosφ × η) · Pasa kW a W multiplicando × 1.000 (7,5 kW = 7.500 W). Atajo rápido: Ib ≈ kW × 2.',
+      4:'Motor Trifásico Naval 440V: Ib = P (en W) ÷ (1,732 × 440 × cosφ × η) · A más tensión, menos corriente para dar la misma potencia (Atajo 440V: Ib ≈ kW × 1,8).',
+      5:'Corriente Continua (24V DC): Suma las potencias P_total (W) y divide Ib = P_total ÷ 24 V (sin √3 ni cosφ).',
+      6:'Aplica Ib ≤ In ≤ Iz · Calibres PIA: 16, 20, 25, 32, 40 A · Tabla rápida cables: 4 mm² (~31 A, máx 25A) | 6 mm² (~40 A, máx 32A).',
+      7:'Curvas magnéticas (a cuántos múltiplos de In dispara al instante): Z (2–3×In, electrónica/PLC) · B (3–5×In) · C (5–10×In) · D (10–20×In).',
+      8:'Pico magnético inicial (inrush) de un transformador ≈ 12–15 × In · Curva C salta a 5–10×In; Curva D aguanta 10–20×In sin perder el térmico de 4 A.',
+      9:'Transformador Monofásico (en VA, ¡SIN cosφ!): I_primario = VA ÷ U_primario · I_secundario = VA ÷ U_secundario.',
+      10:'Corrección real del cable: Iz_real = Iz_tabla × k_temperatura × k_agrupamiento (en barcos IEC 60092 se diseña siempre a 45 °C ambiente).',
+      11:'1º Calcula Ib = P (W) ÷ (1,732 × 400 × 0,86 × 0,91) (o atajo kW × 2) → 2º Elige In > Ib y sección Cu con Iz > In (10 mm² aguanta ~50–60 A).',
+      12:'Escala comercial estándar de magnetotérmicos: 2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A.',
+      13:'Escala europea IEC de secciones de cobre (mm²): 0,5 · 0,75 · 1 · 1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 · 35 · 50 · 70 · 95.',
+      14:'Interruptor General: I_diseño = (Suma solo de cargas que funcionan A LA VEZ) × 1,20 (+20% reserva) → Sube al siguiente calibre comercial.',
+      15:'Aparamenta: Seccionador = corte manual sin disparo automático · Magnetotérmico = corte manual + disparo automático térmico y magnético.',
+      16:'Arranque Directo: Guardamotor con rango que abrace Ib (ruleta al 100% de Ib) + Contactor AC-3 comercial ≥ Ib (9, 12, 18, 25 A) + Cable Iz > In.',
+      17:'Coordinación separada: Guardamotor magnético (MA) o fusibles aM cortan cortocircuitos; el Relé Térmico abre maniobra (95-96) en sobrecarga.',
+      18:'Estrella-Triángulo: KM1 (Línea) y KM3 (Δ) = 0,58 × In · Relé Térmico bajo KM1 = 0,58 × In · KM2 (Estrella) = 0,33 × In → Elige calibres AC-3 ≥ cada valor.',
+      19:'Regla placa motor Y-Δ: La tensión MENOR de la placa (conexión Δ) debe coincidir con la tensión entre fases de tu red (400 V).',
+      20:'Ubicación del térmico en Y-Δ: Arriba antes de bifurcar pasa el 100% de In; debajo de KM1 (dentro de fase triángulo) pasa In ÷ 1,732 = 0,58 × In.',
+      21:'Variadores VFD: Protección según tabla fabricante + manguera motor apantallada + si lleva diferencial en red TT/TN usar Tipo B 300 mA (30 mA AC salta por filtro EMC).',
+      22:'STO (Safe Torque Off): Doble canal 24VDC que apaga electrónicamente los IGBT del variador con nivel SIL3 / PLe.',
+      23:'Fuente 24VDC: Pasa W de bobinas a amperios con I = W ÷ 24 · Suma todos los amperios simultáneos · Multiplica × 1,30 (+30% margen) → Calibres: 2,5 · 5 · 10 · 20 A.',
+      24:'Disparo magnético C4 exige 20–40 A, pero una fuente conmutada de 10 A recorta corriente a ~12 A (cae a 0V sin saltar el C4) → Usar protector electrónico 24VDC.',
+      25:'Fusibles IEC: Clase gG = línea general (sobrecarga + corto) · Clase aM = acompañamiento Motor (aguanta pico arranque 7×In, exige relé térmico).',
+      26:'Softstarter (tiristores solo en rampa de arranque/paro, luego 50 Hz fijos) vs Variador VFD (controla revoluciones todo el tiempo).',
+      27:'En un contactor, los polos de fuerza L1-L2-L3 aguantan 690V, pero la bobina A1-A2 debe pedirse a la tensión del circuito de MANDO (24V DC).',
+      28:'Consumo bobina: I = P (W) ÷ 24 V · Compara con el máximo por salida digital a transistor del PLC (0,5 A máx. típico).',
+      29:'Contactos relé térmico: 95-96 = NC (abre para cortar bobina/paro) · 97-98 = NO (cierra para encender piloto o entrada de fallo).',
+      30:'Norma EN 50005 (mira la 2ª cifra): .1-.2 = Normalmente Cerrado (NC) · .3-.4 = Normalmente Abierto (NO).',
+      31:'Caída de tensión 3F: S = (1,732 × L × Ib × cosφ) ÷ (γ × ΔU_máx) · Límite fuerza = 5% de 400V (20 V). Se elige siempre la MAYOR entre sección por Iz y por ΔU.',
+      32:'Pasar % a Voltios: ΔU_máx (V) = (% ÷ 100) × U_nominal → Calcula el 3% de 230 V y el 5% de 400 V.',
+      33:'Caída en 24V DC (ida+vuelta ×2): ΔU = (2 × L × Ib) ÷ (56 × S) · % caída = (ΔU ÷ 24 V) × 100.',
+      34:'Poder de corte: Icu (kA interruptor) ≥ Icc (kA cortocircuito en barras). Con 32 kA en barras MSB hace falta caja moldeada MCCB ≥ 36 kA.',
+      35:'Chequeo rápido embarrados de cobre: ~2 a 3 A por mm² de sección transversal (Ancho × Grosor mm), confirmando en tabla DIN 43671.',
+      36:'Transformadores de Intensidad (TI): Elige primario comercial .../5 A inmediatamente superior a Ib_máx y cable secundario ≥ 2,5 mm².',
+      37:'En barco 3×440V IT sin neutro: Para alimentar cargas de 230V necesitas un transformador reductor/separador 440V / 230V (kVA ≥ consumo + margen).',
+      38:'Transformador monofásico 440V/230V (en VA = kVA × 1.000): I_prim = VA ÷ 440 V · I_sec = VA ÷ 230 V → Aplica Ib ≤ In ≤ Iz en ambos lados.',
+      39:'En redes IT aisladas no hay neutro a tierra (ambos hilos son activos): exigen corte Y protección térmica/magnética en ambos polos (2P, nunca 1P+N).',
+      40:'Resistencia caldeo motor (Space Heater): Debe encenderse SOLO a motor parado usando un contacto auxiliar NC del contactor del motor.',
+      41:'Jerarquía Diferenciales: Tipo AC (senoidal) < Tipo A (pulsante) < Tipo F (VFD 1F) < Tipo B (VFD 3F, fotovoltaica, cargadores VE y continua lisa).',
+      42:'En corriente continua (DC solar / baterías) no hay paso por cero de la onda: un automático AC no apaga el arco → usar fusibles gPV / PIA DC.',
+      43:'Designación cables: R = XLPE 90°C · Z1 = Libre halógenos · -K = Cobre flexible clase 5 (cuadros/bandejas) · (AS) = Alta seguridad.',
+      44:'Regla Ib ≤ In ≤ Iz: Con Ib = 0,25 A y cable Iz = 15 A, poner In = 2 A cumple 0,25 ≤ 2 ≤ 15 y protege mucho mejor el ventilador.',
+      45:'Derivación desde embarrado de alta potencia: Tramo corto (<1–3 m) con aislamiento reforzado a prueba de corto hasta fusible/PIA de alto poder de corte (kA).',
+      46:'Motor 400V: Ib ≈ kW × 2 (o 15.000 ÷ 518) → Guardamotor rango Ib + Contactor AC-3 ≥ Ib + Manguera 4G con Iz > In.',
+      47:'Motor 440V naval: Ib ≈ kW × 1,8 · Como en emergencia entran LOS DOS motores: I_total = (2 × Ib + mando) × 1,20 → General 3P + Sección Cu.',
+      48:'¡Mira la tensión de entrada! En red 440V sin neutro la fuente debe admitir 380–500V AC · Salida: I_fuente ≥ 8 A × 1,25 → Calibre comercial 10 A.',
+      49:'En acometida 3×400V + PE (sin N): Entre fases hay 400V y el PE es sagrado → usa equipos a 400V (2P) o pon Transformador de mando 400V/230V.',
+      50:'BOM Inversor de giro (Ib = 6,5 A): 1 Guardamotor (6–10A) + Auxiliar + 2 Contactores AC-3 ≥ 6,5A (9A) + Enclavamiento mecánico K1-K2 + Bornero + Cable.',
+      51:'Para invertir el giro de un motor trifásico: Mantén igual arriba L1-L2-L3 e intercambia DOS fases abajo entre la salida de K1 y K2 (ej. 2↔6).',
+      52:'Interfaz PLC ↔ Variador: 1 DO (Marcha) + 1 AO (4–20mA / 0–10V con cable apantallado) + Contacto relé de avería del VFD a DI del PLC.',
+      53:'Sonda PTC de motor: Funciona a muy baja tensión DC de medida → conectar solo a bornes T1-T2 de relé específico PTC o entrada PTC del variador.',
+      54:'Aplica Ib ≤ In ≤ Iz: Para Ib = 55 A → Siguiente escalón comercial In = 63 A → Sección de cobre con Iz > 63 A (16 mm² aguanta ~76 A).',
+      55:'Regla sección Tierra PE: Si fase ≤ 16 mm² → PE = misma sección que fase; si fase = 25 o 35 mm² → PE = 16 mm²; si fase > 35 mm² → PE ≥ mitad.',
+      56:'Paro emergencia PLd/SIL2: Seta doble canal NC → Relé de seguridad → 2 contactores en serie (o STO) + retroalimentación NC (EDM).',
+      57:'Térmica de armario: Si T_ambiente (40 °C) ≥ T_interna deseada (35 °C) o exigen mantener IP66 cerrado, un ventilador no sirve → Climatizador / intercambiador.',
+      58:'Bornas carril DIN: El número indica mm² nominales (UT 4 = 4 mm²) + en BOM añadir tapa final aislante, topes de carril DIN, puentes y marcadores.',
+      59:'Bobina 24V AC vs 24V DC: En DC (0 Hz) desaparece la reactancia inductiva de una bobina AC y pasa corriente excesiva quemándola.',
+      60:'Receta de 4 pasos: 1º Calcular Ib → 2º Elegir Protección In (2P/3P) → 3º Elegir Contactor AC-3 (y bobina) → 4º Elegir Sección Cu (por Iz y ΔU).'
+    };
+
     const st = {
-      blk: 'b1', idx: 0,
+      blk: 'b1', idx: 0, showHint: false,
       ans: sGet('m3_ans', {}),
       mis: sGet('m3_mis', []),
       done: sGet('m3_done', {})
@@ -350,7 +416,7 @@
     }
 
     function setBlk(b) {
-      st.blk = b; st.idx = 0;
+      st.blk = b; st.idx = 0; st.showHint = false;
       document.querySelectorAll('.b-sw').forEach(t => t.classList.toggle('active', t.getAttribute('data-b') === b));
       drawQ();
     }
@@ -433,6 +499,26 @@
       qt.textContent = q.q;
       box.appendChild(qt);
 
+      const hb = document.createElement('button');
+      hb.type = 'button';
+      hb.className = 'btn';
+      hb.style.marginBottom = '10px';
+      hb.style.borderColor = 'var(--primary)';
+      hb.style.color = 'var(--primary)';
+      hb.textContent = st.showHint ? '🙈 Ocultar fórmula' : '📐 Ver qué fórmula / regla usar';
+      hb.addEventListener('click', () => { st.showHint = !st.showHint; drawQ(); });
+      box.appendChild(hb);
+
+      if (st.showHint && FORMULA_MAP[q.id]) {
+        const hx = document.createElement('div');
+        hx.className = 'exp-box';
+        hx.style.marginBottom = '10px';
+        hx.style.marginTop = '0';
+        hx.style.borderColor = 'var(--primary)';
+        hx.innerHTML = `<strong style="color:var(--primary);">📐 Fórmula / Regla a aplicar:</strong><br>${FORMULA_MAP[q.id]}`;
+        box.appendChild(hx);
+      }
+
       q.opts.forEach((o, i) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -467,10 +553,10 @@
       nav.className = 'nav-row';
       const pb = document.createElement('button');
       pb.type = 'button'; pb.className = 'btn'; pb.style.flex='1'; pb.disabled = st.idx === 0; pb.textContent = '← Anterior';
-      pb.addEventListener('click', () => { if (st.idx > 0) { st.idx--; drawQ(); } });
+      pb.addEventListener('click', () => { if (st.idx > 0) { st.idx--; st.showHint = false; drawQ(); } });
       const nb = document.createElement('button');
       nb.type = 'button'; nb.className = 'btn pri'; nb.style.flex='1'; nb.disabled = st.idx === arr.length - 1; nb.textContent = 'Siguiente →';
-      nb.addEventListener('click', () => { if (st.idx < arr.length - 1) { st.idx++; drawQ(); } });
+      nb.addEventListener('click', () => { if (st.idx < arr.length - 1) { st.idx++; st.showHint = false; drawQ(); } });
       nav.appendChild(pb); nav.appendChild(nb);
       box.appendChild(nav);
     }
