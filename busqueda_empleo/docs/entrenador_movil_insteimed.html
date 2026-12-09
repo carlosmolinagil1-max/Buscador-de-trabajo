@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Entrenador Insteimed — Carlos Molina</title>
+  <title>Entrenador Eléctrico y Cálculos — Carlos Molina</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -16,413 +16,1278 @@
       --primary: #38bdf8;
       --primary-dark: #0284c7;
       --ok: #22c55e;
-      --ok-bg: rgba(34, 197, 94, 0.14);
+      --ok-bg: rgba(34, 197, 94, 0.15);
       --err: #ef4444;
-      --err-bg: rgba(239, 68, 68, 0.14);
-      --warn: #f59e0b;
+      --err-bg: rgba(239, 68, 68, 0.15);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 14px 12px 40px;
+      padding: 12px 11px 44px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; }
     .hero {
       background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    h1 { font-size: 19px; margin: 0 0 6px; line-height: 1.25; }
-    .sub { font-size: 13px; color: var(--muted); margin: 0; }
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .stat-box {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-    }
-    .stat-box strong { display: block; font-size: 15px; color: var(--primary); margin-top: 2px; }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 14px;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-b {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px 13px;
-      border-radius: 11px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .tab-b.active {
-      background: var(--primary-dark);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .card {
-      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 15px;
       margin-bottom: 12px;
     }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .pill {
-      border: 1px solid var(--border);
-      background: var(--card2);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+    .top-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
-    .pill.active { background: var(--primary); color: #082f49; border-color: var(--primary); font-weight: 800; }
-    .prog-bar { height: 7px; background: var(--card2); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+    h1 { font-size: 18px; margin: 0 0 5px; line-height: 1.25; }
+    .sub { font-size: 13px; color: var(--muted); margin: 0; }
+    .pct-box {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 11px;
+      text-align: right;
+      flex-shrink: 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pct-box strong { display: block; font-size: 19px; color: var(--primary); }
+    .g-bar { height: 9px; background: var(--card2); border-radius: 99px; overflow: hidden; margin: 12px 0 8px; border: 1px solid var(--border); }
+    .g-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.3s; }
+    .mini-stats { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); }
+    .mini-stats strong { color: var(--text); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-b {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-weight: 700; font-size: 13px; padding: 10px 12px; border-radius: 11px; white-space: nowrap; cursor: pointer;
+    }
+    .tab-b.active { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 14px; margin-bottom: 12px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pill {
+      border: 1px solid var(--border); background: var(--card2); color: var(--muted);
+      font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #082f49; border-color: var(--primary); }
+    .prog-bar { height: 7px; background: var(--card2); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
     .prog-fill { height: 100%; background: var(--primary); transition: width 0.25s; }
     .q-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    .q-title { font-size: 16px; font-weight: 700; margin-bottom: 13px; line-height: 1.38; }
+    .q-title { font-size: 15.5px; font-weight: 700; margin-bottom: 12px; line-height: 1.38; }
     .opt {
-      width: 100%;
-      text-align: left;
-      background: var(--card2);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 9px;
-      font-size: 14px;
-      line-height: 1.38;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      cursor: pointer;
+      width: 100%; text-align: left; background: var(--card2); border: 1.5px solid var(--border);
+      color: var(--text); padding: 11px; border-radius: 11px; margin-bottom: 8px;
+      font-size: 13.5px; line-height: 1.38; display: flex; gap: 9px; align-items: flex-start; cursor: pointer;
     }
     .opt-let {
-      min-width: 26px; height: 26px;
-      border-radius: 7px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 12px;
-      flex-shrink: 0;
+      min-width: 24px; height: 24px; border-radius: 6px; background: var(--card); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0;
     }
     .opt.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
-    .opt.wrong { border-color: var(--err); background: var(--err-bg); text-decoration: line-through; opacity: 0.88; }
+    .opt.wrong { border-color: var(--err); background: var(--err-bg); text-decoration: line-through; opacity: 0.86; }
     .exp-box {
-      background: var(--card2);
-      border-left: 4px solid var(--primary);
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      margin: 12px 0;
-      color: #e2e8f0;
+      background: var(--card2); border-left: 4px solid var(--primary);
+      padding: 11px; border-radius: 9px; font-size: 13px; margin: 10px 0; color: #e2e8f0;
     }
-    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .nav-row { display: flex; justify-content: space-between; gap: 9px; margin-top: 12px; }
     .btn {
-      border: 1px solid var(--border);
-      background: var(--card2);
-      color: var(--text);
-      padding: 11px 16px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      flex: 1;
+      border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      padding: 10px 13px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
     }
     .btn.pri { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
     .btn:disabled { opacity: 0.35; }
-    .hidden { display: none; }
-    h2 { font-size: 16px; margin: 0 0 8px; color: var(--primary); }
-    h3 { font-size: 15px; margin: 0 0 6px; }
+    .hidden { display: none !important; }
+    h2 { font-size: 16px; margin: 0 0 6px; color: var(--primary); }
+    h3 { font-size: 14.5px; margin: 0 0 6px; color: var(--primary); }
     p, li { font-size: 13.5px; color: #cbd5e1; }
     ul { padding-left: 18px; margin: 6px 0; }
     li { margin-bottom: 6px; }
     code { background: #090e1a; color: #7dd3fc; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
-    .day-row {
-      display: flex; gap: 11px; align-items: flex-start;
-      background: var(--card2); border: 1.5px solid var(--border);
-      padding: 12px; border-radius: 12px; margin-bottom: 9px; cursor: pointer;
-    }
-    .day-row.done { border-color: var(--ok); opacity: 0.8; }
-    .day-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ok); flex-shrink: 0; }
-    .check-item { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 8px; font-size: 13px; color: #e2e8f0; }
-    .check-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+    .day-card { background: var(--card2); border: 1.5px solid var(--border); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
+    .day-card.done { border-color: var(--ok); }
+    .day-top { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .day-top input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ok); flex-shrink: 0; pointer-events: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 6px 5px; text-align: left; }
+    th { color: var(--primary); }
+    select, input[type="range"] { width: 100%; accent-color: var(--primary); }
+    select { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 8px; font-size: 13px; margin-top: 4px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="badge">⚓ Miércoles · Prueba Técnica Insteimed</div>
-      <h1>Entrenador Móvil: EPLAN P8, Cuadros y Naval</h1>
-      <p class="sub">Plan total: <strong>9 horas</strong> (viernes a martes). Tu progreso se queda guardado en el móvil.</p>
-      <div class="stats">
-        <div class="stat-box">Plan completado <strong id="st-plan">0 / 5 días</strong></div>
-        <div class="stat-box">Mejor nota Test <strong id="st-best">— / 20</strong></div>
+      <div class="top-flex">
+        <div>
+          <div class="badge">⚡ Especial Cálculos y Elección de Componentes · 60 Casos</div>
+          <h1>Entrenador Eléctrico: Amperios, Protecciones y Secciones</h1>
+          <p class="sub">Repartido en tus <strong>4 sesiones (Dom Tarde · Lun Mañana · Lun Tarde · Mar Mañana)</strong> con calculadora de aparamenta integrada.</p>
+        </div>
+        <div class="pct-box">Dominio<strong id="g-pct">0%</strong></div>
+      </div>
+      <div class="g-bar"><div class="g-fill" id="g-fill" style="width:2%"></div></div>
+      <div class="mini-stats">
+        <span>Dom T: <strong id="s-b1">0/15</strong></span>
+        <span>Lun M: <strong id="s-b2">0/15</strong></span>
+        <span>Lun T: <strong id="s-b3">0/15</strong></span>
+        <span>Mar M: <strong id="s-b4">0/15</strong></span>
+        <span>🔁 Fallos: <strong id="s-mis">0</strong></span>
+      </div>
+      <div style="margin-top:10px;">
+        <a class="btn pri" style="width:100%;" href="Chuleta_Calculos_Electricos_Insteimed.pdf" target="_blank" rel="noopener">📄 Abrir / Descargar Chuleta Maestra (2 Págs. PDF)</a>
       </div>
     </div>
 
     <div class="tabs">
-      <button class="tab-b active" id="tb-test" onclick="goTab('test')">🧠 Test (20)</button>
-      <button class="tab-b" id="tb-prac" onclick="goTab('prac')">💻 3 Exámenes</button>
-      <button class="tab-b" id="tb-plan" onclick="goTab('plan')">📅 Plan 9h</button>
-      <button class="tab-b" id="tb-chul" onclick="goTab('chul')">⚡ Chuleta</button>
+      <button type="button" class="tab-b active" data-tab="ruta">🗓️ 4 Bloques</button>
+      <button type="button" class="tab-b" data-tab="tablas">📐 Tablas + Calc</button>
+      <button type="button" class="tab-b" data-tab="quiz">⚡ Test (60)</button>
+      <button type="button" class="tab-b" data-tab="videos">🎬 Vídeos</button>
     </div>
 
-    <!-- TEST -->
-    <div id="sec-test" class="card">
+    <!-- RUTA -->
+    <div id="sec-ruta" class="card">
+      <h2>Tu Plan por Sesiones (~1h por bloque)</h2>
+      <p style="margin-top:0;">Mira primero 5 min la pestaña <strong>«📐 Tablas + Calc»</strong> y luego entra en el bloque que te toque:</p>
+      <div id="sch-box"></div>
+    </div>
+
+    <!-- TABLAS + CALCULADORA -->
+    <div id="sec-tablas" class="hidden">
+      <div class="card">
+        <h2>🧮 Calculadora: De Potencia (kW) a Componentes</h2>
+        <p style="margin-top:0;">Mueve los kW para ver cómo cambia el Guardamotor, el Contactor AC-3 y el Cable:</p>
+        <div style="background:var(--card2);border:1px solid var(--border);padding:12px;border-radius:12px;margin-bottom:10px;">
+          <label style="font-weight:700;font-size:13.5px;">Potencia motor: <span id="c-kw" style="color:var(--primary);">7.5 kW</span></label>
+          <input id="r-kw" type="range" min="0.75" max="37" step="0.75" value="7.5" style="margin:8px 0;" />
+          <label style="font-weight:700;font-size:13px;display:block;margin-top:4px;">Tipo de red:</label>
+          <select id="r-sys">
+            <option value="400">Trifásica 3×400 V · 50 Hz (Industrial)</option>
+            <option value="440">Trifásica 3×440 V · 60 Hz (Naval Insteimed)</option>
+            <option value="230">Monofásica 230 V AC</option>
+          </select>
+        </div>
+        <div id="c-out" style="background:var(--card2);border:1px solid var(--primary);padding:12px;border-radius:12px;font-size:13.5px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>1️⃣ Fórmulas para sacar Amperios (Ib)</h3>
+        <ul>
+          <li><strong>Continua 24V DC:</strong> <code>I = W / 24</code> (ej. 120 W = 5 A).</li>
+          <li><strong>Monofásica 230V:</strong> <code>I = W / (230 × cosφ)</code> (resistencia cosφ=1 → 2.300 W = 10 A).</li>
+          <li><strong>Trifásica 400V (Motores):</strong> <strong>Atajo: <code>I ≈ kW × 2</code></strong> (4kW≈8,5A · 5,5kW≈11A · 7,5kW≈15A · 11kW≈22A · 15kW≈29A · 22kW≈41A).</li>
+          <li><strong>Trifásica 440V (Barcos):</strong> Consume 10% menos → <strong>Atajo: <code>I ≈ kW × 1,8</code></strong>.</li>
+          <li><strong>Transformadores (VA):</strong> ¡Ya incluye cosφ! 1F: <code>I = VA / V</code> · 3F: <code>I = VA / (1,732 × V)</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2️⃣ Regla Sagrada: <code>Ib ≤ In ≤ Iz</code> y Tabla Secciones</h3>
+        <p style="margin-top:0;">Consumo (Ib) ≤ Automático (In) ≤ Aguante del Cable (Iz):</p>
+        <table>
+          <thead><tr><th>Sección Cu</th><th>Aguante Iz aprox.</th><th>Magnetotérmico máx.</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1,5 mm²</strong></td><td>~15 – 18 A</td><td><strong>10 A</strong></td></tr>
+            <tr><td><strong>2,5 mm²</strong></td><td>~21 – 26 A</td><td><strong>16 A</strong> (o 20 A)</td></tr>
+            <tr><td><strong>4 mm²</strong></td><td>~28 – 34 A</td><td><strong>25 A</strong></td></tr>
+            <tr><td><strong>6 mm²</strong></td><td>~36 – 44 A</td><td><strong>32 A</strong></td></tr>
+            <tr><td><strong>10 mm²</strong></td><td>~50 – 61 A</td><td><strong>40 A / 50 A</strong></td></tr>
+            <tr><td><strong>16 mm²</strong></td><td>~68 – 82 A</td><td><strong>63 A</strong></td></tr>
+            <tr><td><strong>25 / 35 mm²</strong></td><td>~90 / 115 A</td><td><strong>80 A / 100–125 A</strong></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-bottom:0;margin-top:10px;font-size:12.5px;">
+          <strong>Calibres Magnetotérmicos:</strong> <code>2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A</code><br>
+          <strong>Calibres Contactores AC-3:</strong> <code>9, 12, 18, 25, 32, 40, 50, 65, 80, 95 A</code>
+        </p>
+      </div>
+    </div>
+
+    <!-- QUIZ 60 -->
+    <div id="sec-quiz" class="card hidden">
       <div class="pills">
-        <button class="pill active" id="pl-all" onclick="setCat('all')">Todas (20)</button>
-        <button class="pill" id="pl-eplan" onclick="setCat('eplan')">EPLAN/CAD</button>
-        <button class="pill" id="pl-cuadros" onclick="setCat('cuadros')">Cuadros</button>
-        <button class="pill" id="pl-naval" onclick="setCat('naval')">Naval</button>
-        <button class="pill" id="pl-mistakes" onclick="setCat('mistakes')">🔁 Fallos (<span id="m-cnt">0</span>)</button>
+        <button type="button" class="pill active b-sw" data-b="b1">1. Dom Tarde (15)</button>
+        <button type="button" class="pill b-sw" data-b="b2">2. Lun Mañana (15)</button>
+        <button type="button" class="pill b-sw" data-b="b3">3. Lun Tarde (15)</button>
+        <button type="button" class="pill b-sw" data-b="b4">4. Mar Mañana (15)</button>
+        <button type="button" class="pill b-sw" data-b="mistakes">🔁 Fallos (<span id="m-pill">0</span>)</button>
       </div>
-      <div class="prog-bar"><div class="prog-fill" id="p-fill" style="width:5%"></div></div>
-      <div id="q-view"></div>
-      <div style="text-align:right; margin-top:10px;">
-        <button onclick="resetAll()" style="background:none;border:none;color:var(--muted);text-decoration:underline;font-size:12px;cursor:pointer;">Reiniciar respuestas</button>
-      </div>
-    </div>
-
-    <!-- PRACTICAS -->
-    <div id="sec-prac" class="hidden">
-      <div class="card">
-        <h2>Simulacro 1 · Examen de EPLAN P8 (75 min)</h2>
-        <p><strong>El que cae el 80% de las veces:</strong> Armario <code>+CUADRO1</code> (3x400V+PE) con 1 motor arranque directo 5,5 kW (<code>-M1</code>), 1 motor 7,5 kW con variador (<code>-U1</code> / <code>-M2</code>), fuente 24VDC protegida en primario y secundario, seta emergencia y 4 entradas / 2 salidas PLC + informes automáticos.</p>
-        <div class="check-item"><input type="checkbox" /><span>Estructura clara: Portada → Índice → Fuerza → Mando 24VDC → PLC → Informes.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Flechas de potencial (puntos de interrupción) bien casadas entre páginas.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Bobina <code>-K1</code> en Mando enlazada con referencia cruzada automática a sus contactos de Fuerza.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Definición de manguera <code>-W2</code> (<code>4G2,5</code> apantallada) en salida de variador con pantalla a PE.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Puentes reales creados en Navegador de bornas para repartir <code>+24V</code> y <code>0V</code>.</span></div>
-        <div class="check-item"><input type="checkbox" /><span>Pasar <code>Proyecto → Comprobar</code> y <code>Evaluaciones → Actualizar</code> (BOM, bornes y cables) antes de entregar.</span></div>
-      </div>
-
-      <div class="card">
-        <h2>Simulacro 2 · Cazar los 6 Fallos en Papel (20 min)</h2>
-        <ul>
-          <li><strong>Inversión de giro sin enclavamiento:</strong> Faltan contactos NC cruzados entre K1 y K2 (cortocircuito si entran juntos).</li>
-          <li><strong>Secundario 24VDC sin proteger:</strong> Protegen primario 400V pero dejan salida 24VDC sin fusible/magnetotérmico.</li>
-          <li><strong>Sección mal elegida:</strong> Guardamotor de 25A con cable de 1,5 mm².</li>
-          <li><strong>Tensión de bobina errónea:</strong> Mando a 24VDC con contactor de bobina 230VAC en el BOM.</li>
-          <li><strong>Cable externo directo sin borna:</strong> Motor o boya conectado directo al PLC sin pasar por regletero <code>-X</code>.</li>
-          <li><strong>En barco (Red IT):</strong> Magnetotérmico 1P cortando solo un hilo cuando en red aislada naval debe ser <strong>2P / 3P omnipolar</strong>.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>Simulacro 3 · Layout Armario en AutoCAD (35 min)</h2>
-        <p>Armario 800×600×250 mm con capas ordenadas y XREF: separa canaletas de fuerza y control/PLC, deja 50–100 mm libres arriba y abajo del variador, 20% reserva en carril DIN y dibuja en planta el <strong>arco de apertura de puerta (90°–120°)</strong> con pasillo frontal libre de 700–800 mm.</p>
+      <div class="prog-bar"><div class="prog-fill" id="q-fill" style="width:5%"></div></div>
+      <div id="q-box"></div>
+      <div style="text-align:right;margin-top:10px;">
+        <button type="button" id="b-rst" style="background:none;border:none;color:var(--muted);text-decoration:underline;font-size:12px;cursor:pointer;">Reiniciar este bloque</button>
       </div>
     </div>
 
-    <!-- PLAN -->
-    <div id="sec-plan" class="hidden">
-      <div class="card">
-        <h2>Plan de 9 Horas (1,5 – 2 h al día · Cero agobios)</h2>
-        <p>Ya tienes 2 años reales de EPLAN en las manos. Con estos 5 bloques llegas al miércoles al 100%:</p>
-        <div id="plan-view"></div>
-      </div>
-    </div>
-
-    <!-- CHULETA -->
-    <div id="sec-chul" class="hidden">
-      <div class="card">
-        <h2>🎨 Colores de Cables en Cuadros (UNE-EN 60204-1)</h2>
-        <ul>
-          <li><strong>Negro:</strong> Fuerza / Potencia (AC y DC).</li>
-          <li><strong>Rojo:</strong> Mando en alterna (AC).</li>
-          <li><strong>Azul oscuro:</strong> Mando en continua (24V DC).</li>
-          <li><strong>Azul claro:</strong> Neutro (N).</li>
-          <li><strong>Amarillo-Verde:</strong> Tierra protección (PE).</li>
-          <li><strong>Naranja (¡Clásica de examen!):</strong> Cables con tensión externa que siguen vivos aunque apagues el interruptor general del cuadro.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>⚓ 4 Claves Navales de Insteimed</h2>
-        <ul>
-          <li><strong>Esquema IT (Neutro Aislado):</strong> En barcos el neutro NO se une al casco para que el 1.er fallo a tierra no dispare y te deje sin timón/motores; avisa un <strong>Vigilador de Aislamiento (IMD / Bender)</strong>.</li>
-          <li><strong>Corte omnipolar:</strong> En red IT naval se protegen y cortan todos los conductores activos (2P / 3P).</li>
-          <li><strong>Cables marinos IEC 60092:</strong> Siempre libres de halógenos (<code>LSZH / HF</code>) y cobre estañado. (<code>4G2,5</code> = con hilo tierra; <code>4x2,5</code> = sin hilo tierra).</li>
-          <li><strong>Tensión de buque:</strong> Fíjate en el cajetín: muchos buques van a <strong>440V / 60 Hz</strong>.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>⌨️ Atajos EPLAN + Cálculos Rápidos</h2>
-        <ul>
-          <li><code>Insert</code> Centro inserción · <code>Tab</code> Girar/cambiar variante · <code>F</code> Ir a referencia cruzada · <code>U</code> Ver invisibles · <code>D</code> Duplicar.</li>
-          <li><strong>Motor 400V rápido:</strong> <code>Amperios ≈ kW × 2</code> (ej. 11 kW ≈ 21–22 A).</li>
-          <li><strong>Térmico en Estrella-Triángulo (debajo contactores):</strong> Ajustar a <code>0,58 × In</code> (<code>In / √3</code>).</li>
-        </ul>
-      </div>
+    <!-- VIDEOS -->
+    <div id="sec-videos" class="card hidden">
+      <h2>🎬 Vídeos Directos en YouTube por Sesión</h2>
+      <p style="margin-top:0;">En el móvil o navegador cada botón abre directamente YouTube:</p>
+      <div id="vid-box"></div>
     </div>
   </div>
 
   <script>
-    const QS = [
-      { id:1, cat:'eplan', q:'En EPLAN P8 (IEC 81346), en "=BOMBAS+CUADRO1-Q2", ¿qué indica cada signo?', opts:['= Instalación/Función, + Lugar de montaje, - Componente','= Lugar, + Página, - Cable','= Cliente, + Nave, - Borna','= Tensión, + Columna, - Contactor'], ans:0, exp:'"=" es Función/Instalación, "+" el armario o ubicación física (+CUADRO1) y "-" el dispositivo (-Q2, -K1, -X1).' },
-      { id:2, cat:'eplan', q:'¿Qué diferencia hay entre Macro de ventana (.ema) y Macro de página (.emp)?', opts:['Ninguna, son iguales','La .ema inserta un bloque/circuito parcial en cualquier hoja; la .emp inserta páginas completas con cajetín','La .ema es solo para AutoCAD','La .ema borra los números de artículo'], ans:1, exp:'La .ema guarda un subcircuito reutilizable (ej. arrancador); la .emp genera una o más páginas completas.' },
-      { id:3, cat:'eplan', q:'Cambias 2 bornas a última hora en el examen de EPLAN. ¿Qué DOS pasos son obligatorios antes de entregar?', opts:['Exportar a JPG y cerrar','"Proyecto → Comprobar" y "Utilidades → Evaluaciones → Actualizar" (regenerar BOM, bornes y cables)','Reiniciar Windows','Borrar el índice'], ans:1, exp:'Si no actualizas Evaluaciones tras un cambio, el BOM y el plano de bornes no coincidirán con tu esquema.' },
-      { id:4, cat:'eplan', q:'¿Cómo se proyecta bien en EPLAN una manguera apantallada 4G2,5 entre variador y motor?', opts:['Con un rectángulo gráfico y texto suelto','Con línea de "Definición de cable" (-W), asignando 4G2,5, artículo y pantalla conectada a PE','Sin bornero ni cable','Con puntos de interrupción sueltos'], ans:1, exp:'La Definición de cable (-W) permite que EPLAN genere sola la Lista de mangueras y contemple la pantalla EMC.' },
-      { id:5, cat:'eplan', q:'Para repartir +24VDC en 6 bornas contiguas de -X2 y que el cuadrista vea el peine en el plano de bornes:', opts:['Pintas una raya encima a mano','Creas puente de bornas (esquema o Navegador de bornes) para que salga automático en el plano y en el BOM','Repites el mismo número 6 veces','No se puede en EPLAN'], ans:1, exp:'En el Navegador de bornas puedes seleccionarlas y crear puente; EPLAN lo dibuja en el informe automáticamente.' },
-      { id:6, cat:'eplan', q:'Debajo de la bobina de -K1 aparece una cruz de contactos con "/2.5". ¿Qué significa?', opts:['Consume 2,5 A','Cable de 2,5 mm²','Sus contactos están en la página 2, columna 5','Tiene 2 contactos abiertos y 5 cerrados'], ans:2, exp:'Referencia cruzada automática "/Página.Columna" donde están los contactos asociados a esa bobina.' },
-      { id:7, cat:'eplan', q:'En AutoCAD te dan el plano general de un buque (GA.dwg) para situar tu armario sin tocar el dibujo del astillero. ¿Qué usas?', opts:['EXPLODE a todo el barco','Insertarlo como Referencia Externa (XREF / REFX) bloqueada y dibujar en tus capas propias','Captura de pantalla sin escala','Escalar el barco para meterlo en A4'], ans:1, exp:'Con XREF trabajas a escala real 1:1 sin ensuciar el archivo original y si el astillero revisa el casco se actualiza solo.' },
-      { id:8, cat:'cuadros', q:'Según UNE-EN 60204-1, ¿de qué color van los hilos que siguen CON TENSIÓN aunque apagues el seccionador general del cuadro?', opts:['Azul oscuro','Rojo','Naranja','Blanco'], ans:2, exp:'¡Pregunta fija! NARANJA = circuitos externos con tensión viva tras apagar el general. Negro=fuerza, Rojo=mando AC, Azul oscuro=24VDC.' },
-      { id:9, cat:'cuadros', q:'Motor trifásico de 11 kW a 400 V (cosφ=0,85, η=0,88). ¿Qué corriente nominal consume aprox.?', opts:['6 A','21 – 22 A','48 A','11 A'], ans:1, exp:'Regla mental rápida a 400V: multiplica kW × 2 (11 × 2 ≈ 22 A; cálculo exacto 21,2 A).' },
-      { id:10, cat:'cuadros', q:'Arranque Estrella-Triángulo de motor de 30 A: si el relé térmico va debajo de los contactores (en fase), ¿a cuánto se regula?', opts:['30 A','17,3 A (0,58 × In)','10 A','45 A'], ans:1, exp:'Por cada devanado en triángulo pasa In / √3 = 0,58 × 30 = 17,3 A.' },
-      { id:11, cat:'cuadros', q:'¿Qué curva magnetotérmica protege mejor el primario de un transformador de mando con fuerte pico de conexión?', opts:['Curva B','Curva Z','Curva D (10–20 In)','Diferencial puro'], ans:2, exp:'La Curva D soporta el pico magnético inicial (inrush) del transformador sin disparos falsos al energizar.' },
-      { id:12, cat:'cuadros', q:'Al distribuir la placa de montaje con variadores (VFD) y PLC con entradas analógicas:', opts:['Variador pegado al techo sin aire','Fuerza y 4-20mA juntos en la misma canaleta','Respetar cotas verticales de ventilación del VFD, separar canaletas potencia/control, pantalla EMC y ~20% reserva','Fuente debajo justo del PLC'], ans:2, exp:'Ventilación vertical + separación EMC potencia/señal + 20% reserva son las 3 normas clave del cuadrista.' },
-      { id:13, cat:'cuadros', q:'Sensor inductivo PNP 3 hilos (Marrón, Azul, Negro) hacia entrada digital PLC 24VDC:', opts:['Marrón +24V, Azul 0V, Negro entrada PLC','Marrón 0V, Azul entrada, Negro +24V','Marrón Tierra, Azul Neutro, Negro +24V','Los tres juntos'], ans:0, exp:'Código estándar IEC: Marrón (BN) = +24VDC, Azul (BU) = 0VDC, Negro (BK) = señal salida PNP.' },
-      { id:14, cat:'cuadros', q:'Letras estándar IEC 81346 correctas en EPLAN:', opts:['-Q protección fuerza, -K contactor/relé, -X bornero, -W manguera, -M motor','-M magnetotérmico, -B borna, -C cable','-P PLC, -V variador, -T tierra','Cualquier letra libre'], ans:0, exp:'Q=protección fuerza, F=fusibles/protección mando, K=relés/contactores, U=variadores, X=bornas, W=cables, M=motores.' },
-      { id:15, cat:'naval', q:'⚓ CLAVE INSTEIMED: ¿Por qué en los barcos se usa red IT (Neutro Aislado del casco) con Vigilador de Aislamiento?', opts:['Para gastar menos cable','Porque el mar aísla','Para que el 1.er fallo a masa NO corte la energía ni deje al buque sin gobierno/propulsión; el vigilador avisa con alarma','Porque van a 12V'], ans:2, exp:'¡Vital en naval! Con esquema IT + vigilador Bender mantienes motores y timón funcionando al primer defecto mientras avisa a máquinas.' },
-      { id:16, cat:'naval', q:'⚓ En una red naval IT aislada, ¿cómo deben ser los magnetotérmicos de circuitos monofásicos/trifásicos?', opts:['Unipolares 1P','Omnipolares (2P / 3P), cortando y protegiendo todos los polos activos','Sin magnetotérmicos','Solo seccionador de neutro'], ans:1, exp:'En redes IT navales (IEC 60092) deben protegerse y cortarse todos los polos activos (2P o 3P).' },
-      { id:17, cat:'naval', q:'⚓ ¿Qué significan MSB, ESB y OPS en proyectos de Insteimed?', opts:['Marcas de sensores','Main Switchboard (Cuadro Principal), Emergency Switchboard (Emergencia) y Onshore Power Supply (Conexión a tierra en puerto)','Modelos de PLC','Tipos de bandejas'], ans:1, exp:'MSB = Cuadro Principal; ESB = Cuadro de Emergencia; OPS = conexión eléctrica buque-puerto para apagar motores auxiliares.' },
-      { id:18, cat:'naval', q:'⚓ ¿Qué exigen las normas IEC 60092 y sociedades como Lloyd\'s/RINA a los cables de un barco?', opts:['Ser de PVC barato','Ser libres de halógenos, baja emisión de humos y no propagadores de incendio (LSZH / HF)','Ser rígidos de aluminio','Ir sin cubierta'], ans:1, exp:'En un incendio a bordo el PVC genera humo tóxico y opaco; en naval todo cable es libre de halógenos (HF / LSZH).' },
-      { id:19, cat:'naval', q:'⚓ Atención al cajetín: Muchos buques internacionales trabajan en fuerza a...', opts:['440V / 60 Hz','15.000V en enchufes','5V USB','380V / 25 Hz'], ans:0, exp:'Muchísima flota mercante y superyates trabaja a 440V 60 Hz. Mirarlo antes de elegir aparamenta demuestra gran nivel.' },
-      { id:20, cat:'eplan', q:'En una manguera eléctrica, ¿qué diferencia hay entre "4G2,5" y "4x2,5"?', opts:['Ninguna','"4G2,5" incluye hilo Amarillo-Verde de tierra; "4x2,5" son 4 hilos SIN Amarillo-Verde','4G lleva antena móvil','4x2,5 son 4 mangueras'], ans:1, exp:'"G" indica con conductor de protección Amarillo-Verde (3 fases + PE); "x" indica sin Amarillo-Verde.' }
+    function sGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+    function sSet(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {} }
+
+    const BLOCKS = [
+      { id:'b1', w:'1 · HOY DOMINGO TARDE (~1h)', t:'Cálculo de Amperios (Ib), Regla Ib ≤ In ≤ Iz, Curvas y Secciones', d:'Pasar de W / kW / VA a Amperios y elegir calibre comercial de magnetotérmico, curva (Z/B/C/D) y sección en mm².' },
+      { id:'b2', w:'2 · LUNES MAÑANA (~1h)', t:'Elección de Guardamotor + Contactor AC-3, Estrella-Triángulo, VFD y Fuentes', d:'Elegir aparamenta completa de motores, las 3 ramas de un Estrella-Triángulo, fusibles gG vs aM y protecciones 24VDC.' },
+      { id:'b3', w:'3 · LUNES TARDE (~1h)', t:'Caída de Tensión, Poder de Corte (kA), TIs y Cálculo Naval (440V / IT)', d:'Tiradas largas de cable, cortocircuitos en cuadros principales MSB, TIs .../5A y transformadores/protecciones 2P en barcos.' },
+      { id:'b4', w:'4 · MARTES MAÑANA (~1h · Tarde libre)', t:'Simulacro Final: 15 Cuadros Completos de Examen', d:'15 casos reales completos de calcular y elegir toda la aparamenta de un cuadro tal como te pedirán el miércoles.' }
     ];
 
-    const DAYS = [
-      { id:'d1', t:'Viernes · 1,5 h — Base Naval + 1ª vuelta al Test', d:'Lee la pestaña Chuleta (Red IT, colores IEC 60204-1, 4G vs 4x, MSB/ESB) y responde las 20 preguntas.' },
-      { id:'d2', t:'Sábado · 2,5 h — Simulacro #1 en EPLAN P8 (con reloj)', d:'Haz en casa el cuadro de 2 bombas (directo + variador) + mando 24VDC + 4 señales PLC en 75 min.' },
-      { id:'d3', t:'Domingo · 2,0 h — Informes Automáticos, Bornas y Puentes', d:'Practica Navegador de bornas (puentes +24V/0V), "Proyecto → Comprobar" y actualizar BOM, Bornes y Mangueras.' },
-      { id:'d4', t:'Lunes · 2,0 h — Simulacro #2 (Fallos) + #3 (AutoCAD)', d:'Practica un layout limpio de armario con XREF, ventilación de variador y arco de apertura de puerta en planta.' },
-      { id:'d5', t:'Martes · 1,0 h — Repaso de Fallos en el móvil y descansar', d:'Saca 20/20 en el test y descansa toda la tarde para ir fresco el miércoles a Paiporta.' }
+    const VIDEOS = [
+      { b:'Domingo Tarde', t:'1. Elegir Magnetotérmico y Sección de Cable (Ib ≤ In ≤ Iz)', u:'https://www.youtube.com/results?search_query=como+elegir+magnetotermico+y+seccion+cable+Ib+In+Iz+ejemplos' },
+      { b:'Domingo Tarde', t:'2. Curvas B, C, D, Z y MA en Magnetotérmicos con ejemplos', u:'https://www.youtube.com/results?search_query=curvas+magnetotermicos+B+C+D+MA+diferencias+ejemplos' },
+      { b:'Lunes Mañana', t:'3. Calcular y elegir Guardamotor, Contactor AC-3 y Relé Térmico', u:'https://www.youtube.com/results?search_query=calculo+y+seleccion+guardamotor+contactor+y+rele+termico+motor+trifasico' },
+      { b:'Lunes Mañana', t:'4. Cálculo de Contactores y Térmico en Estrella-Triángulo', u:'https://www.youtube.com/results?search_query=calculo+contactores+y+rele+termico+estrella+triangulo' },
+      { b:'Lunes Tarde', t:'5. Cálculo de Sección por Caída de Tensión (1F y 3F)', u:'https://www.youtube.com/results?search_query=calculo+seccion+cable+por+caida+de+tension+trifasica+y+monofasica' },
+      { b:'Lunes Tarde', t:'6. Esquema IT (Neutro Aislado) y Vigilador en Buques', u:'https://www.youtube.com/results?search_query=esquema+IT+neutro+aislado+vigilador+aislamiento+explicacion' }
     ];
 
-    let st = {
-      cat: 'all', idx: 0, ans: {},
-      mis: JSON.parse(localStorage.getItem('inst_mis') || '[]'),
-      best: parseInt(localStorage.getItem('inst_best') || '0', 10),
-      plan: JSON.parse(localStorage.getItem('inst_plan') || '{}')
+    const ALL_Q = [
+  {
+    "id": 1,
+    "b": "b1",
+    "q": "1. Alimentas una batería de resistencias calefactoras monofásicas de 3.450 W a 230 V AC (cosφ = 1) que trabaja de forma continua al 100% durante horas. ¿Qué corriente Ib consume y qué protección y sección eliges?",
+    "opts": [
+      "Ib = 15,0 A · Magnetotérmico 16 A Curva Z · Cable 1,5 mm² (Iz = 15 A)",
+      "Ib = 8,6 A · Magnetotérmico 10 A Curva B · Cable 1,5 mm² (Iz = 15 A)",
+      "Ib = 15,0 A · Magnetotérmico 20 A Curva B/C · Cable 4 mm² (Iz = 31 A)",
+      "Ib = 17,6 A · Magnetotérmico 25 A Curva D · Cable 4 mm² (Iz = 31 A)"
+    ],
+    "ans": 2,
+    "exp": "Cálculo: Ib = 3.450 W ÷ 230 V = 15,0 A. En régimen continuo 100% aplicas margen ×1,25 (15 × 1,25 = 18,75 A) → eliges In = 20 A Curva B/C y cable de 4 mm² (soporta 31 A; si te salió 8,6 A dividiste por 400 V en vez de 230 V)."
+  },
+  {
+    "id": 2,
+    "b": "b1",
+    "q": "2. Revisa estas 4 salidas proyectadas en un cuadro secundario. Tres cumplen la regla Ib ≤ In ≤ Iz y UNA quemaría el aislamiento del cable sin disparar el automático. ¿Cuál es la INCORRECTA?",
+    "opts": [
+      "Consumo Ib = 13,5 A · Magnetotérmico In = 16 A · Manguera 2,5 mm² (Iz = 23 A)",
+      "Consumo Ib = 26,0 A · Magnetotérmico In = 32 A · Manguera 6 mm² (Iz = 40 A)",
+      "Consumo Ib = 35,0 A · Magnetotérmico In = 40 A · Manguera 10 mm² (Iz = 54 A)",
+      "Consumo Ib = 19,0 A · Magnetotérmico In = 25 A · Manguera 2,5 mm² (Iz = 21 A)"
+    ],
+    "ans": 3,
+    "exp": "En la D se incumple In ≤ Iz: el magnetotérmico es de 25 A pero el cable de 2,5 mm² solo soporta Iz = 21 A. A 24 A el cable se funde sin que el PIA de 25 A dispare (para 25 A necesita mínimo 4 mm²)."
+  },
+  {
+    "id": 3,
+    "b": "b1",
+    "q": "3. Calcula con la fórmula completa la corriente nominal Ib de un motor trifásico de 11 kW conectado a 3×400 V AC, con datos de catálogo cosφ = 0,85 y rendimiento η = 0,90:",
+    "opts": [
+      "Ib = 15,9 A",
+      "Ib = 20,8 A",
+      "Ib = 27,5 A",
+      "Ib = 36,0 A"
+    ],
+    "ans": 1,
+    "exp": "Fórmula: Ib = 11.000 W ÷ (1,732 × 400 × 0,85 × 0,90) = 11.000 ÷ 530 = 20,76 A ≈ 20,8 A. (15,9 A sale si olvidas cosφ y η; 36,0 A sale si olvidas dividir por √3 = 1,732)."
+  },
+  {
+    "id": 4,
+    "b": "b1",
+    "q": "4. En un buque con red trifásica 3×440 V · 60 Hz montas una bomba centrífuga de 18,5 kW (cosφ = 0,86, rendimiento η = 0,91). ¿Qué corriente Ib consume a 440 V y qué guardamotor eliges?",
+    "opts": [
+      "Ib = 34,1 A · Guardamotor rango 30–40 A · Contactor 40 A AC-3",
+      "Ib = 31,0 A · Guardamotor rango 24–32 A · Contactor 32 A AC-3",
+      "Ib = 42,0 A · Guardamotor rango 37–50 A · Contactor 50 A AC-3",
+      "Ib = 24,3 A · Guardamotor rango 20–25 A · Contactor 25 A AC-3"
+    ],
+    "ans": 1,
+    "exp": "A 440 V: Ib = 18.500 ÷ (1,732 × 440 × 0,86 × 0,91) = 18.500 ÷ 596,4 = 31,0 A → Guardamotor 24–32 A y Contactor 32 A AC-3. (34,1 A es el error de dividir por 400 V en lugar de 440 V; 24,3 A olvida cosφ y η)."
+  },
+  {
+    "id": 5,
+    "b": "b1",
+    "q": "5. Una rama de 24 V DC alimenta a la vez: 4 electroválvulas hidráulicas de 18 W cada una, 1 sirena de 12 W y 1 pantalla HMI de 24 W. ¿Qué corriente total Ib circula y qué PIA DC eliges?",
+    "opts": [
+      "Ib = 4,50 A · Magnetotérmico DC 6 A · Hilo 1,5 mm²",
+      "Ib = 2,25 A · Magnetotérmico DC 4 A · Hilo 1,5 mm²",
+      "Ib = 5,40 A · Magnetotérmico DC 10 A · Hilo 2,5 mm²",
+      "Ib = 1,80 A · Magnetotérmico DC 2 A · Hilo 1,5 mm²"
+    ],
+    "ans": 0,
+    "exp": "Potencia total = (4 × 18 W) + 12 W + 24 W = 72 + 12 + 24 = 108 W. En continua DC: Ib = 108 W ÷ 24 V = 4,50 A → siguiente escalón comercial In = 6 A DC e hilo de 1,5 mm²."
+  },
+  {
+    "id": 6,
+    "b": "b1",
+    "q": "6. Un subcuadro auxiliar trifásico tiene un consumo simultáneo Ib = 43 A. Con manguera XLPE 90 °C en bandeja perforada, ¿qué interruptor automático fijo comercial y sección seleccionas?",
+    "opts": [
+      "Magnetotérmico 40 A Curva C · Manguera 10 mm² (Iz = 60 A)",
+      "Magnetotérmico 63 A Curva D · Manguera 10 mm² (Iz = 60 A)",
+      "Magnetotérmico 50 A Curva C · Manguera 6 mm² (Iz = 44 A)",
+      "Magnetotérmico 50 A Curva C · Manguera 10 mm² (Iz = 60 A)"
+    ],
+    "ans": 3,
+    "exp": "Para Ib = 43 A: el de 40 A saltaría (43 > 40); en la B el de 63 A supera los 60 A del cable (63 > 60); en la C el cable de 6 mm² solo aguanta 44 A (< 50 A). Solo la D cumple 43 A ≤ 50 A ≤ 60 A."
+  },
+  {
+    "id": 7,
+    "b": "b1",
+    "q": "7. Proteges un circuito electrónico con un magnetotérmico de In = 6 A y necesitas asegurar que el disparo magnético instantáneo actúe como máximo a 18 A. ¿Qué curva cumple ese requisito?",
+    "opts": [
+      "Magnetotérmico 6 A Curva C",
+      "Magnetotérmico 6 A Curva B",
+      "Magnetotérmico 6 A Curva Z",
+      "Magnetotérmico 6 A Curva D"
+    ],
+    "ans": 2,
+    "exp": "Multiplica por In = 6 A: Curva Z dispara entre 2 y 3×In (12 – 18 A, garantiza corte ≤18 A). Curva B es 3–5×In (18 – 30 A, podría tardar hasta 30 A), Curva C es 30 – 60 A y Curva D es 60 – 120 A."
+  },
+  {
+    "id": 8,
+    "b": "b1",
+    "q": "8. Tienes un transformador monofásico de aislamiento 400 V / 230 V de 1.600 VA. Calcula la corriente nominal del PRIMARIO (400 V) y elige su magnetotérmico de cabecera:",
+    "opts": [
+      "I_prim = 4,0 A · Magnetotérmico 2P de 6 A Curva D",
+      "I_prim = 7,0 A · Magnetotérmico 2P de 10 A Curva C",
+      "I_prim = 4,7 A · Magnetotérmico 2P de 6 A Curva B",
+      "I_prim = 2,3 A · Magnetotérmico 2P de 4 A Curva D"
+    ],
+    "ans": 0,
+    "exp": "En transformadores (VA, sin cosφ): I_prim = 1.600 VA ÷ 400 V = 4,0 A (7,0 A es el secundario a 230 V; 2,3 A es el error de meter √3 siendo monofásico). En primario de trafo se pone Curva D (6 A 2P) por el pico magnetizante."
+  },
+  {
+    "id": 9,
+    "b": "b1",
+    "q": "9. Calcula la corriente en primario y secundario de un transformador monofásico 400 V / 24 V AC de 1.000 VA y elige las protecciones y cable de salida de 24 V:",
+    "opts": [
+      "Primario 2,5 A (PIA 4 A Curva C) · Secundario 25,0 A (PIA 25 A Curva D + 4 mm²)",
+      "Primario 4,3 A (PIA 6 A Curva D) · Secundario 41,7 A (PIA 50 A Curva C + 10 mm²)",
+      "Primario 2,5 A (PIA 4 A Curva D) · Secundario 24,0 A (PIA 25 A Curva C + 4 mm²)",
+      "Primario 2,5 A (PIA 4 A Curva D) · Secundario 41,7 A (PIA 50 A Curva C + 10 mm²)"
+    ],
+    "ans": 3,
+    "exp": "Primario: 1.000 ÷ 400 = 2,5 A → PIA 4 A Curva D. Secundario: 1.000 ÷ 24 = 41,67 A → siguiente escalón comercial In = 50 A Curva C con sección de 10 mm² (soporta ~55-60 A)."
+  },
+  {
+    "id": 10,
+    "b": "b1",
+    "q": "10. Una manguera de 6 mm² tiene en tabla Iz_base = 44 A. Se instala en sala de máquinas a 45 °C (k_temp = 0,87) agrupada con otros 6 circuitos (k_agrup = 0,75). ¿Qué Iz_real soporta y qué PIA máximo admite?",
+    "opts": [
+      "Soporta Iz_real = 38,3 A · Admite magnetotérmico hasta 32 A",
+      "Soporta Iz_real = 28,7 A · Admite magnetotérmico máximo de 25 A",
+      "Soporta Iz_real = 33,0 A · Admite magnetotérmico hasta 32 A",
+      "Soporta Iz_real = 24,2 A · Admite magnetotérmico máximo de 20 A"
+    ],
+    "ans": 1,
+    "exp": "Cálculo: Iz_real = 44 A × 0,87 × 0,75 = 28,71 A. Con Iz_real = 28,7 A YA NO admite un PIA de 32 A (32 > 28,7); el máximo PIA admisible para ese cable es 25 A (o habría que subir el cable a 10 mm² para poner 32 A)."
+  },
+  {
+    "id": 11,
+    "b": "b1",
+    "q": "11. Un compresor trifásico de 30 kW trabaja a 3×400 V (cosφ = 0,86, η = 0,92). Calcula su Ib exacta y elige interruptor automático de línea y sección (con Iz ya corregida en bandeja):",
+    "opts": [
+      "Ib = 54,8 A · Automático 63 A · Sección 16 mm² (Iz_corr = 68 A)",
+      "Ib = 43,3 A · Automático 50 A · Sección 10 mm² (Iz_corr = 52 A)",
+      "Ib = 54,8 A · Automático 50 A · Sección 16 mm² (Iz_corr = 68 A)",
+      "Ib = 62,1 A · Automático 80 A · Sección 16 mm² (Iz_corr = 68 A)"
+    ],
+    "ans": 0,
+    "exp": "Ib = 30.000 ÷ (1,732 × 400 × 0,86 × 0,92) = 30.000 ÷ 548,1 = 54,73 A ≈ 54,8 A → Automático comercial superior In = 63 A y cable 16 mm² (54,8 ≤ 63 ≤ 68 A)."
+  },
+  {
+    "id": 12,
+    "b": "b1",
+    "q": "12. Un delineante entrega el listado de materiales de 4 circuitos europeos IEC. ¿En cuál de las 4 líneas ha puesto un calibre o sección que NO existe en el catálogo comercial estándar?",
+    "opts": [
+      "Línea A: Magnetotérmico 20 A Curva C · Manguera 3G4 mm²",
+      "Línea B: Magnetotérmico 28 A Curva C · Manguera 4G6 mm²",
+      "Línea C: Magnetotérmico 40 A Curva D · Manguera 4G10 mm²",
+      "Línea D: Magnetotérmico 80 A Curva C · Manguera 4G25 mm²"
+    ],
+    "ans": 1,
+    "exp": "El magnetotérmico fijo de 28 A NO existe comercialmente (la serie salta de 25 A a 32 A: ...16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A)."
+  },
+  {
+    "id": 13,
+    "b": "b1",
+    "q": "13. Un calderín resistivo trifásico equilibrado de 18 kW se conecta a 3×400 V (carga resistiva pura: cosφ = 1, η = 1). ¿Qué corriente circula por fase y qué protección eliges con margen continuo?",
+    "opts": [
+      "Ib = 36,0 A · Magnetotérmico 3P 40 A Curva C · Cable 10 mm²",
+      "Ib = 45,0 A · Magnetotérmico 3P 50 A Curva C · Cable 10 mm²",
+      "Ib = 26,0 A · Magnetotérmico 3P 32 A Curva B/C · Cable 6 mm²",
+      "Ib = 19,5 A · Magnetotérmico 3P 25 A Curva B · Cable 4 mm²"
+    ],
+    "ans": 2,
+    "exp": "¡No uses el atajo kW×2 de motores en resistencias! Con cosφ = 1 y η = 1: Ib = 18.000 ÷ (1,732 × 400 × 1) = 25,98 A ≈ 26,0 A. Con margen continuo (×1,23) eliges PIA 32 A y cable de 6 mm²."
+  },
+  {
+    "id": 14,
+    "b": "b1",
+    "q": "14. Calcula el Interruptor General (+25% reserva) para un cuadro con: 2 bombas titulares de 14 A c/u, 1 bomba de reserva de 14 A (enclavada, nunca entra con las dos titulares), alumbrado 5 A y tomas 7 A:",
+    "opts": [
+      "Simultáneo 54,0 A → Con +25% = 67,5 A → Interruptor General 80 A",
+      "Simultáneo 26,0 A → Con +25% = 32,5 A → Interruptor General 40 A",
+      "Simultáneo 40,0 A → Con +25% = 45,0 A → Interruptor General 40 A",
+      "Simultáneo 40,0 A → Con +25% = 50,0 A → Interruptor General 50 A"
+    ],
+    "ans": 3,
+    "exp": "Consumo simultáneo = 14 + 14 + 5 + 7 = 40,0 A (la 3ª bomba enclavada no suma). Con +25% de margen: 40,0 × 1,25 = 50,0 A → Interruptor General de 50 A (o 63 A para mayor holgura)."
+  },
+  {
+    "id": 15,
+    "b": "b1",
+    "q": "15. Un subcuadro lleva en puerta un «Interruptor Seccionador de 63 A» alimentado desde el cuadro principal con manguera de 10 mm² (Iz = 54 A). ¿Qué debes montar al inicio de esa manguera en el cuadro principal?",
+    "opts": [
+      "Un magnetotérmico de 50 A Curva C aguas arriba de la manguera",
+      "Un magnetotérmico de 63 A Curva C igualando al seccionador rotativo",
+      "Ninguna protección adicional porque el seccionador de 63 A ya protege",
+      "Un interruptor diferencial puro de 63 A / 300 mA Clase A selectivo"
+    ],
+    "ans": 0,
+    "exp": "El seccionador en carga NO dispara ante sobrecargas ni cortos, y el cable de 10 mm² aguanta máximo 54 A: aguas arriba debes poner un magnetotérmico In ≤ 54 A → 50 A."
+  },
+  {
+    "id": 16,
+    "b": "b2",
+    "q": "1. Selecciona la rama completa de arranque directo (DOL) para un motor trifásico de 7,5 kW a 3×400 V cuya placa indica In = 14,8 A:",
+    "opts": [
+      "Guardamotor 9–14 A (a 14,0 A) · Contactor 12 A AC-3 · Manguera 4G2,5 mm²",
+      "Guardamotor 13–18 A (a 14,8 A) · Contactor 18 A AC-3 · Manguera 4G2,5 mm²",
+      "Guardamotor 13–18 A (a 18,0 A) · Contactor 12 A AC-3 · Manguera 4G1,5 mm²",
+      "Guardamotor 17–23 A (a 20,0 A) · Contactor 25 A AC-1 · Manguera 4G4 mm²"
+    ],
+    "ans": 1,
+    "exp": "Para In = 14,8 A: Guardamotor rango 13–18 A regulado al 100% (14,8 A) + Contactor categoría AC-3 inmediatamente superior (de 12 A pasa a 18 A AC-3) + Manguera 4G2,5 mm² (Iz > 21 A)."
+  },
+  {
+    "id": 17,
+    "b": "b2",
+    "q": "2. Un motor trifásico de 15 kW a 400 V (placa In = 28,5 A) arranca directo con seccionador portafusibles + contactor + relé térmico. ¿Qué combinación exacta pides?",
+    "opts": [
+      "Fusibles 32 A gG · Contactor 25 A AC-3 · Relé térmico 23–32 A (a 28,5 A)",
+      "Fusibles 25 A aM · Contactor 32 A AC-3 · Relé térmico 30–40 A (a 35,0 A)",
+      "Fusibles 32 A aM · Contactor 32 A AC-3 · Relé térmico 23–32 A (a 28,5 A)",
+      "Fusibles 50 A gG · Contactor 32 A AC-1 · Relé térmico 23–32 A (a 28,5 A)"
+    ],
+    "ans": 2,
+    "exp": "Para motor con relé térmico se usa fusible clase aM (acompañamiento motor) de 32 A + Contactor 32 A categoría AC-3 + Relé térmico 23–32 A ajustado exactamente a 28,5 A."
+  },
+  {
+    "id": 18,
+    "b": "b2",
+    "q": "3. ESTRELLA-TRIÁNGULO: Motor de 30 kW a 400 V con corriente de placa In = 55 A. Calcula los contactores AC-3 de Línea (KM1), Triángulo (KM3), Estrella (KM2) y el ajuste del Relé Térmico situado debajo de KM1:",
+    "opts": [
+      "KM1 = 32 A · KM3 = 32 A · KM2 = 18 A · Térmico ajustado a 31,9 A",
+      "KM1 = 65 A · KM3 = 65 A · KM2 = 32 A · Térmico ajustado a 55,0 A",
+      "KM1 = 40 A · KM3 = 40 A · KM2 = 25 A · Térmico ajustado a 55,0 A",
+      "KM1 = 32 A · KM3 = 25 A · KM2 = 32 A · Térmico ajustado a 18,3 A"
+    ],
+    "ans": 0,
+    "exp": "Cálculo Y-Δ sobre In = 55 A: KM1 y KM3 pasan 0,58 × 55 = 31,9 A → Contactor 32 A AC-3. Térmico debajo de KM1 pasa la misma corriente de fase = 31,9 A. Estrella KM2 pasa 0,33 × 55 = 18,15 A → 18 A (o 25 A) AC-3."
+  },
+  {
+    "id": 19,
+    "b": "b2",
+    "q": "4. En una fábrica con red trifásica de 3×400 V · 50 Hz quieres montar un arranque Estrella-Triángulo. ¿Qué tensión nominal debe figurar grabada en la placa de características del motor?",
+    "opts": [
+      "Placa motor: Δ 230 V / Y 400 V",
+      "Placa motor: Δ 400 V / Y 690 V",
+      "Placa motor: Δ 127 V / Y 220 V",
+      "Placa motor: Δ 690 V / Y 1000 V"
+    ],
+    "ans": 1,
+    "exp": "Al pasar a régimen permanente en Triángulo (Δ), cada bobinado recibe los 400 V de línea de la red: por tanto la tensión en Δ (la cifra menor de la placa) debe ser obligatoriamente 400 V (Δ 400 V / Y 690 V)."
+  },
+  {
+    "id": 20,
+    "b": "b2",
+    "q": "5. En un Estrella-Triángulo de un motor de 18,5 kW (In = 35 A), montas un Guardamotor magnetotérmico ARRIBA en la acometida de la rama (antes de dividirse hacia KM1 y KM3). ¿A qué corriente ajustas su térmico?",
+    "opts": [
+      "Lo ajustas a 20,3 A (0,58 × In)",
+      "Lo ajustas a 11,6 A (0,33 × In)",
+      "Lo ajustas a 43,8 A (1,25 × In)",
+      "Lo ajustas a 35,0 A (1,00 × In)"
+    ],
+    "ans": 3,
+    "exp": "Al estar colocado ARRIBA antes de la bifurcación del triángulo, por ese guardamotor pasa el 100% de la corriente de línea del motor (35,0 A). Solo se ajusta a 0,58×In cuando el térmico va debajo de KM1."
+  },
+  {
+    "id": 21,
+    "b": "b2",
+    "q": "6. En una planta industrial (red TT) alimentas un variador de frecuencia trifásico de 15 kW (Ib ≈ 29 A) con filtro EMC integrado. ¿Qué interruptor diferencial eliges en cabecera?",
+    "opts": [
+      "Diferencial 4P 40 A · Sensibilidad 30 mA · Clase AC",
+      "Diferencial 4P 25 A · Sensibilidad 300 mA · Clase B",
+      "Diferencial 4P 40 A · Sensibilidad 300 mA · Clase B",
+      "Diferencial 4P 40 A · Sensibilidad 30 mA · Clase F"
+    ],
+    "ans": 2,
+    "exp": "Para variador trifásico fijo: calibre ≥ 29 A (40 A, en la B 25 A se quema), Clase B (detecta fugas de continua lisa del puente trifásico; Clase F es para monofásicos) y 300 mA industrial para no saltar por el filtro EMC."
+  },
+  {
+    "id": 22,
+    "b": "b2",
+    "q": "7. Calcula la Fuente de 24 V DC comercial (+30% margen) para un cuadro con: PLC (1,4 A), HMI (0,8 A), switch (0,3 A), 20 sensores inductivos (0,025 A c/u) y 6 electroválvulas de 12 W c/u activas a la vez:",
+    "opts": [
+      "Consumo 3,5 A → Con +30% = 4,55 A → Fuente 24 V DC / 5 A",
+      "Consumo 6,0 A → Con +30% = 7,80 A → Fuente 24 V DC / 10 A",
+      "Consumo 9,2 A → Con +30% = 12,0 A → Fuente 24 V DC / 20 A",
+      "Consumo 4,8 A → Con +30% = 6,24 A → Fuente 24 V DC / 5 A"
+    ],
+    "ans": 1,
+    "exp": "Sensores = 20 × 0,025 = 0,5 A. Válvulas = (6 × 12 W) ÷ 24 V = 3,0 A. Suma = 1,4 + 0,8 + 0,3 + 0,5 + 3,0 = 6,0 A. Con +30% margen: 6,0 × 1,30 = 7,80 A → Fuente comercial de 10 A (240 W)."
+  },
+  {
+    "id": 23,
+    "b": "b2",
+    "q": "8. Cuelgas de una fuente conmutada de 24 V DC / 5 A (que limita cortocircuitos electrónicamente a 6,5 A) un magnetotérmico modular C4 para sensores y otro C2 para el PLC. Hay un corto franco tras el C4. ¿Qué pasa?",
+    "opts": [
+      "Dispara en 10 ms únicamente el magnetotérmico C4 al pasar 6,5 A por su bobina",
+      "Disparan a la vez el C4 y el C2 por acoplamiento magnético en el embarrado",
+      "Se funde el fusible primario de 230 V AC antes de que caiga la barra de 24 V DC",
+      "El C4 no salta instantáneo; la fuente limita a 6,5 A cayendo a 0 V y apaga el PLC"
+    ],
+    "ans": 3,
+    "exp": "Un C4 necesita 5–10 × 4 A = 20–40 A para disparo magnético instantáneo. Al limitar la fuente a 6,5 A, no salta el C4 y cae la tensión de toda la barra de 24 V DC apagando el PLC (se evita con protector electrónico selectivo)."
+  },
+  {
+    "id": 24,
+    "b": "b2",
+    "q": "9. Una salida digital a transistor del PLC soporta máx. 0,5 A a 24 V DC. Quieres activar con ella un contactor de 80 A cuya bobina de 24 V DC consume 21,6 W en llamada. ¿Qué ocurre y qué haces?",
+    "opts": [
+      "Consume 0,90 A (> 0,5 A); debes intercalar un relé interfaz auxiliar de 24 V DC",
+      "Consume 0,45 A (< 0,5 A); puedes conectarla directa poniendo diodo antiparalelo",
+      "Consume 0,90 A (> 0,5 A); basta puentear dos salidas del PLC en paralelo directo",
+      "Consume 0,27 A (< 0,5 A); funciona directa si el cable es de 1,5 mm²"
+    ],
+    "ans": 0,
+    "exp": "Cálculo: I_bobina = 21,6 W ÷ 24 V = 0,90 A, casi el doble de los 0,5 A máximos de la salida del PLC. Se intercala siempre un relé interfaz (cuya bobina pide solo ~0,017 A)."
+  },
+  {
+    "id": 25,
+    "b": "b2",
+    "q": "10. Proteges una línea general de distribución (sin motores directos, Ib = 34 A) con base portafusibles NH00 y manguera de 10 mm² (Iz = 54 A). ¿Qué cartucho fusible debes instalar?",
+    "opts": [
+      "Cartucho NH00 de 40 A clase aM",
+      "Cartucho NH00 de 32 A clase gG",
+      "Cartucho NH00 de 63 A clase gG",
+      "Cartucho NH00 de 40 A clase gG"
+    ],
+    "ans": 3,
+    "exp": "En líneas generales (sin relé térmico) es obligatorio fusible clase gG (sobrecarga + corto), y para cumplir 34 A (Ib) ≤ In ≤ 54 A (Iz) el calibre exacto es 40 A gG."
+  },
+  {
+    "id": 26,
+    "b": "b2",
+    "q": "11. Un banco calefactor trifásico de 24 kW a 3×400 V (cosφ = 1) es gobernado por un contactor. Calcula su corriente por fase y la categoría de empleo IEC para seleccionarlo:",
+    "opts": [
+      "Ib = 48,0 A · Categoría de empleo AC-3",
+      "Ib = 34,6 A · Categoría de empleo AC-1",
+      "Ib = 34,6 A · Categoría de empleo AC-4",
+      "Ib = 60,0 A · Categoría de empleo AC-1"
+    ],
+    "ans": 1,
+    "exp": "Ib = 24.000 W ÷ (1,732 × 400 × 1) = 34,64 A, y al ser carga resistiva no inductiva (cosφ ≥ 0,95) se dimensiona en categoría AC-1 (AC-3 es para arranque de motores jaula de ardilla)."
+  },
+  {
+    "id": 27,
+    "b": "b2",
+    "q": "12. En un barco a 3×440 V · 60 Hz tienes un motor de 11 kW (Ib = 19,2 A) gobernado desde salidas de 24 V DC de un PLC. ¿Qué contactor pides en el listado de materiales?",
+    "opts": [
+      "Contactor 25 A AC-3 · Bobina A1-A2 de 440 V AC 60 Hz",
+      "Contactor 18 A AC-3 · Bobina A1-A2 de 24 V DC con supresor",
+      "Contactor 25 A AC-3 · Bobina A1-A2 de 24 V AC 50/60 Hz",
+      "Contactor 25 A AC-3 · Bobina A1-A2 de 24 V DC con supresor"
+    ],
+    "ans": 3,
+    "exp": "Calibre fuerza ≥ 19,2 A → 25 A AC-3 (18 A se queda corto). Bobina de mando A1-A2 acorde al PLC → 24 V DC con diodo/supresor integrado (una bobina 24 V AC se quemaría en continua)."
+  },
+  {
+    "id": 28,
+    "b": "b2",
+    "q": "13. En EPLAN cableas un relé térmico (-F1): quieres que al saltar corte la alimentación de la bobina (-K1) y a la vez encienda un piloto de fallo (-H1). ¿Qué bornes conectas a cada uno?",
+    "opts": [
+      "95-96 en serie con -K1 · 97-98 hacia el piloto -H1",
+      "97-98 en serie con -K1 · 95-96 hacia el piloto -H1",
+      "13-14 en serie con -K1 · 21-22 hacia el piloto -H1",
+      "95-98 en serie con -K1 · 96-97 hacia el piloto -H1"
+    ],
+    "ans": 0,
+    "exp": "En todo relé térmico: 95-96 es NC (se abre en sobrecarga cortando -K1) y 97-98 es NO (se cierra en sobrecarga encendiendo el piloto -H1)."
+  },
+  {
+    "id": 29,
+    "b": "b2",
+    "q": "14. Un bloque auxiliar adosado a un contactor tiene los bornes «13-14, 21-22, 31-32, 43-44». Según EN 50005, ¿qué combinación exacta de contactos lleva dentro?",
+    "opts": [
+      "3 contactos NO y 1 contacto NC",
+      "1 contacto NO y 3 contactos NC",
+      "2 contactos NO y 2 contactos NC",
+      "4 contactos conmutados NO/NC"
+    ],
+    "ans": 2,
+    "exp": "Segunda cifra .3-.4 = Abierto NO (13-14 y 43-44 → 2 NO); segunda cifra .1-.2 = Cerrado NC (21-22 y 31-32 → 2 NC)."
+  },
+  {
+    "id": 30,
+    "b": "b2",
+    "q": "15. Para alcanzar nivel SIL3 / PLe usando el STO (Safe Torque Off) integrado en un variador de frecuencia sin contactor de red aguas arriba, ¿cómo debes cablear la parada de emergencia?",
+    "opts": [
+      "Un contacto NC simple de la seta directo a la entrada digital Run (DI1)",
+      "Doble canal seguro de 24 V DC hacia las entradas redundantes STOA y STOB",
+      "Un contacto NC cortando el positivo de la señal analógica 4–20 mA",
+      "Un contactor tripolar intercalado entre la salida U-V-W del variador y el motor"
+    ],
+    "ans": 1,
+    "exp": "El paro seguro STO certificado exige cortar en doble canal redundante de 24 V DC los bornes STOA y STOB para bloquear por hardware el disparo de los IGBT."
+  },
+  {
+    "id": 31,
+    "b": "b3",
+    "q": "1. CAÍDA DE TENSIÓN 3F: Alimentas un motor a 3×400 V (Ib = 28 A, cosφ = 0,85, PIA 32 A) situado a L = 210 metros (cobre caliente γ = 48). Si el máximo permitido es el 5% (20 V), ¿qué sección mínima comercial eliges?",
+    "opts": [
+      "Sale S = 5,2 mm² → eliges manguera comercial de 4G6 mm²",
+      "Sale S = 9,0 mm² → eliges manguera comercial de 4G10 mm²",
+      "Sale S = 14,8 mm² → eliges manguera comercial de 4G16 mm²",
+      "Sale S = 18,0 mm² → eliges manguera comercial de 4G25 mm²"
+    ],
+    "ans": 1,
+    "exp": "Cálculo 3F: S = (1,732 × 210 m × 28 A × 0,85) ÷ (48 × 20 V) = 8.656,5 ÷ 960 = 9,02 mm². Aunque por calentamiento (PIA 32 A) bastaba 6 mm², por los 210 m de distancia debes subir a 10 mm² (si te dio 10,4 o 18 mm² metiste ×2 en vez de √3)."
+  },
+  {
+    "id": 32,
+    "b": "b3",
+    "q": "2. Calcula en Voltios la caída de tensión máxima admisible para: (1) un circuito de alumbrado monofásico a 230 V (máx. 3%) y (2) un motor naval a 440 V (máx. 5%):",
+    "opts": [
+      "Alumbrado máx. 6,9 V · Motor naval máx. 22,0 V",
+      "Alumbrado máx. 11,5 V · Motor naval máx. 13,2 V",
+      "Alumbrado máx. 3,0 V · Motor naval máx. 5,0 V",
+      "Alumbrado máx. 6,9 V · Motor naval máx. 20,0 V"
+    ],
+    "ans": 0,
+    "exp": "Alumbrado (3% de 230 V): 0,03 × 230 = 6,9 V. Fuerza naval (5% de 440 V): 0,05 × 440 = 22,0 V (20,0 V sería sobre 400 V)."
+  },
+  {
+    "id": 33,
+    "b": "b3",
+    "q": "3. CAÍDA EN 24 V DC: Tiras una manguera de 1,5 mm² de L = 70 metros (solo ida) hasta una electroválvula de 24 V DC que consume Ib = 3 A (cobre γ = 56). ¿Cuántos voltios caen en el cable y qué porcentaje supone?",
+    "opts": [
+      "Caen ΔU = 2,50 V · Supone un 10,4% de pérdida sobre 24 V",
+      "Caen ΔU = 1,12 V · Supone un 4,7% de pérdida sobre 24 V",
+      "Caen ΔU = 4,33 V · Supone un 18,0% de pérdida sobre 24 V",
+      "Caen ΔU = 5,00 V · Supone un 20,8% de pérdida sobre 24 V"
+    ],
+    "ans": 3,
+    "exp": "En continua DC cuenta ida + vuelta (×2): ΔU = (2 × 70 m × 3 A) ÷ (56 × 1,5 mm²) = 420 ÷ 84 = 5,00 V. Sobre 24 V supone (5 ÷ 24) × 100 = 20,8% (¡solo llegan 19 V!). Si te dio 2,50 V olvidaste el ×2 de ida y vuelta."
+  },
+  {
+    "id": 34,
+    "b": "b3",
+    "q": "4. En el embarrado principal de un Cuadro Principal (MSB) con 2 generadores acoplados, la corriente de cortocircuito prevista es Icc = 34 kA. ¿Qué interruptor eliges para una salida de 50 A conectada a esas barras?",
+    "opts": [
+      "Magnetotérmico modular carril DIN 3P 50 A · Icu = 6 kA",
+      "Magnetotérmico modular industrial 3P 50 A · Icu = 15 kA",
+      "Interruptor automático caja moldeada 3P 50 A · Icu = 36 kA",
+      "Interruptor seccionador rotativo en carga 3P 63 A · Icw = 10 kA"
+    ],
+    "ans": 2,
+    "exp": "Regla Icu ≥ Icc: como en barras hay 34 kA de cortocircuito, tanto 6 kA como 15 kA explotarían al abrir un corto; debes instalar caja moldeada MCCB de al menos 36 kA o 50 kA."
+  },
+  {
+    "id": 35,
+    "b": "b3",
+    "q": "5. Usando la regla práctica de taller (~2,5 A por mm² en pletina media ventilada / DIN 43671), ¿qué sección de pletina de cobre por fase se aproxima para un embarrado de 400 A?",
+    "opts": [
+      "Pletina de cobre de 12 × 2 mm (24 mm²)",
+      "Pletina de cobre de 20 × 3 mm (60 mm²)",
+      "Pletina de cobre de 30 × 5 mm (150 mm²)",
+      "Pletina de cobre de 100 × 10 mm (1.000 mm²)"
+    ],
+    "ans": 2,
+    "exp": "30 × 5 mm = 150 mm² (en DIN 43671 soporta ~380–425 A según temperatura/pintado; 20×3 solo aguanta ~200 A y 100×10 es para >1.500 A)."
+  },
+  {
+    "id": 36,
+    "b": "b3",
+    "q": "6. Vas a medir con un analizador de redes un generador marino de 250 kVA a 3×440 V. Calcula su corriente nominal y elige la relación comercial de los Transformadores de Intensidad (TI):",
+    "opts": [
+      "I_gen = 328 A → TIs relación 400 / 5 A y secundario ≥ 2,5 mm²",
+      "I_gen = 568 A → TIs relación 600 / 5 A y secundario ≥ 2,5 mm²",
+      "I_gen = 328 A → TIs relación 250 / 5 A y secundario ≥ 1,5 mm²",
+      "I_gen = 361 A → TIs relación 300 / 5 A y secundario ≥ 2,5 mm²"
+    ],
+    "ans": 0,
+    "exp": "Fórmula 3F en kVA: I = 250.000 VA ÷ (1,732 × 440 V) = 250.000 ÷ 762,1 = 328,0 A. (568 A sale si olvidas √3; 361 A si usas 400 V). Primario TI comercial inmediatamente superior a 328 A → 400 / 5 A con hilo ≥ 2,5 mm²."
+  },
+  {
+    "id": 37,
+    "b": "b3",
+    "q": "7. ⚓ NAVAL (440 V IT): Desde un embarrado de 3×440 V sin neutro necesitas alimentar un cuadro de camarotes a 230 V monofásico con consumo simultáneo de 5.200 VA (+20% margen). ¿Qué transformador eliges?",
+    "opts": [
+      "Transformador monofásico 440 V / 230 V de 4,0 kVA",
+      "Autotransformador 400 V / 230 V de 5,0 kVA conectado a tierra",
+      "Transformador separador 440 V / 230 V de 6,3 kVA (o 7,5 kVA)",
+      "Fuente conmutada 440 V AC / 24 V DC de 6,3 kVA"
+    ],
+    "ans": 2,
+    "exp": "5.200 VA × 1,20 = 6.240 VA → eliges un transformador separador (aislamiento galvánico, nunca autotransformador en marino IT) 440 V / 230 V de 6,3 kVA comerciales."
+  },
+  {
+    "id": 38,
+    "b": "b3",
+    "q": "8. ⚓ Calcula las corrientes nominales de primario (440 V) y secundario (230 V) de ese transformador monofásico naval de 6,3 kVA (6.300 VA) y sus automáticos:",
+    "opts": [
+      "Primario 8,3 A (PIA 10 A 2P D) · Secundario 15,8 A (PIA 20 A 2P C)",
+      "Primario 14,3 A (PIA 16 A 2P D) · Secundario 27,4 A (PIA 32 A 2P C)",
+      "Primario 14,3 A (PIA 16 A 1P+N C) · Secundario 27,4 A (PIA 32 A 1P+N C)",
+      "Primario 27,4 A (PIA 32 A 2P D) · Secundario 14,3 A (PIA 16 A 2P C)"
+    ],
+    "ans": 1,
+    "exp": "Monofásico (sin √3): Primario = 6.300 ÷ 440 = 14,32 A → PIA 16 A 2P Curva D. Secundario = 6.300 ÷ 230 = 27,39 A → PIA 32 A 2P Curva C (en la A dividiste por √3 siendo monofásico; en la C usaste 1P+N prohibido en IT)."
+  },
+  {
+    "id": 39,
+    "b": "b3",
+    "q": "9. ⚓ En una red naval IT de 230 V aislada de tierra (salida de trafo 440/230 V con vigilador Bender), ¿qué diferencia hay entre montar magnetotérmicos «1P+N» frente a «2P» en los circuitos de enchufes?",
+    "opts": [
+      "Son equivalentes en IT porque ambos abren los dos conductores simultáneamente",
+      "El 1P+N es preferible en barcos porque reduce a la mitad el espacio en carril DIN",
+      "El 2P solo está permitido en líneas de corriente continua de 24 V DC y baterías",
+      "El 1P+N no lleva protección en el polo N y está prohibido en IT; se exige 2P"
+    ],
+    "ans": 3,
+    "exp": "En una red IT aislada ambos conductores son activos (no hay neutro puesto a tierra); ante un segundo fallo a masa en otro circuito el corto puede retornar solo por el segundo polo, que en un 1P+N no tiene protección."
+  },
+  {
+    "id": 40,
+    "b": "b3",
+    "q": "10. Un motor marino principal lleva una resistencia anticondensación interna (Space Heater) de 115 W a 230 V AC. ¿Cómo debe gobernarse en el esquema de EPLAN para no dañar el aislamiento ni condensar humedad?",
+    "opts": [
+      "En paralelo directo con la bobina A1-A2 del contactor principal del motor",
+      "A través de un contacto auxiliar NO del contactor principal del motor",
+      "A través de un contacto auxiliar NC del contactor principal del motor",
+      "Conectada en serie con la sonda térmica PTC del devanado estatórico"
+    ],
+    "ans": 2,
+    "exp": "La resistencia caldea el motor únicamente cuando está PARADO (contacto NC del contactor principal); en cuanto el motor arranca, el NC se abre desconectando el caldeo."
+  },
+  {
+    "id": 41,
+    "b": "b3",
+    "q": "11. En un hub de recarga de vehículos eléctricos o inversor fotovoltaico sin aislamiento galvánico puede producirse una fuga a tierra en corriente continua lisa (> 6 mA DC). ¿Qué diferencial es el único que no se satura?",
+    "opts": [
+      "Interruptor diferencial Clase AC superinmunizado",
+      "Interruptor diferencial Clase A selectivo de cabecera",
+      "Interruptor diferencial Clase F multifrecuencia",
+      "Interruptor diferencial Clase B para continua lisa"
+    ],
+    "ans": 3,
+    "exp": "Una corriente continua lisa satura magnéticamente el toroide de los diferenciales Clase AC, A y F dejándolos ciegos; solo el Clase B incorpora detección fluxgate para continua lisa."
+  },
+  {
+    "id": 42,
+    "b": "b3",
+    "q": "12. Dimensionas la protección de un string solar fotovoltaico que trabaja a 750 V DC e Isc = 13 A. ¿Qué protección eliges en la caja de strings?",
+    "opts": [
+      "Magnetotérmico modular estándar 2P 16 A Curva C (400 V AC)",
+      "Base seccionable y cartuchos fusibles 16 A clase gPV (1.000 V DC)",
+      "Base seccionable y cartuchos fusibles 16 A clase aM (690 V AC)",
+      "Interruptor diferencial modular 2P 25 A / 30 mA Clase AC"
+    ],
+    "ans": 1,
+    "exp": "A 750 V en corriente continua (sin paso por cero de onda) un PIA de 400 V AC arde sin apagar el arco; en strings fotovoltaicos se exigen fusibles clase gPV (1.000/1.500 V DC) o interruptores DC para esa tensión."
+  },
+  {
+    "id": 43,
+    "b": "b3",
+    "q": "13. En una especificación técnica piden manguera «RZ1-K (AS) 0,6/1 kV 4G16». ¿Qué significan exactamente las siglas Z1, -K y 4G16?",
+    "opts": [
+      "Z1 = cubierta PVC · -K = cobre rígido clase 1 · 4G16 = 4 fases sin tierra de 16 mm²",
+      "Z1 = libre halógenos · -K = cobre flexible · 4G16 = 3 fases + PE de 16 mm²",
+      "Z1 = armado acero · -K = conductor aluminio · 4G16 = 4 hilos de calibre 16 AWG",
+      "Z1 = pantalla cobre · -K = goma silicona · 4G16 = 4 pares trenzados de 1,6 mm²"
+    ],
+    "ans": 1,
+    "exp": "R = aislamiento XLPE 90°C; Z1 = poliolefina libre de halógenos; -K = cobre flexible clase 5 para instalación fija; y la 'G' en 4G16 indica que uno de los 4 conductores es Amarillo-Verde (4X16 sería sin Amarillo-Verde)."
+  },
+  {
+    "id": 44,
+    "b": "b3",
+    "q": "14. Alimentas un ventilador de techo de armario (45 W a 230 V AC) usando hilo de 1,5 mm² (Iz = 15 A). ¿Qué corriente consume y qué magnetotérmico es más adecuado proyectar?",
+    "opts": [
+      "Ib = 0,20 A · Magnetotérmico 16 A Curva C acorde al hilo de 1,5 mm²",
+      "Ib = 5,10 A · Magnetotérmico 6 A Curva C acorde al consumo nominal",
+      "Ib = 0,20 A · Conexión directa a barras sin PIA por usar hilo 1,5 mm²",
+      "Ib = 0,20 A · Magnetotérmico 2 A Curva C protegiendo cable y equipo"
+    ],
+    "ans": 3,
+    "exp": "I = 45 W ÷ 230 V ≈ 0,20 A. Poner un PIA de 16 A incumpliría In ≤ Iz (16 > 15) y dejaría desprotegido el bobinado fino del ventilador; un PIA de 2 A protege tanto el hilo de 1,5 mm² como el equipo."
+  },
+  {
+    "id": 45,
+    "b": "b3",
+    "q": "15. En un cuadro principal MSB de 800 A (Icc = 35 kA) sacas 3 hilos para alimentar los fusibles del voltímetro y del vigilador Bender. ¿Cómo se ejecuta ese tramo corto desde las pletinas hasta los portafusibles?",
+    "opts": [
+      "Con hilo estándar de 0,5 mm² canalizado junto a las mangueras de entradas analógicas",
+      "Con cable de doble aislamiento en tramo ultracorto hasta fusibles de alto poder de corte",
+      "Intercalando un diferencial modular de 25 A / 30 mA atornillado directo a las pletinas",
+      "Con manguera apantallada de bus de campo Profinet embornada directa a las tres pletinas"
+    ],
+    "ans": 1,
+    "exp": "Todo tramo aguas arriba de la primera protección que nace de barras principales de alta Icc se realiza lo más corto posible con cable unipolar de aislamiento reforzado 1,8/3 kV (NSGAFÖU) hacia fusibles de alto poder de corte."
+  },
+  {
+    "id": 46,
+    "b": "b4",
+    "q": "CASO 1/15 · Enunciado: «Bomba de achique de servicio normal de 15 kW a 3×400 V · 50 Hz (cosφ = 0,85, η = 0,89) en arranque directo». Calcula Ib y selecciona toda su rama:",
+    "opts": [
+      "Ib = 28,6 A · Guardamotor 24–32 A · Contactor 32 A AC-3 · Manguera 4G6 mm²",
+      "Ib = 21,7 A · Guardamotor 20–25 A · Contactor 25 A AC-3 · Manguera 4G4 mm²",
+      "Ib = 28,6 A · Guardamotor 20–25 A · Contactor 25 A AC-3 · Manguera 4G4 mm²",
+      "Ib = 36,2 A · Guardamotor 30–40 A · Contactor 40 A AC-3 · Manguera 4G10 mm²"
+    ],
+    "ans": 0,
+    "exp": "Ib = 15.000 ÷ (1,732 × 400 × 0,85 × 0,89) = 15.000 ÷ 524,1 = 28,62 A → Guardamotor 24–32 A ajustado a 28,6 A + Contactor 32 A AC-3 + Manguera 4G6 mm² (soporta ~40 A)."
+  },
+  {
+    "id": 47,
+    "b": "b4",
+    "q": "CASO 2/15 · Enunciado: «Central hidráulica de timón a 3×440 V · 60 Hz (IT) con 2 motores de 7,5 kW (cosφ=0,85, η=0,88) que en maniobra de emergencia entran LOS DOS a la vez + 1,5 A auxiliares (+20% margen)». Calcula la acometida:",
+    "opts": [
+      "Ib total = 14,7 A → Con +20% = 17,6 A → General 3P 20 A y manguera 4G4 mm²",
+      "Ib total = 31,5 A → Con +20% = 37,8 A → General 4P 40 A y manguera 5G6 mm²",
+      "Ib total = 27,8 A → Con +20% = 33,4 A → General 3P 40 A y manguera 4G10 mm²",
+      "Ib total = 44,2 A → Con +20% = 53,0 A → General 3P 63 A y manguera 4G16 mm²"
+    ],
+    "ans": 2,
+    "exp": "Cada motor 7,5 kW a 440 V: 7.500 ÷ (1,732 × 440 × 0,85 × 0,88) = 13,16 A. Los dos juntos + aux = (2 × 13,16) + 1,5 = 27,82 A. Con +20% margen = 33,4 A → General 3P 40 A (sin neutro en 440 V IT, no 4P/5G!) y manguera 4G10 mm²."
+  },
+  {
+    "id": 48,
+    "b": "b4",
+    "q": "CASO 3/15 · En ese cuadro de timón donde SOLO llegan L1, L2, L3 (3×440 V AC sin neutro) y PE, necesitas 24 V DC (consumo simultáneo 7,2 A + 25% margen). ¿Qué fuente y protección de entrada proyectas?",
+    "opts": [
+      "Fuente entrada 100–240 V AC conectada entre L1 y PE · Salida 24 V DC / 10 A",
+      "Fuente entrada 380–500 V AC (2F/3F) con PIA 2P/3P D · Salida 24 V DC / 10 A",
+      "Fuente entrada 100–240 V AC conectada entre L1 y L2 · Salida 24 V DC / 10 A",
+      "Fuente entrada 380–500 V AC (2F/3F) con PIA 2P/3P D · Salida 24 V DC / 5 A"
+    ],
+    "ans": 1,
+    "exp": "Salida: 7,2 A × 1,25 = 9,0 A → Fuente de 10 A (5 A en la D se queda corta). Entrada: a 440 V sin neutro una fuente de 100–240 V estallaría entre L1-L2 y usar PE está prohibidísimo; eliges fuente industrial 380–500 V AC (o trafo previo 440/230 V)."
+  },
+  {
+    "id": 49,
+    "b": "b4",
+    "q": "CASO 4/15 · A un cuadro industrial solo llegan 3 fases + tierra (3×400 V + PE, sin Neutro). El cliente pide enchufe Schuko de 230 V AC (10 A máx. para portátil de programación) en el interior del armario. ¿Qué proyectas?",
+    "opts": [
+      "Conectar el enchufe entre fase L1 y barra de Tierra PE tras un diferencial 30 mA",
+      "Colocar un divisor resistivo de potencia entre L1 y L2 para reducir de 400 V a 230 V",
+      "Transformador 400/230 V de 250 VA con PIA primario 2P 2 A D y secundario 16 A C",
+      "Transformador 400/230 V de 2,5 kVA con PIA primario 2P 10 A D y secundario 10 A C"
+    ],
+    "ans": 3,
+    "exp": "10 A a 230 V requieren S = 230 V × 10 A = 2.300 VA → transformador 400/230 V de al menos 2,5 kVA (primario: 2.500 ÷ 400 = 6,25 A → PIA 10 A 2P Curva D). En la C un trafo de 250 VA solo da 1,1 A!"
+  },
+  {
+    "id": 50,
+    "b": "b4",
+    "q": "CASO 5/15 · Pides el BOM completo en EPLAN para un inversor de giro de una grúa de 4 kW a 3×400 V (cosφ = 0,83, η = 0,86). Calcula Ib y marca la lista de materiales correcta:",
+    "opts": [
+      "Ib = 8,1 A → 1 Guardamotor 6–10 A + 2 Contactores 9 A AC-3 + Enclavamiento + 4G2,5",
+      "Ib = 8,1 A → 2 Guardamotores 6–10 A + 1 Contactor 9 A AC-3 + Relé térmico + 4G2,5",
+      "Ib = 14,0 A → 1 Guardamotor 13–18 A + 2 Contactores 18 A AC-3 + Enclavamiento + 4G2,5",
+      "Ib = 5,8 A → 1 Guardamotor 4–6,3 A + 2 Contactores 9 A AC-1 + Enclavamiento + 4G1,5"
+    ],
+    "ans": 0,
+    "exp": "Ib = 4.000 ÷ (1,732 × 400 × 0,83 × 0,86) = 4.000 ÷ 494,5 = 8,09 A → 1 solo Guardamotor 6–10 A arriba + 2 Contactores de 9 A AC-3 (-K1 derecha, -K2 izquierda) con pieza de enclavamiento mecánico y contactos NC cruzados."
+  },
+  {
+    "id": 51,
+    "b": "b4",
+    "q": "CASO 6/15 · Al cablear la fuerza de ese inversor de giro entre los contactores -K1 (bornes 1-3-5 / 2-4-6) y -K2 (bornes 1-3-5 / 2-4-6), ¿qué puentes debes trazar en EPLAN?",
+    "opts": [
+      "Arriba puenteas 1-5, 3-3, 5-1 y abajo puenteas también 2-6, 4-4, 6-2",
+      "Arriba puenteas 1-1, 3-3, 5-5 y abajo puenteas también 2-2, 4-4, 6-6",
+      "Arriba puenteas 1-1, 3-3, 5-5 y abajo cruzas dos fases: 2-6, 4-4, 6-2",
+      "Arriba unes 1-3-5 juntos en estrella y abajo llevas 2-4-6 hacia el motor"
+    ],
+    "ans": 2,
+    "exp": "¡Trampa clásica la A! Si inviertes dos fases arriba Y las vuelves a invertir abajo, deshaces el cambio y gira hacia el mismo lado. Se puentea igual en un lado (1-1, 3-3, 5-5) y se cruzan dos fases SOLO en el otro lado (2-6, 4-4, 6-2)."
+  },
+  {
+    "id": 52,
+    "b": "b4",
+    "q": "CASO 7/15 · Un variador de 5,5 kW se gobierna desde PLC con: Marcha digital, Velocidad variable 4–20 mA (a 45 m de distancia) y Lectura de fallo. ¿Qué tarjetas de PLC y cables proyectas?",
+    "opts": [
+      "1 DO + 1 AO (4–20 mA apantallado) + 1 DI (desde contacto fallo del VFD)",
+      "1 DI + 1 AI (4–20 mA sin pantalla junto a los 400 V) + 1 DO (hacia fallo)",
+      "3 salidas digitales DO a relé por una única manguera de fuerza 7G1,5 mm²",
+      "1 salida analógica 0–10 V por hilo suelto sin pantalla pegado a salida U-V-W"
+    ],
+    "ans": 0,
+    "exp": "El PLC envía Marcha por Salida Digital (DO), envía consigna de velocidad por Salida Analógica (AO 4–20 mA, inmune a caída en 45 m con par apantallado) y recibe el contacto seco del VFD en una Entrada Digital (DI)."
+  },
+  {
+    "id": 53,
+    "b": "b4",
+    "q": "CASO 8/15 · De la caja de bornas de un motor de 22 kW salen 6 bornes de fuerza + 2 hilitos marcados «TP1 - TP2 (Sonda PTC)». ¿Cómo conectas TP1-TP2 en tu cuadro?",
+    "opts": [
+      "En serie directa con la alimentación de 230 V AC de la bobina del contactor",
+      "En serie con 24 V DC atacando directamente una entrada digital estándar del PLC",
+      "En paralelo con los bornes 95-96 del relé térmico bimetálico unidos a tierra PE",
+      "A los bornes T1-T2 de un relé evaluador de termistancias PTC o entrada PTC VFD"
+    ],
+    "ans": 3,
+    "exp": "Una termistancia PTC varía bruscamente su resistencia en ohmios y soporta solo ~2,5 V DC de medida: conectarla a 230 V AC la quema, y a una DI normal de 24 V DC tampoco dispara en el umbral normativo (requiere relé evaluador PTC o entrada PTC dedicada)."
+  },
+  {
+    "id": 54,
+    "b": "b4",
+    "q": "CASO 9/15 · Calcula la acometida trifásica 3×400 V (corta, L = 15 m, cosφ = 0,85) para un cuadro de maquinaria con consumo simultáneo Ib = 72 A (cables unipolares XLPE 90 °C en bandeja perforada):",
+    "opts": [
+      "Interruptor General 80 A · Conductores de fase de 25 mm² (Iz = 96 A) + PE 16 mm²",
+      "Interruptor General 63 A · Conductores de fase de 16 mm² (Iz = 76 A) + PE 16 mm²",
+      "Interruptor General 80 A · Conductores de fase de 16 mm² (Iz = 76 A) + PE 16 mm²",
+      "Interruptor General 100 A · Conductores de fase de 25 mm² (Iz = 96 A) + PE 6 mm²"
+    ],
+    "ans": 0,
+    "exp": "Con Ib = 72 A: 63 A es menor que Ib; el siguiente calibre es In = 80 A. En la C el cable de 16 mm² (Iz = 76 A) es menor que 80 A (incumple In ≤ Iz). Con 25 mm² (Iz = 96 A ≥ 80 A) y PE de 16 mm² cumple tanto Ib ≤ In ≤ Iz como la norma de tierra PE!"
+  },
+  {
+    "id": 55,
+    "b": "b4",
+    "q": "CASO 10/15 · Según IEC 60364 / REBT, tienes una acometida con fases de cobre de 50 mm² y otra salida con fases de 10 mm². ¿Qué sección mínima reglamentaria debe tener el conductor PE (Tierra) en cada una?",
+    "opts": [
+      "En la de 50 mm² → PE de 16 mm² · En la de 10 mm² → PE de 6 mm²",
+      "En la de 50 mm² → PE de 25 mm² · En la de 10 mm² → PE de 10 mm²",
+      "En la de 50 mm² → PE de 50 mm² · En la de 10 mm² → PE de 4 mm²",
+      "En la de 50 mm² → PE de 10 mm² · En la de 10 mm² → PE de 10 mm²"
+    ],
+    "ans": 1,
+    "exp": "Regla de secciones PE: 1) Para fases S ≤ 16 mm², el PE es IGUAL a la fase (10 mm² → PE 10 mm²); 2) Para fases S > 35 mm², el PE es al menos S ÷ 2 (50 ÷ 2 = 25 mm²)."
+  },
+  {
+    "id": 56,
+    "b": "b4",
+    "q": "CASO 11/15 · Un cliente exige parada de emergencia con nivel de prestaciones PLd (ISO 13849-1) sobre un motor gobernado por contactor (sin variador). ¿Qué arquitectura debes dibujar en EPLAN?",
+    "opts": [
+      "Seta 1NC a entrada DI de un PLC estándar cortando la salida DO por programa",
+      "Seta 2NC conectada directamente interrumpiendo el cable de red Ethernet Profinet",
+      "Seta 1NO accionando bobina de disparo a emisión de un PIA sin chequeo de estado",
+      "Seta 2NC a relé de seguridad cortando 2 contactores en serie con lazo NC (EDM)"
+    ],
+    "ans": 3,
+    "exp": "Para alcanzar PLd con contactores se requiere redundancia (2 canales en la seta + 2 contactores de fuerza en serie) y diagnóstico (lazo de retroalimentación EDM con contactos NC espejo en serie con el rearme del relé de seguridad)."
+  },
+  {
+    "id": 57,
+    "b": "b4",
+    "q": "CASO 12/15 · Un armario estanco en cubierta exterior disipa 600 W internos; la temperatura exterior en verano alcanza 42 °C y la electrónica interna no debe pasar de 35 °C manteniendo IP66. ¿Qué eliges?",
+    "opts": [
+      "Dos ventiladores con rejilla filtrante de gran caudal (350 m³/h) en lados opuestos",
+      "Una resistencia calefactora de 250 W gobernada por termostato e higrostato digital",
+      "Climatizador compresor de cuadro o intercambiador aire-agua manteniendo IP66",
+      "Un techo parasol ventilado con rejillas abiertas por convección natural sin filtro"
+    ],
+    "ans": 2,
+    "exp": "Como T_exterior (42 °C) es MAYOR que T_interna máxima (35 °C), meter aire de la calle con ventiladores calentaría aún más el armario (y perdería el IP66); es obligatorio enfriamiento activo (climatizador o aire-agua) en circuito cerrado."
+  },
+  {
+    "id": 58,
+    "b": "b4",
+    "q": "CASO 13/15 · Montas en EPLAN un regletero -X2 con 12 bornas pasantes de 6 mm² (Phoenix UT 6) puenteadas de 2 en 2. ¿Qué accesorios debes añadir al BOM para que taller pueda montarlo completo?",
+    "opts": [
+      "Únicamente las 12 bornas UT 6 porque la caja ya trae tapas, puentes y topes incluidos",
+      "12 bornas UT 6 + 1 tapa final + 2 topes carril DIN + 6 puentes 2P + marcadores",
+      "12 bornas UT 6 + 12 tapas finales aislantes intercaladas entre cada pareja del mismo polo",
+      "12 bornas UT 2,5 forzadas a 6 mm² + 1 puente peine continuo de 12 polos sin seccionar"
+    ],
+    "ans": 1,
+    "exp": "Las bornas vienen abiertas por una cara: el extremo libre del bloque lleva 1 tapa final aislante (más separadores si cambian tensiones distintas), 2 topes mecánicos a los extremos en el carril DIN, los 6 puentes enchufables de 2 polos y la rotulación."
+  },
+  {
+    "id": 59,
+    "b": "b4",
+    "q": "CASO 14/15 · En taller instalan por error un contactor con bobina grabada «24 V 50/60 Hz» (resistencia DC del hilo = 6 Ω, impedancia AC = 48 Ω) en un mando de 24 V DC continua. Calcula qué corriente pasa en DC:",
+    "opts": [
+      "Circulan I = 0,50 A (12 W) igual que en alterna y trabaja sin calentarse",
+      "Circulan I = 0,00 A (0 W) porque la continua no atraviesa el devanado",
+      "Circulan I = 0,25 A (6 W) y no tiene fuerza magnética para cerrar polos",
+      "Circulan I = 4,00 A (96 W) en lugar de 0,50 A y se quema la bobina"
+    ],
+    "ans": 3,
+    "exp": "En 50 Hz: I_AC = 24 V ÷ 48 Ω = 0,50 A (12 VA). Pero en continua DC (0 Hz) no hay reactancia inductiva y solo frena la resistencia óhmica: I_DC = 24 V ÷ 6 Ω = 4,00 A (P = 24 × 4 = 96 W → se quema en minutos!)."
+  },
+  {
+    "id": 60,
+    "b": "b4",
+    "q": "CASO 15/15 · CASO FINAL GLOBAL: Cuadro naval a 3×440 V · 60 Hz IT para un cabrestante de 11 kW (cosφ=0,85, η=0,89) situado a 180 metros (γ=48, ΔU máx. 5% = 22 V, mando 24VDC). Calcula Ib y la manguera final:",
+    "opts": [
+      "Ib = 19,1 A · Guardamotor 17–23 A · Contactor 25 A (24VDC) · Por caída sale 5,0 mm² → Manguera 4G6 mm² LSZH",
+      "Ib = 21,0 A · Guardamotor 20–25 A · Contactor 25 A (440VAC) · Por caída sale 3,1 mm² → Manguera 4G4 mm² PVC",
+      "Ib = 19,1 A · Guardamotor 17–23 A · Contactor 18 A (24VDC) · Por caída sale 2,4 mm² → Manguera 4G2,5 mm² LSZH",
+      "Ib = 14,4 A · Guardamotor 13–18 A · Contactor 18 A (24VDC) · Por caída sale 3,8 mm² → Manguera 4G4 mm² LSZH"
+    ],
+    "ans": 0,
+    "exp": "1º Ib a 440 V = 11.000 ÷ (1,732 × 440 × 0,85 × 0,89) = 19,08 A. 2º Guardamotor 17–23 A + Contactor 25 A AC-3 bobina 24VDC. 3º Por calentamiento bastaría 4 mm², PERO a 180 m: S = (1,732 × 180 × 19,1 × 0,85) ÷ (48 × 22) = 5.061 ÷ 1.056 = 4,79 mm² ≈ 5 mm² → subes a 4G6 mm² LSZH!"
+  }
+];
+
+    const FORMULA_MAP = {
+  "1": "Monofásica resistiva (cosφ = 1): Ib = P (W) ÷ 230 V · En carga continua 100%, calcula In ≥ Ib × 1,25 y elige cable con Iz > In.",
+  "2": "Comprueba en las 4 opciones la regla Ib ≤ In ≤ Iz: busca en cuál el calibre del magnetotérmico (In) supera lo que aguanta el cable (Iz).",
+  "3": "Motor Trifásico 400 V: Ib = P (en W) ÷ (1,732 × 400 × cosφ × η) · Pasa kW a W (×1.000).",
+  "4": "Motor Trifásico Naval 440 V: Ib = P (en W) ÷ (1,732 × 440 × cosφ × η) → Elige guardamotor cuyo rango incluya Ib y contactor AC-3 ≥ Ib.",
+  "5": "Continua 24 V DC: Suma todas las potencias (recuerda multiplicar 4 × 18 W) → Ib = P_total (W) ÷ 24 V.",
+  "6": "Aplica Ib ≤ In ≤ Iz para Ib = 43 A: descarta donde In < 43 A y donde In > Iz del cable.",
+  "7": "Multiplica In = 6 A por los umbrales magnéticos: Curva Z (2–3×In) · Curva B (3–5×In) · Curva C (5–10×In) · Curva D (10–20×In).",
+  "8": "Transformador Monofásico (en VA, sin cosφ ni √3): I_prim = S (VA) ÷ U_prim (400 V) + Curva D para soportar el pico de magnetización.",
+  "9": "Transformador 1F (sin cosφ): I_prim = 1.000 ÷ 400 V (Curva D) · I_sec = 1.000 ÷ 24 V → Elige PIA ≥ I_sec y cable con Iz > PIA.",
+  "10": "Capacidad corregida del cable: Iz_real = Iz_base × k_temp × k_agrup · El magnetotérmico máximo admisible debe cumplir In ≤ Iz_real.",
+  "11": "1º Ib = 30.000 ÷ (1,732 × 400 × 0,86 × 0,92) → 2º Aplica Ib ≤ In ≤ Iz_corr.",
+  "12": "Revisa la serie comercial de magnetotérmicos: 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A.",
+  "13": "Resistencia Trifásica (cosφ = 1 y η = 1): Ib = P (W) ÷ (1,732 × 400 × 1) + margen continuo ×1,25.",
+  "14": "Suma SOLO las cargas que pueden coincidir a la vez (no sumes la bomba de reserva enclavada) y multiplica el total × 1,25.",
+  "15": "Un seccionador no dispara solo: el automático aguas arriba debe proteger el cable (In ≤ Iz = 54 A) y no superar los 63 A del seccionador.",
+  "16": "Arranque Directo: Guardamotor rango que incluya Ib (ajustado al 100% Ib) + Contactor AC-3 comercial ≥ Ib (9, 12, 18, 25 A) + Cable.",
+  "17": "Motor con relé térmico: Fusibles clase aM (≥ In) + Contactor categoría AC-3 (≥ In) + Relé térmico regulado al 100% de In.",
+  "18": "Estrella-Triángulo: KM1 y KM3 = 0,58 × In · Relé térmico bajo KM1 = 0,58 × In · KM2 (Estrella) = 0,33 × In → Sube a calibres AC-3 (9, 12, 18, 25, 32, 40, 50, 65 A).",
+  "19": "En Estrella-Triángulo la tensión menor de la placa (conexión Δ) debe coincidir con la tensión entre fases de la red.",
+  "20": "Mira la posición en el esquema: arriba en la línea general (antes de bifurcar a KM1 y KM3) circula el 100% de In.",
+  "21": "Variador Trifásico en red TT: Calibre ≥ Ib + Clase B (continua lisa) + 300 mA industrial (para no saltar por fugas del filtro EMC).",
+  "22": "Pasa W de válvulas a A: I = (6 × 12 W) ÷ 24 V · Suma todos los consumos en A (incluyendo 20 × 0,025 A) · Multiplica × 1,30 → Fuente DIN (5, 10, 20 A).",
+  "23": "Calcula el disparo instantáneo de un C4 (5 a 10 × 4 A) y compáralo con los 6,5 A máximos que entrega la fuente en cortocircuito.",
+  "24": "Calcula I_bobina = P (W) ÷ 24 V y compárala con los 0,5 A máximos que soporta la salida a transistor del PLC.",
+  "25": "Línea general sin relé térmico = Fusible clase gG, cumpliendo Ib (34 A) ≤ In ≤ Iz (54 A).",
+  "26": "Carga resistiva trifásica: Ib = P (W) ÷ (1,732 × 400 × 1) · Categoría AC-1 = resistencias / AC-3 = motores jaula de ardilla.",
+  "27": "Calibre contactor AC-3 ≥ Ib (9, 12, 18, 25, 32 A) + Bobina A1-A2 a la tensión y tipo exacto (DC vs AC) del mando del PLC.",
+  "28": "Bornes normalizados relé térmico: 95-96 = NC (abre en fallo) · 97-98 = NO (cierra en fallo).",
+  "29": "Norma EN 50005 (mira la 2ª cifra de cada par): terminado en .1-.2 = NC · terminado en .3-.4 = NO.",
+  "30": "Parada segura STO SIL3 / PLe: requiere corte redundante bicanal de 24 V DC en las entradas seguras dedicadas del variador.",
+  "31": "Caída de tensión Trifásica: S = (1,732 × L × Ib × cosφ) ÷ (γ × ΔU) · Elige el calibre comercial de mm² inmediatamente superior a S.",
+  "32": "Pasa % a Voltios: ΔU (V) = (% ÷ 100) × U_red (calcula el 3% sobre 230 V y el 5% sobre 440 V).",
+  "33": "En 24 V DC (dos hilos, ida + vuelta): ΔU = (2 × L × Ib) ÷ (γ × S) · Luego % caída = (ΔU ÷ 24) × 100.",
+  "34": "Regla Poder de Corte: Icu (kA interruptor) ≥ Icc (34 kA en barras).",
+  "35": "Multiplica Ancho × Espesor = mm² de pletina y aplica ~2,5 A/mm² (o tabla DIN 43671) para llegar a ~400 A.",
+  "36": "Generador 3F en VA: I = S (VA) ÷ (1,732 × U) · Recuerda 250 kVA = 250.000 VA y U = 440 V → Elige primario TI comercial > I.",
+  "37": "Potencia aparente requerida = VA_simultáneos × 1,20 + aislamiento galvánico entre red 440 V y red 230 V.",
+  "38": "Transformador monofásico (sin √3): I_prim = 6.300 ÷ 440 V · I_sec = 6.300 ÷ 230 V + protecciones omnipolares 2P en red IT.",
+  "39": "Compara la protección interna de los dos polos en un 1P+N frente a un 2P ante un segundo defecto a tierra en red IT.",
+  "40": "¿Cuándo debe calentar la resistencia anticondensación del motor: en marcha o parado? Elige el contacto auxiliar (NO vs NC) que cumple eso.",
+  "41": "Recuerda qué clase de diferencial (AC, A, F o B) es capaz de medir corrientes de fuga continuas lisas sin saturar el núcleo.",
+  "42": "En corriente continua a 750 V DC no hay paso por cero: verifica tensión nominal DC y clase de fusible fotovoltaico (gPV).",
+  "43": "Desglosa código UNE/IEC: R (aislamiento) + Z1 (cubierta) + -K (flexibilidad cobre) + G (incluye conductor Amarillo-Verde).",
+  "44": "Calcula Ib = 45 W ÷ 230 V y aplica Ib ≤ In ≤ Iz ajustando In para proteger también al propio ventilador.",
+  "45": "Tramo sin proteger desde barras de 35 kA: requiere minimizar longitud y usar aislamiento reforzado a prueba de cortocircuito hasta los fusibles.",
+  "46": "1º Calcula Ib = 15.000 ÷ (1,732 × 400 × 0,85 × 0,89) → 2º Guardamotor rango Ib + Contactor AC-3 ≥ Ib + Manguera Iz > In.",
+  "47": "1º Ib de 1 motor a 440 V = 7.500 ÷ (1,732 × 440 × 0,85 × 0,88) → 2º Multiplica × 2 motores + 1,5 A → 3º Multiplica × 1,20 (sin neutro = 3P / 4G).",
+  "48": "1º Salida fuente ≥ 7,2 A × 1,25 · 2º Entrada fuente apta para 440 V entre fases (nunca 100–240 V directo entre L1-L2 ni usar PE).",
+  "49": "Potencia del enchufe: S = 230 V × 10 A = 2.300 VA → Dimensiona los kVA del trafo 400/230 V y calcula I_prim = VA ÷ 400 V.",
+  "50": "Calcula Ib = 4.000 ÷ (1,732 × 400 × 0,83 × 0,86) → Un inversor lleva 1 guardamotor común y 2 contactores AC-3 con enclavamiento.",
+  "51": "Para invertir el sentido de giro en 3F hay que permutar dos fases UNA sola vez (arriba igual y abajo cruzado, o viceversa).",
+  "52": "Ponte desde el lado del PLC: ¿enviar orden es DI o DO? ¿Enviar 4–20 mA es AI o AO? ¿Leer contacto de fallo es DI o DO?",
+  "53": "Las sondas PTC miden ohmios a muy baja tensión (< 3 V DC): revisa qué equipo evalúa su salto brusco de resistencia.",
+  "54": "Con Ib = 72 A: aplica Ib ≤ In ≤ Iz y recuerda que para fases de 25 mm² la tierra PE mínima reglamentaria es de 16 mm².",
+  "55": "Regla Tierra PE: Para S ≤ 16 mm² → PE = S; para S = 25 o 35 mm² → PE = 16 mm²; para S > 35 mm² → PE = S ÷ 2.",
+  "56": "Seguridad PLd (Cat. 3): requiere doble canal de entrada, lógica segura, doble corte en serie y lazo de retroalimentación NC (EDM).",
+  "57": "Compara T_exterior (42 °C) con T_máx_interna (35 °C): el calor nunca fluye solo de 35 °C hacia 42 °C con simples ventiladores.",
+  "58": "Cuenta qué piezas físicas van al extremo abierto de las bornas, a ambos lados sobre el carril DIN y uniendo parejas.",
+  "59": "Ley de Ohm: en AC divide U ÷ Z (48 Ω), pero en DC (0 Hz) no hay reactancia inductiva y divides U ÷ R_óhmica (6 Ω) → P = U × I.",
+  "60": "1º Ib a 440 V = 11.000 ÷ (1,732 × 440 × 0,85 × 0,89) → 2º S por caída = (1,732 × 180 × Ib × 0,85) ÷ (48 × 22) → Elige la MAYOR entre Iz y ΔU."
+};
+
+    const st = {
+      blk: 'b1', idx: 0, showHint: false,
+      ans: sGet('m4_ans', {}),
+      mis: sGet('m4_mis', []),
+      done: sGet('m4_done', {})
     };
 
-    function listQs() {
-      if (st.cat === 'all') return QS;
-      if (st.cat === 'mistakes') return QS.filter(x => st.mis.includes(x.id));
-      return QS.filter(x => x.cat === st.cat);
-    }
-
-    function syncTop() {
-      const dn = Object.values(st.plan).filter(Boolean).length;
-      document.getElementById('st-plan').textContent = dn + ' / 5 días';
-      document.getElementById('st-best').textContent = st.best > 0 ? st.best + ' / 20' : '— / 20';
-      document.getElementById('m-cnt').textContent = st.mis.length;
+    function upCalc() {
+      const kw = parseFloat(document.getElementById('r-kw').value);
+      const sys = document.getElementById('r-sys').value;
+      document.getElementById('c-kw').textContent = kw + ' kW';
+      let ib = sys === '400' ? (kw*1000)/(1.732*400*0.85*0.88) : sys === '440' ? (kw*1000)/(1.732*440*0.85*0.88) : (kw*1000)/(230*0.85*0.85);
+      const gms = [[1.6,'1–1,6 A'],[2.5,'1,6–2,5 A'],[4,'2,5–4 A'],[6.3,'4–6,3 A'],[10,'6–10 A'],[14,'9–14 A'],[18,'13–18 A'],[23,'17–23 A'],[25,'20–25 A'],[32,'24–32 A'],[40,'30–40 A'],[50,'37–50 A'],[65,'48–65 A'],[80,'63–80 A'],[115,'80–115 A'],[999,'MCCB >125 A']];
+      const gm = (gms.find(r => ib <= r[0]*0.96) || gms[gms.length-1])[1];
+      const ac3 = [9,12,18,25,32,40,50,65,80,95,115,150].find(c => c >= ib*1.05) || 185;
+      const secs = [[13,'1,5 / 2,5 mm²'],[19,'2,5 mm²'],[26,'4 mm²'],[34,'6 mm²'],[48,'10 mm²'],[65,'16 mm²'],[85,'25 mm²'],[110,'35 mm²'],[999,'50+ mm²']];
+      const sec = (secs.find(c => ib <= c[0]) || secs[secs.length-1])[1];
+      document.getElementById('c-out').innerHTML = `
+        <div>1. Corriente consumo (Ib): <strong style="color:var(--primary)">${ib.toFixed(1)} A</strong></div>
+        <div style="margin-top:4px;">2. Guardamotor (${sys==='230'?'2P':'3P'}): <strong>Rango ${gm}</strong> (ajuste ${ib.toFixed(1)}A)</div>
+        <div style="margin-top:4px;">3. Contactor AC-3: <strong>Calibre ${ac3} A</strong></div>
+        <div style="margin-top:4px;">4. Manguera cobre: <strong>${sys==='230'?'3G ':'4G '}${sec}</strong></div>`;
     }
 
     function goTab(k) {
-      ['test','prac','plan','chul'].forEach(x => {
-        document.getElementById('sec-' + x).classList.toggle('hidden', x !== k);
-        document.getElementById('tb-' + x).classList.toggle('active', x === k);
-      });
+      ['ruta','tablas','quiz','videos'].forEach(x => document.getElementById('sec-' + x).classList.toggle('hidden', x !== k));
+      document.querySelectorAll('.tab-b').forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === k));
     }
 
-    function setCat(c) {
-      st.cat = c; st.idx = 0;
-      ['all','eplan','cuadros','naval','mistakes'].forEach(x => {
-        document.getElementById('pl-' + x).classList.toggle('active', x === c);
-      });
+    function setBlk(b) {
+      st.blk = b; st.idx = 0; st.showHint = false;
+      document.querySelectorAll('.b-sw').forEach(t => t.classList.toggle('active', t.getAttribute('data-b') === b));
       drawQ();
     }
 
-    function resetAll() { st.ans = {}; st.idx = 0; drawQ(); }
+    function syncTop() {
+      const c = (b) => ALL_Q.filter(q => q.b === b && st.ans[q.id] === q.ans).length;
+      const b1 = c('b1'), b2 = c('b2'), b3 = c('b3'), b4 = c('b4');
+      document.getElementById('s-b1').textContent = `${b1}/15`;
+      document.getElementById('s-b2').textContent = `${b2}/15`;
+      document.getElementById('s-b3').textContent = `${b3}/15`;
+      document.getElementById('s-b4').textContent = `${b4}/15`;
+      document.getElementById('s-mis').textContent = st.mis.length;
+      document.getElementById('m-pill').textContent = st.mis.length;
+      const pct = Math.round(((b1+b2+b3+b4)/ALL_Q.length)*100);
+      document.getElementById('g-pct').textContent = pct + '%';
+      document.getElementById('g-fill').style.width = Math.max(2, pct) + '%';
+    }
 
-    function pick(id, i) {
-      if (st.ans[id] !== undefined) return;
-      st.ans[id] = i;
-      const q = QS.find(x => x.id === id);
-      if (i !== q.ans) { if (!st.mis.includes(id)) st.mis.push(id); }
-      else { st.mis = st.mis.filter(x => x !== id); }
-      localStorage.setItem('inst_mis', JSON.stringify(st.mis));
-      if (Object.keys(st.ans).length === QS.length) {
-        const sc = QS.filter(x => st.ans[x.id] === x.ans).length;
-        if (sc > st.best) { st.best = sc; localStorage.setItem('inst_best', String(sc)); }
-      }
-      syncTop(); drawQ();
+    function drawSch() {
+      const box = document.getElementById('sch-box');
+      box.innerHTML = '';
+      BLOCKS.forEach(bl => {
+        const qs = ALL_Q.filter(q => q.b === bl.id);
+        const ok = qs.filter(q => st.ans[q.id] === q.ans).length;
+        const dn = !!st.done[bl.id] || ok >= 13;
+        const card = document.createElement('div');
+        card.className = 'day-card' + (dn ? ' done' : '');
+        const top = document.createElement('div');
+        top.className = 'day-top';
+        top.innerHTML = `<input type="checkbox" ${dn?'checked':''} /><div><strong style="font-size:13.5px;color:var(--primary);">${bl.w} · (${ok}/15)</strong><div style="font-weight:700;font-size:14px;margin-top:2px;${dn?'text-decoration:line-through':''}">${bl.t}</div><p style="margin:3px 0 8px;font-size:13px;">${bl.d}</p></div>`;
+        top.addEventListener('click', () => { st.done[bl.id] = !st.done[bl.id]; sSet('m4_done', st.done); drawSch(); });
+        const jb = document.createElement('button');
+        jb.type = 'button'; jb.className = 'btn pri'; jb.style.width = '100%';
+        jb.textContent = '▶ Practicar este Bloque (15 casos)';
+        jb.addEventListener('click', () => { goTab('quiz'); setBlk(bl.id); window.scrollTo({top:0,behavior:'smooth'}); });
+        card.appendChild(top); card.appendChild(jb);
+        box.appendChild(card);
+      });
+    }
+
+    function drawVids() {
+      const box = document.getElementById('vid-box');
+      box.innerHTML = '';
+      VIDEOS.forEach(v => {
+        const d = document.createElement('div');
+        d.className = 'day-card';
+        d.innerHTML = `<div style="font-size:12px;color:var(--primary);font-weight:700;">${v.b}</div><div style="font-weight:700;margin:3px 0 8px;font-size:14px;">${v.t}</div><a class="btn pri" style="width:100%;" href="${v.u}" target="_blank" rel="noopener">▶️ Abrir Vídeo en YouTube</a>`;
+        box.appendChild(d);
+      });
+    }
+
+    function listQs() {
+      if (st.blk === 'mistakes') return ALL_Q.filter(q => st.mis.includes(q.id));
+      return ALL_Q.filter(q => q.b === st.blk);
     }
 
     function drawQ() {
       const arr = listQs();
-      const box = document.getElementById('q-view');
+      const box = document.getElementById('q-box');
+      box.innerHTML = '';
       if (!arr.length) {
-        document.getElementById('p-fill').style.width = '100%';
-        box.innerHTML = '<div style="text-align:center;padding:22px 8px;"><h3>🎉 ¡Cero fallos pendientes!</h3><p>Selecciona otra categoría arriba para seguir practicando.</p></div>';
+        document.getElementById('q-fill').style.width = '100%';
+        box.innerHTML = '<div style="text-align:center;padding:22px 8px;"><h3>🎉 ¡Cero fallos pendientes!</h3><p>Elige cualquiera de los 4 bloques arriba.</p></div>';
         return;
       }
       if (st.idx >= arr.length) st.idx = arr.length - 1;
       const q = arr[st.idx];
       const ch = st.ans[q.id];
-      const ansCnt = arr.filter(x => st.ans[x.id] !== undefined).length;
-      const okCnt = arr.filter(x => st.ans[x.id] === x.ans).length;
-      document.getElementById('p-fill').style.width = Math.max(5, Math.round(((st.idx + 1) / arr.length) * 100)) + '%';
+      const ansC = arr.filter(x => st.ans[x.id] !== undefined).length;
+      const okC = arr.filter(x => st.ans[x.id] === x.ans).length;
+      document.getElementById('q-fill').style.width = Math.max(5, Math.round(((st.idx + 1)/arr.length)*100)) + '%';
 
-      const opts = q.opts.map((o, i) => {
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = `<span>Caso <strong>${st.idx+1}/${arr.length}</strong></span><span>Aciertos: <strong>${okC}/${ansC}</strong></span>`;
+      box.appendChild(meta);
+
+      const qt = document.createElement('div');
+      qt.className = 'q-title';
+      qt.textContent = q.q;
+      box.appendChild(qt);
+
+      const hb = document.createElement('button');
+      hb.type = 'button';
+      hb.className = 'btn';
+      hb.style.marginBottom = '10px';
+      hb.style.borderColor = 'var(--primary)';
+      hb.style.color = 'var(--primary)';
+      hb.textContent = st.showHint ? '🙈 Ocultar fórmula' : '📐 Ver qué fórmula / regla usar';
+      hb.addEventListener('click', () => { st.showHint = !st.showHint; drawQ(); });
+      box.appendChild(hb);
+
+      if (st.showHint && FORMULA_MAP[q.id]) {
+        const hx = document.createElement('div');
+        hx.className = 'exp-box';
+        hx.style.marginBottom = '10px';
+        hx.style.marginTop = '0';
+        hx.style.borderColor = 'var(--primary)';
+        hx.innerHTML = `<strong style="color:var(--primary);">📐 Fórmula / Regla a aplicar:</strong><br>${FORMULA_MAP[q.id]}`;
+        box.appendChild(hx);
+      }
+
+      q.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
         let cls = 'opt';
-        let letTxt = String.fromCharCode(65 + i);
+        let lt = String.fromCharCode(65 + i);
         if (ch !== undefined) {
-          if (i === q.ans) { cls += ' correct'; letTxt = '✓'; }
-          else if (i === ch) { cls += ' wrong'; letTxt = '✗'; }
+          if (i === q.ans) { cls += ' correct'; lt = '✓'; }
+          else if (i === ch) { cls += ' wrong'; lt = '✗'; }
         }
-        return `<button class="${cls}" onclick="pick(${q.id},${i})" ${ch!==undefined?'disabled':''}><span class="opt-let">${letTxt}</span><span>${o}</span></button>`;
-      }).join('');
+        b.className = cls;
+        b.innerHTML = `<span class="opt-let">${lt}</span><span>${o}</span>`;
+        if (ch === undefined) {
+          b.addEventListener('click', () => {
+            st.ans[q.id] = i; sSet('m4_ans', st.ans);
+            if (i !== q.ans) { if (!st.mis.includes(q.id)) st.mis.push(q.id); }
+            else { st.mis = st.mis.filter(x => x !== q.id); }
+            sSet('m4_mis', st.mis);
+            syncTop(); drawSch(); drawQ();
+          });
+        }
+        box.appendChild(b);
+      });
 
-      const exp = ch !== undefined ? `<div class="exp-box"><strong>${ch===q.ans?'✅ ¡Exacto!':'💡 Clave para el miércoles:'}</strong><br>${q.exp}</div>` : '';
+      if (ch !== undefined) {
+        const ex = document.createElement('div');
+        ex.className = 'exp-box';
+        ex.innerHTML = `<strong>${ch===q.ans?'✅ ¡Bien calculado!':'💡 Paso a paso:'}</strong><br>${q.exp}`;
+        box.appendChild(ex);
+      }
 
-      box.innerHTML = `
-        <div class="q-meta"><span>Pregunta <strong>${st.idx + 1}/${arr.length}</strong></span><span>Aciertos: <strong>${okCnt}/${ansCnt}</strong></span></div>
-        <div class="q-title">${q.q}</div>
-        ${opts}
-        ${exp}
-        <div class="nav-row">
-          <button class="btn" onclick="st.idx--;drawQ()" ${st.idx===0?'disabled':''}>← Anterior</button>
-          <button class="btn pri" onclick="st.idx++;drawQ()" ${st.idx===arr.length-1?'disabled':''}>Siguiente →</button>
-        </div>`;
+      const nav = document.createElement('div');
+      nav.className = 'nav-row';
+      const pb = document.createElement('button');
+      pb.type = 'button'; pb.className = 'btn'; pb.style.flex='1'; pb.disabled = st.idx === 0; pb.textContent = '← Anterior';
+      pb.addEventListener('click', () => { if (st.idx > 0) { st.idx--; st.showHint = false; drawQ(); } });
+      const nb = document.createElement('button');
+      nb.type = 'button'; nb.className = 'btn pri'; nb.style.flex='1'; nb.disabled = st.idx === arr.length - 1; nb.textContent = 'Siguiente →';
+      nb.addEventListener('click', () => { if (st.idx < arr.length - 1) { st.idx++; st.showHint = false; drawQ(); } });
+      nav.appendChild(pb); nav.appendChild(nb);
+      box.appendChild(nav);
     }
 
-    function togDay(id) {
-      st.plan[id] = !st.plan[id];
-      localStorage.setItem('inst_plan', JSON.stringify(st.plan));
-      syncTop(); drawPlan();
-    }
+    document.getElementById('r-kw').addEventListener('input', upCalc);
+    document.getElementById('r-sys').addEventListener('change', upCalc);
+    document.querySelectorAll('.tab-b').forEach(b => b.addEventListener('click', () => goTab(b.getAttribute('data-tab'))));
+    document.querySelectorAll('.b-sw').forEach(b => b.addEventListener('click', () => setBlk(b.getAttribute('data-b'))));
+    document.getElementById('b-rst').addEventListener('click', () => {
+      listQs().forEach(q => { delete st.ans[q.id]; });
+      sSet('m4_ans', st.ans); st.idx = 0; syncTop(); drawSch(); drawQ();
+    });
 
-    function drawPlan() {
-      document.getElementById('plan-view').innerHTML = DAYS.map(d => {
-        const dn = !!st.plan[d.id];
-        return `<div class="day-row ${dn?'done':''}" onclick="togDay('${d.id}')"><input type="checkbox" ${dn?'checked':''} /><div><strong style="font-size:14px;${dn?'text-decoration:line-through':''}">${d.t}</strong><p style="margin:3px 0 0;font-size:13px;">${d.d}</p></div></div>`;
-      }).join('');
-    }
-
-    syncTop(); drawQ(); drawPlan();
+    upCalc(); syncTop(); drawSch(); drawVids(); drawQ();
   </script>
 </body>
 </html>
