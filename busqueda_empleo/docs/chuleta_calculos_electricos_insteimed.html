@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chuleta Maestra de Cálculos Eléctricos y Selección de Componentes (2 Páginas) — Insteimed</title>
+  <style>
+    @page { size: A4 portrait; margin: 4.8mm 5.8mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 7.25pt;
+      line-height: 1.17;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    .header {
+      background: #0f2942;
+      color: #ffffff;
+      padding: 4.5px 8px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3.5px;
+    }
+    .header h1 { font-size: 10.2pt; font-weight: 800; letter-spacing: -0.2px; }
+    .header .sub { font-size: 7.1pt; color: #bae6fd; margin-top: 1px; }
+    .header .badge {
+      background: #0284c7;
+      color: #fff;
+      font-weight: 800;
+      font-size: 7pt;
+      padding: 2.5px 7px;
+      border-radius: 4px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .sec-title {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      border-left: 3.5px solid #0284c7;
+      padding: 2px 6px;
+      font-weight: 800;
+      font-size: 7.6pt;
+      margin: 3px 0 2.5px 0;
+      border-radius: 0 3px 3px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 3.5px 5.5px;
+      background: #f8fafc;
+    }
+    .box h3 { font-size: 7.45pt; color: #0f2942; margin-bottom: 1.5px; font-weight: 800; }
+    .formula {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-weight: 800;
+      font-size: 7.35pt;
+      padding: 1.2px 4.5px;
+      border-radius: 3px;
+      display: inline-block;
+      margin: 1px 0;
+    }
+    .ex { font-size: 7pt; color: #334155; margin-top: 1.5px; }
+    .ex strong { color: #0f172a; }
+    .hl { background: #fef3c7; color: #92400e; padding: 0 2.5px; border-radius: 2px; font-weight: 700; }
+    .ok { color: #166534; font-weight: 700; }
+    .warn { color: #b91c1c; font-weight: 700; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.95pt;
+      margin-top: 1.5px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 1.5px 3.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #e2e8f0; font-weight: 800; color: #0f172a; }
+    ul { padding-left: 10.5px; }
+    li { margin-bottom: 1.2px; font-size: 7.05pt; }
+    code {
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      background: #e2e8f0;
+      padding: 0 2.5px;
+      border-radius: 2px;
+      font-size: 6.95pt;
+      font-weight: 700;
+    }
+    .rule-banner {
+      background: #f0fdf4;
+      border: 1.5px solid #16a34a;
+      border-radius: 4px;
+      padding: 2.5px 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .rule-banner .big { font-size: 8.1pt; font-weight: 900; color: #14532d; font-family: monospace; }
+    .bornas-diag {
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 6.65pt;
+      line-height: 1.14;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 3px 5px;
+      white-space: pre;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- PÁGINA 1: CÁLCULOS, PROTECCIONES, SECCIONES, CAÍDA DE TENSIÓN Y NAVAL -->
+  <!-- ===================================================================== -->
+  <div class="header">
+    <div>
+      <h1>CHULETA MAESTRA · CÁLCULOS ELÉCTRICOS Y COMPONENTES (PÁG. 1/2)</h1>
+      <div class="sub">Fórmulas de Consumo (Ib), CV→kW, Coseno φ, Regla Ib ≤ In ≤ Iz, Curvas, Secciones, Caída de Tensión y Naval IT</div>
+    </div>
+    <div class="badge">INSTEIMED · INDUSTRIAL &amp; NAVAL<br>3×400V 50Hz · 3×440V 60Hz IT</div>
+  </div>
+
+  <!-- PASO 1 -->
+  <div class="sec-title">1. Cómo pasar de Potencia (W, kW, CV, VA) a Amperios (Ib) y qué cosφ elegir</div>
+  <div class="grid-2" style="margin-bottom:4px;">
+    <div class="box">
+      <h3>A) Continua 24V DC (PLC, sensores, relés, válvulas)</h3>
+      <div class="formula">Ib = P (en W) ÷ U (24 V)</div>
+      <div class="ex"><strong>0 Hz</strong> (línea continua: sin √3 ni cosφ). <strong>Ej:</strong> 60 W a 24V → <code>60 ÷ 24 = 2,5 A</code>.</div>
+    </div>
+    <div class="box">
+      <h3>B) Monofásica 230V AC (resistencias, enchufes, VFD 1F)</h3>
+      <div class="formula">Ib = P (en W) ÷ (230 × cosφ × η)</div>
+      <div class="ex">En resistencias puras <code>cosφ = 1</code> y <code>η = 1</code>. <strong>Ej:</strong> 2.300 W → <code>2300 ÷ 230 = 10 A</code>.</div>
+    </div>
+    <div class="box">
+      <h3>C) Trifásica Motores (400V Tierra / 440V Barco) · ¡P en Vatios!</h3>
+      <div class="formula">Ib = P (W) ÷ (1,732 × U × cosφ × η)</div>
+      <div class="ex">Pasa kW→W (<code>×1000</code>). Motor estándar: <code>cosφ=0,85</code>, <code>η=0,88</code>.<br>
+      • <strong>400V:</strong> <code>7500 ÷ 518 = 14,5 A</code> → <span class="hl">Atajo: Ib ≈ kW × 2</span><br>
+      • <strong>440V Naval:</strong> <code>7500 ÷ 570 = 13,1 A</code> → <span class="hl">Atajo: Ib ≈ kW × 1,8</span> (-10%)</div>
+    </div>
+    <div class="box">
+      <h3>D) Transformadores (vienen en VA o kVA → ¡SIN cosφ!)</h3>
+      <div class="formula">1F: I = VA ÷ U &nbsp;|&nbsp; 3F: I = VA ÷ (1,732 × U)</div>
+      <div class="ex">Calcula <strong>primario y secundario</strong> por separado (1 kVA = 1.000 VA):<br>
+      • <strong>Ej. Trafo 630 VA (400V/24V):</strong> Prim = <code>630÷400 = 1,58 A</code> · Sec = <code>630÷24 = 26,25 A</code>.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="box">
+      <h3>Conversión rápida Caballos (CV / HP) a kW comerciales</h3>
+      <div class="ex">
+        <strong>1 CV = 736 W</strong> (1 HP = 746 W). Escala comercial normalizada de motores:<br>
+        • <code>1 CV = 0,75 kW</code> · <code>1,5 CV = 1,1 kW</code> · <code><strong>2 CV = 1,5 kW</strong></code> · <code><strong>3 CV = 2,2 kW</strong></code><br>
+        • <code>4 CV = 3 kW</code> · <code>5,5 CV = 4 kW</code> · <code>7,5 CV = 5,5 kW</code> · <code>10 CV = 7,5 kW</code><br>
+        • <code>15 CV = 11 kW</code> · <code>20 CV = 15 kW</code> · <code>25 CV = 18,5 kW</code> · <code>30 CV = 22 kW</code>
+      </div>
+    </div>
+    <div class="box">
+      <h3>¿Qué cosφ y η usar? + Acometida de varios motores (ITC-BT-47)</h3>
+      <ul>
+        <li><strong>Resistencias puras / hornos:</strong> <code>cosφ = 1,00</code> y <code>η = 1,00</code>.</li>
+        <li><strong>Motor directo mediano/grande (≥4 kW):</strong> <code>cosφ = 0,85</code> · <code>η = 0,88–0,91</code>.</li>
+        <li><strong>Motores pequeños (1,5–2,2 kW) o con Variador (VFD):</strong> En papel usa <code><strong>cosφ = 0,80</strong></code> y <code><strong>η = 0,82</strong></code> (los armónicos del puente del VFD bajan el factor de potencia total; en oficina miras la <em>Corriente de entrada de línea</em> del manual del VFD). <em>¡Ojo si el VFD pequeño es entrada 230V 1F: divide por 230 sin √3!</em></li>
+        <li><strong>Acometida varios motores:</strong> <code>I_acom = (1,25 × I_motor_mayor) + I_resto + I_mando</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="sec-title">2. Elegir Magnetotérmico (Código Curva+Amperios), Secciones Comerciales y Factores</div>
+  <div class="rule-banner">
+    <span class="big">REGLA SAGRADA: &nbsp; Ib (Consumo) &nbsp;≤&nbsp; In (Magnetotérmico) &nbsp;≤&nbsp; Iz (Aguante real del Cable)</span>
+    <span style="font-size:7.6pt;color:#166534;">En carga continua 100%: <strong>In ≥ Ib × 1,25</strong></span>
+  </div>
+
+  <div class="grid-2">
+    <div class="box">
+      <h3>Tabla directa: Sección de Cobre vs Magnetotérmico máximo</h3>
+      <table>
+        <thead>
+          <tr><th>Sección Cu</th><th>Iz aprox. cable</th><th>PIA máx. (In)</th><th>Uso típico en cuadro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1,5 mm²</strong></td><td>~15 – 18 A</td><td><strong>6 A / 10 A</strong></td><td>Mando, pilotos, motores ≤4 kW</td></tr>
+          <tr><td><strong>2,5 mm²</strong></td><td>~21 – 26 A</td><td><strong>16 A</strong> (20 A)</td><td>Tomas, motores 5,5–7,5 kW</td></tr>
+          <tr><td><strong>4 mm²</strong></td><td>~28 – 34 A</td><td><strong>25 A</strong></td><td>Motores 11 kW, secundarios</td></tr>
+          <tr><td><strong>6 mm²</strong></td><td>~36 – 44 A</td><td><strong>32 A</strong></td><td>Motores 15 kW, subcuadros ~28 A</td></tr>
+          <tr><td><strong>10 mm²</strong></td><td>~50 – 61 A</td><td><strong>40 A / 50 A</strong></td><td>Motores 22 kW, acometidas ~40 A</td></tr>
+          <tr><td><strong>16 mm²</strong></td><td>~68 – 82 A</td><td><strong>63 A</strong></td><td>Motores 30 kW, cabeceras</td></tr>
+          <tr><td><strong>25 / 35 mm²</strong></td><td>~90 / 115 A</td><td><strong>80 / 100–125 A</strong></td><td>Acometidas generales / barras</td></tr>
+        </tbody>
+      </table>
+      <div class="ex" style="margin-top:3px;">
+        • <strong>Calibres PIA:</strong> <code>2, 4, 6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A</code> (<span class="warn">28A NO existe</span>).<br>
+        • <strong>Secciones Cu:</strong> <code>0,5 · 0,75 · 1 · 1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 · 35 · 50 · 70</code> (<span class="warn">8 mm² NO existe</span>).<br>
+        • <strong>Tierra PE:</strong> Si Fase ≤ 16 mm² → <code>PE = Fase</code> · Fase 25–35 → <code>PE = 16</code> · Fase &gt; 35 → <code>PE = Fase/2</code>.
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Cómo leer el frontal («C4», «D10») y Curvas Magnéticas</h3>
+      <div class="ex" style="margin-bottom:3px;background:#fff;border:1px solid #cbd5e1;padding:3px 5px;border-radius:4px;">
+        • <strong>Código frontal del PIA = Letra Curva + Amperios:</strong> <code><strong>C4</strong></code> = Curva C de 4 A (salta instantáneo a 5–10×4 = 20–40 A) · <code><strong>D6</strong></code> = Curva D de 6 A. <em>(En EPLAN el nombre del aparato es <code>-F1</code> o <code>-Q1</code>, nunca C4).</em>
+      </div>
+      <ul>
+        <li><strong>Curva Z (2–3 × In):</strong> Electrónica muy sensible, CPU/entradas PLC.</li>
+        <li><strong>Curva B (3–5 × In):</strong> Resistencias puras o tiradas muy largas sin picos.</li>
+        <li><strong>Curva C (5–10 × In):</strong> Uso general (enchufes, alumbrado, mando).</li>
+        <li><strong>Curva D (10–20 × In):</strong> Fuertes picos: <strong>primario de transformadores</strong> (inrush), motores pesados, compresores.</li>
+        <li><strong>Curva MA (~12 × In, SIN térmico):</strong> Solo cortocircuito (acompañado de relé térmico o bombas contraincendios que no paran por sobrecarga).</li>
+      </ul>
+      <div style="border-top:1px dashed #cbd5e1;margin-top:3px;padding-top:2.5px;font-size:7.5pt;">
+        <strong>Corrección en calor/bandeja:</strong> <code>Iz_real = Iz_tabla × k_temp × k_agrup</code>.<br>
+        ⚓ En barcos (IEC 60092) <strong>siempre se diseña a 45 °C</strong> (<code>×0,87</code>) → si <code>Iz_real &lt; In</code>, sube sección.
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 3 CAÍDA DE TENSIÓN -->
+  <div class="sec-title">3. Comprobación por Caída de Tensión (ΔU) en tiradas largas</div>
+  <div class="box">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;align-items:center;">
+      <div>
+        <strong>Monofásica o 24V DC</strong> <em>(×2 ida+vuelta; DC cosφ=1)</em>:<br>
+        <span class="formula">S (mm²) = (2 × L × Ib × cosφ) ÷ (γ × ΔU)</span>
+      </div>
+      <div>
+        <strong>Trifásica 400V / 440V</strong> <em>(lleva √3 = 1,732)</em>:<br>
+        <span class="formula">S (mm²) = (1,732 × L × Ib × cosφ) ÷ (γ × ΔU)</span>
+      </div>
+      <div style="font-size:7.5pt;">
+        • <code>L</code> = metros solo ida · <code>γ</code> Cu = <code>56</code> (20°C) o <code>48/44</code> (caliente).<br>
+        • <strong>ΔU máx. Voltios:</strong> Alumbrado <strong>3%</strong> (<code>6,9V</code> a 230V) · Fuerza <strong>5%</strong> (<code>20V</code> a 400V · <code>22V</code> a 440V · ¡<code>1,2V</code> a 24VDC!). <span class="ok">Elige la MAYOR entre Iz y ΔU.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 4 CABECERA Y NAVAL -->
+  <div class="sec-title">4. Cabecera, Fuentes 24VDC, Variadores, Solar DC y Reglas Navales (Insteimed)</div>
+  <div class="grid-2">
+    <div class="box">
+      <h3>Cabecera, Fuentes 24VDC, Poder de Corte (kA) y TIs</h3>
+      <ul>
+        <li><strong>General y Fuente 24VDC:</strong> <code>I_diseño = (Suma simultáneos) × 1,25</code> (reserva enclavada no suma; si entran las 2 en emergencia, sí suman). Fuentes DIN: <code>2,5 · 5 · 10 · 20 · 40 A</code> + <strong>protector electrónico selectivo 24VDC</strong> (una fuente de 5A limita a ~6,5A en corto y no llega a los 20–40A que pide un C4 para saltar instantáneo, apagando el PLC).</li>
+        <li><strong>Seccionador vs Magnetotérmico:</strong> Un <em>Seccionador</em> solo abre a mano (NO dispara solo; exige PIA/fusibles aguas arriba ≤ Iz del cable).</li>
+        <li><strong>Poder de Corte:</strong> <code>Icu (kA interruptor) ≥ Icc (barras)</code>. En MSB naval con 32–35 kA usa Caja Moldeada MCCB <code>36/50 kA</code> (jamás modular 6 kA). Pletinas Cu: ~2,5 A/mm² (30×5 mm ≈ 400 A).</li>
+        <li><strong>TIs de medida:</strong> Primario comercial &gt; Ib (ej. 328 A → <code>400/5 A</code>, secundario mín. <code>2,5 mm²</code>).</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Diferenciales, Solar DC y Red Naval 440V / 230V IT</h3>
+      <ul>
+        <li><strong>Diferenciales:</strong> <code>AC &lt; A &lt; F (VFD 1F) &lt; B (VFD 3F, FV, VE, DC lisa)</code>. En variador trifásico industrial usa <strong>Clase B · 300 mA</strong> (el 30 mA AC salta por el filtro EMC) + cable motor apantallado + entrada segura bicanal <strong>STO</strong>.</li>
+        <li><strong>Continua Solar / BESS (600–1000V DC):</strong> Sin paso por cero un PIA AC no apaga el arco → usa fusibles <strong><code>gPV</code></strong> o aparamenta certificada DC.</li>
+        <li>⚓ <strong>Red Naval IT (Neutro Aislado):</strong> Vigilador <strong>Bender</strong> (1.er fallo a casco = alarma sin apagar el barco) · Protecciones <strong>omnipolares <code>2P</code> / <code>3P</code></strong> (<span class="warn">prohibido 1P+N en 230V IT</span> porque el polo N no lleva térmico/magnético) · Sin neutro: usa trafo separador <code>440/230V</code> o fuente entrada ancha <code>380–500V</code> (<span class="warn">jamás PE como neutro</span>) · Resistencia caldeo motor por contacto <strong>NC</strong> (solo parado) · Cables <strong>LSZH</strong> (<code>Z1</code> libre halógenos, <code>-K</code> flexible, <code>4G</code> incluye tierra).</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- PÁGINA 2: ESPECIAL MOTORES, ARRANQUES, CONTACTORES, FUSIBLES Y PLC    -->
+  <!-- ===================================================================== -->
+  <div class="page-break"></div>
+
+  <div class="header">
+    <div>
+      <h1>CHULETA MAESTRA · MOTORES, CONTACTORES, FUSIBLES Y PLC (PÁG. 2/2)</h1>
+      <div class="sub">Comparativa de Arranques, Estrella vs Triángulo vs Y-Δ, Categorías AC-1..AC-4, Bobinas AC vs DC, Fusibles gG/aM y Relés Interfaz</div>
+    </div>
+    <div class="badge">BLOQUE ESPECIAL MOTORES<br>&amp; MANIOBRA EPLAN</div>
+  </div>
+
+  <!-- SECCIÓN 5: 4 MÉTODOS DE ARRANQUE -->
+  <div class="sec-title">5. Comparativa de los 4 Métodos de Arranque de un Motor Trifásico</div>
+  <div class="box" style="margin-bottom:4px;">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%;">Tipo de Arranque</th>
+          <th style="width:15%;">Pico corriente</th>
+          <th style="width:13%;">¿Regula rpm?</th>
+          <th style="width:27%;">Aparamenta en cuadro y cables</th>
+          <th style="width:28%;">Cuándo elegirlo (Industrial y Naval)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Directo (DOL)</strong></td>
+          <td><span class="warn">Muy alto (6–8 × In)</span></td>
+          <td>No (100% fijo)</td>
+          <td>1 Guardamotor + 1 Contactor AC-3 · <strong>3 hilos</strong> (+PE) al motor</td>
+          <td>Motores pequeños/medianos (≤ 5,5–7,5 kW) donde la red aguanta el tirón inicial.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Estrella-Triángulo (Y-Δ)</strong></td>
+          <td>Medio (~2–2,5 × In, reduce a 1/3)</td>
+          <td>No (100% fijo)</td>
+          <td>1 Protección + <strong>3 Contactores</strong> (KM1, KM2, KM3) + Temporizador · <strong>6 hilos</strong> (+PE)</td>
+          <td>Motores grandes que arrancan <strong>en vacío/poca carga</strong> (ventiladores, centrífugas). Da tirón al pasar a Δ.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Arrancador Suave (Softstarter)</strong></td>
+          <td><span class="ok">Bajo (2–4 × In, rampa suave)</span></td>
+          <td>No (solo rampa arranque/paro)</td>
+          <td>1 Protección + 1 Softstarter (lleva bypass interno) · <strong>3 hilos</strong> (+PE)</td>
+          <td>Bombas (evita golpe de ariete en tuberías) y motores a velocidad fija sin tirar 6 cables.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Variador de Frecuencia (VFD)</strong></td>
+          <td><span class="ok">Mínimo (1–1,5 × In)</span></td>
+          <td><span class="ok">SÍ (0 a 100%+)</span></td>
+          <td>1 Protección + 1 Variador + <strong>Manguera apantallada</strong> 3 hilos (+PE)</td>
+          <td>Controlar caudal/velocidad, ahorrar energía, alto par desde 0 rpm (grúas, cabrestantes).</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="ex" style="margin-top:3px;">
+      ⚓ <strong>Regla Naval clave:</strong> En un buque los generadores tienen potencia limitada; arrancar un motor grande en Directo (7×In) hunde la tensión del barco (<em>blackout</em>), por lo que a partir de ~11–15 kW se exige <strong>Estrella-Triángulo, Softstarter o Variador</strong>.
+    </div>
+  </div>
+
+  <!-- SECCIÓN 6: ESTRELLA vs TRIÁNGULO vs Y-Δ -->
+  <div class="sec-title">6. Diferencia entre Estrella fija (Y), Triángulo fijo (Δ) y Arranque Estrella-Triángulo (Y-Δ)</div>
+  <div class="grid-2">
+    <div class="box">
+      <h3>Chapitas en Caja de Bornas y Regla de la Placa del Motor</h3>
+      <ul>
+        <li><strong>Regla de Oro de la Placa (<code>Menor / Mayor</code>):</strong><br>
+          • <strong>Tensión MENOR</strong> de la placa = <strong>Triángulo (Δ)</strong> <em>(cada bobina recibe el 100% de la red)</em>.<br>
+          • <strong>Tensión MAYOR</strong> de la placa = <strong>Estrella (Y)</strong> <em>(cada bobina recibe U_red ÷ 1,732)</em>.</li>
+        <li><strong>1) Conexión fija ESTRELLA (Y):</strong> Chapitas horizontales uniendo <code>W2-U2-V2</code>. Para motor <strong><code>230 / 400 V</code></strong> en red de <strong>400 V</strong> (arranque directo o con VFD 400V).</li>
+        <li><strong>2) Conexión fija TRIÁNGULO (Δ):</strong> Chapitas verticales (<code>W2-U1</code>, <code>U2-V1</code>, <code>V2-W1</code>). Para motor <strong><code>400 / 690 V</code></strong> en red de <strong>400 V</strong> (o motor 230/400V en VFD 3×230V).</li>
+        <li><strong>3) Arranque ESTRELLA-TRIÁNGULO (Y-Δ):</strong> <strong>¡QUITAS LAS CHAPITAS!</strong> Llevas 6 cables desde el cuadro. Arranca 3–8 s en Y (1/3 corriente) y pasa a Δ. Como termina en Δ, en red de 400V <strong>EXIGE motor <code>400 / 690 V</code></strong> (<span class="warn">un 230/400V se quema al pasar a Δ</span>).</li>
+      </ul>
+      <div class="bornas-diag">  ESTRELLA FIJA (Y)        TRIÁNGULO FIJO (Δ)      ARRANQUE Y-Δ (6 hilos)
+   W2 ─── U2 ─── V2          W2    U2    V2          W2   U2   V2 ← de KM3/KM2
+                             │     │     │          (SIN CHAPITAS)
+   U1     V1     W1          U1    V1    W1          U1   V1   W1 ← de KM1
+   L1     L2     L3          L1    L2    L3</div>
+    </div>
+
+    <div class="box">
+      <h3>Cálculo exacto de Contactores en Directo y en Estrella-Triángulo</h3>
+      <div style="margin-bottom:4px;">
+        <strong>A) En Arranque Directo / Inversor de Giro (ej. In = 14,8 A):</strong><br>
+        • <strong>Guardamotor:</strong> rango que abrace In (<code>13–18 A</code>) ajustado al <strong>100% (14,8 A)</strong>.<br>
+        • <strong>Contactor AC-3</strong> (<code>9, 12, 18, 25, 32, 40, 50, 65, 80, 95 A</code>): ≥ In → <strong>18 A</strong>.<br>
+        • <em>En inversor de giro:</em> 1 guardamotor + 2 contactores iguales + enclavamiento mecánico + cruzar 2 fases <strong>una sola vez</strong> (arriba 1-1, 3-3, 5-5 y abajo 2-6, 4-4, 6-2).
+      </div>
+      <div style="border-top:1px solid #cbd5e1;padding-top:4px;">
+        <strong>B) En Estrella-Triángulo (ej. Motor 30 kW · Placa In = 55 A):</strong><br>
+        • <strong>Contactor Línea (KM1) y Triángulo (KM3):</strong> pasa el 58% de In:<br>
+          <span class="formula">I_KM1 = I_KM3 = In ÷ 1,732 = 0,58 × In</span> → <code>0,58×55 = 31,9 A</code> → <strong>32 A AC-3</strong>.<br>
+        • <strong>Relé Térmico DEBAJO de KM1:</strong> pasa esa misma corriente de fase → se regula a <strong><code>0,58 × In</code> (31,9 A)</strong>.<br>
+        • <em>¡OJO Trampa!</em> Si ponen un Guardamotor/Térmico <strong>ARRIBA en la línea general</strong> (antes de bifurcar a KM1 y KM3), por ahí pasa el <strong>100% de In (55,0 A)</strong>.<br>
+        • <strong>Contactor Estrella (KM2):</strong> trabaja solo al arrancar y pasa 1/3:<br>
+          <span class="formula">I_KM2 = In ÷ 3 = 0,33 × In</span> → <code>0,33×55 = 18,2 A</code> → <strong>18 A / 25 A AC-3</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 7: CATEGORÍAS AC-1..AC-4 Y FUSIBLES gG vs aM -->
+  <div class="sec-title">7. Categorías de Contactores (AC-1 a AC-4) y Clases de Fusibles (gG, aM, gPV)</div>
+  <div class="grid-2">
+    <div class="box">
+      <h3>Categorías de Empleo de Contactores (IEC 60947-4-1)</h3>
+      <div class="ex" style="margin-bottom:2px;">Un mismo contactor aguanta <strong>40 A en AC-1</strong>, <strong>25 A en AC-3</strong> y solo <strong>~12 A en AC-4</strong> según la dureza del arco al abrir:</div>
+      <table>
+        <thead><tr><th>Cat.</th><th>Carga y dureza del arco</th><th>Ejemplos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AC-1</strong></td><td><strong>Resistencias</strong> (cosφ ≥ 0,95). Corte suave a 1×In.</td><td>Calefactores, hornos.</td></tr>
+          <tr><td><strong>AC-2</strong></td><td>Motores de anillos rozantes (rotor bobinado).</td><td>Molinos antiguos.</td></tr>
+          <tr><td><strong>AC-3</strong></td><td><strong>Motores jaula ardilla normales:</strong> arranca a 7×In pero corta ya girando (1×In).</td><td><strong>95% motores:</strong> bombas, ventiladores, cintas.</td></tr>
+          <tr><td><strong>AC-4</strong></td><td><strong>Maniobra extrema:</strong> corta con motor frenando/parado (arco brutal 6×In → sobredimensionar).</td><td>Grúas/polipastos a toques (<em>jogging</em>), contramarcha.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box">
+      <h3>Diferencia entre Fusibles gG, aM y gPV</h3>
+      <div class="ex" style="margin-bottom:2px;"><strong>1.ª letra:</strong> <code>g</code> = corta sobrecarga + corto · <code>a</code> = corta <strong>SOLO corto</strong> (acompañamiento). <strong>2.ª letra:</strong> <code>G</code> = General · <code>M</code> = Motor · <code>PV</code> = Fotovoltaica.</div>
+      <table>
+        <thead><tr><th>Tipo</th><th>Qué protege</th><th>Dónde se usa y precaución</th></tr></thead>
+        <tbody>
+          <tr><td><strong>gG</strong></td><td><strong>Sobrecarga + Corto</strong></td><td>Líneas generales, acometidas, trafos. <em>(En un motor justo a In se funde al arrancar).</em></td></tr>
+          <tr><td><strong>aM</strong></td><td><strong>SOLO Cortocircuito</strong></td><td><strong>Motores</strong> (aguanta el pico 7×In; <strong>obliga a llevar Relé Térmico</strong> para sobrecargas).</td></tr>
+          <tr><td><strong>gPV</strong></td><td><strong>Sobrecarga + Corto DC</strong></td><td>Strings solares fotovoltaicos (750–1500 V DC, extingue arco continuo sin paso por 0).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 8: BOBINAS AC vs DC, SALIDAS PLC, RELÉS INTERFAZ Y NUMERACIÓN -->
+  <div class="sec-title">8. Bobinas 24VDC vs 24VAC (50/60Hz), Salidas de PLC, Relés Interfaz y Bornes EPLAN</div>
+  <div class="grid-2">
+    <div class="box">
+      <h3>⚠️ Peligro Mortal de Taller: Bobina «24V DC» vs «24V 50/60Hz»</h3>
+      <ul>
+        <li><strong><code>50/60 Hz</code> significa SIEMPRE Corriente Alterna (<code>AC</code>).</strong> La Corriente Continua (<code>DC</code>) tiene <code>0 Hz</code>.</li>
+        <li><strong>¿Qué pasa si conectas una bobina <code>24V 50/60Hz (AC)</code> a una fuente <code>24V DC</code>?</strong><br>
+          En alterna (50 Hz) la bobina crea reactancia inductiva (ej. <code>Z = 48 Ω → 24÷48 = 0,5 A</code>). En continua (0 Hz) ese freno magnético desaparece y solo queda la resistencia del cobre (<code>R = 6 Ω → 24÷6 = <strong>4,0 A / 96 W</strong></code>): <span class="warn">pasa 8 veces más corriente y se quema en minutos</span>.</li>
+        <li><strong>Tensión fuerza vs mando:</strong> Los polos L1-L2-L3 aguantan hasta 690V AC, pero la bobina A1-A2 se pide siempre a la tensión exacta del mando (ej. <code>24V DC</code> con diodo supresor).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Salidas de PLC (máx. 0,5 A), Relés Interfaz y Numeración Bornes</h3>
+      <ul>
+        <li><strong>¿Contactor directo al PLC?</strong> Una salida digital a transistor aguanta <strong>máx. <code>0,5 A</code> (12 W a 24VDC)</strong>. Contactores grandes (&gt;0,5 A) o bobinas a 230VAC exigen <strong>Relé Interfaz</strong> (y en cuadros top se pone en todas las salidas para proteger la tarjeta PLC de 300 € con un relé de 6 €).</li>
+        <li><strong>Tipos y consumo de bobina de Relés Interfaz (a 24V DC):</strong><br>
+          • Fino tipo borna <code>6,2 mm</code> (<strong>1 contacto</strong> 11-12-14, ~6 A): pide solo <strong><code>9–18 mA</code></strong> (<code>0,015 A</code>).<br>
+          • De <strong>2 contactos</strong> (<code>14–16 mm</code>) / industrial 2–4 CO: pide <strong><code>20–45 mA</code></strong> (<code>0,02–0,045 A</code>). Ideal para encender bobina + piloto o cortar los <strong>2 polos a la vez</strong> en red naval IT 230V.</li>
+        <li><strong>Bornes EPLAN:</strong> Térmico <code><strong>95-96 = NC</strong></code> (corta bobina) · <code><strong>97-98 = NO</strong></code> (piloto fallo). Auxiliares EN 50005 (2.ª cifra): <code><strong>.1-.2 = NC</strong></code> (21-22) · <code><strong>.3-.4 = NO</strong></code> (13-14, 43-44). Sonda <strong>PTC</strong> motor → solo a relé PTC (bornes T1-T2). Paro <strong>PLd</strong> → Seta 2NC + Relé seguridad + 2 contactores en serie con lazo NC (EDM).</li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

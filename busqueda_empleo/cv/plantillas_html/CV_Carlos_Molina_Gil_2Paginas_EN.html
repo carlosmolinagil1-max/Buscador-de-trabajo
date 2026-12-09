@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #222831;
+    background: #ffffff;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 13mm 15mm 11mm 15mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+  .content {
+    flex: 1;
+  }
+  /* Header Card */
+  .header-card {
+    display: flex;
+    align-items: center;
+    background: #F3F6FA;
+    border: 1px solid #D5DEE8;
+    border-left: 5px solid #163A5F;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    gap: 16px;
+  }
+  .photo {
+    width: 78px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1.3px solid #6B7B8C;
+    flex-shrink: 0;
+  }
+  .header-info h1 {
+    font-size: 21pt;
+    font-weight: 800;
+    color: #163A5F;
+    letter-spacing: 0.4px;
+    line-height: 1.12;
+    margin-bottom: 4px;
+  }
+  .header-info .subtitle {
+    font-size: 11.2pt;
+    font-weight: 700;
+    color: #1E73BE;
+    margin-bottom: 6px;
+  }
+  .header-info .contact-line {
+    font-size: 8.8pt;
+    color: #333B45;
+    line-height: 1.48;
+  }
+  .sep {
+    color: #1E73BE;
+    font-weight: 700;
+    margin: 0 6px;
+  }
+  .highlight-avail {
+    color: #163A5F;
+    font-weight: 700;
+  }
+
+  /* Summary */
+  .summary {
+    border-top: 1px solid #DCE3EC;
+    padding-top: 9px;
+    margin-bottom: 13px;
+    text-align: justify;
+    font-size: 9.2pt;
+    line-height: 1.46;
+    color: #262D36;
+  }
+
+  /* Section Titles */
+  .section-title {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #163A5F;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #1E73BE;
+    padding-bottom: 3px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  /* Entries */
+  .entry {
+    border-left: 2.5px solid #8BB8E0;
+    padding-left: 10px;
+    margin-bottom: 11px;
+  }
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+  .entry-title {
+    font-size: 9.6pt;
+    font-weight: 700;
+    color: #163A5F;
+  }
+  .entry-company {
+    font-size: 8.9pt;
+    font-weight: 700;
+    color: #2B333C;
+    margin-bottom: 4px;
+  }
+  .entry-date {
+    font-size: 8.9pt;
+    font-weight: 700;
+    color: #1E73BE;
+    white-space: nowrap;
+    margin-left: 10px;
+  }
+  .entry ul {
+    margin-left: 14px;
+    margin-top: 3px;
+  }
+  .entry li {
+    margin-bottom: 4px;
+    font-size: 9pt;
+    line-height: 1.42;
+  }
+  .edu-desc {
+    font-size: 8.9pt;
+    color: #38414B;
+    line-height: 1.42;
+    margin-top: 2px;
+  }
+
+  /* Skills Table */
+  table.skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 8.9pt;
+  }
+  table.skills-table th {
+    background: #163A5F;
+    color: #ffffff;
+    text-align: left;
+    padding: 7px 10px;
+    font-weight: 700;
+    font-size: 9pt;
+    border: 1px solid #163A5F;
+  }
+  table.skills-table td {
+    padding: 8px 10px;
+    border: 1px solid #CBD5E1;
+    vertical-align: top;
+    line-height: 1.42;
+  }
+  table.skills-table tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+  table.skills-table td.area-col {
+    width: 25%;
+    font-weight: 700;
+    color: #163A5F;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid #CBD5E1;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #7A8694;
+  }
+</style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <div class="page">
+    <div class="content">
+      <div class="header-card">
+        <img class="photo" src="../Foto_Carlos_Camiseta_Retocada.jpg" alt="Carlos Molina Gil">
+        <div class="header-info">
+          <h1>CARLOS MOLINA GIL</h1>
+          <div class="subtitle">Electrical Design Engineer / CAD Technician | EPLAN Electric P8 &amp; AutoCAD</div>
+          <div class="contact-line">
+            Manises, Valencia (Spain)<span class="sep">|</span>+34 644 88 75 44<span class="sep">|</span>carlosmolinagil1@gmail.com<br>
+            linkedin.com/in/carlos-molina-gil<span class="sep">|</span>Driving Licence B<span class="sep">|</span><span class="highlight-avail">Immediate availability &amp; open to relocation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary">
+        Electrical &amp; Mechanical Design Technician holding a double Higher Vocational Diploma (EQF Level 5) in <strong>Industrial Automation &amp; Robotics</strong> and <strong>Mechanical Manufacturing Production</strong>, with hands-on experience in Electrical Engineering Offices for special-purpose industrial machinery. Specialized in end-to-end electrical project design using <strong>EPLAN Electric P8 and AutoCAD</strong> (schematics, wiring diagrams, cable harnesses, terminal blocks, custom macros, and cabinet layouts), pneumatic systems, 2D/3D mechanical installation layouts (<strong>Solid Edge / Siemens NX</strong>), and <strong>Bill of Materials (BOM)</strong> and manufacturing documentation. Accustomed to working across engineering, procurement, shop floor, and end clients.
+      </div>
+
+      <div class="section-title">Professional Experience</div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Electrical Design &amp; Automation Technician</div>
+          <div class="entry-date">Oct. 2024 – Nov. 2026</div>
+        </div>
+        <div class="entry-company">Dositec (Binoovo Group) — Rafelbunyol, Valencia (Spain)</div>
+        <ul>
+          <li>End-to-end electrical project development in <strong>EPLAN Electric P8 and AutoCAD</strong> for special-purpose machinery: multi-line schematics, cabinet &amp; panel layouts, custom macro creation from manufacturer datasheets, automatic wire numbering, <strong>terminal strips, cable harnesses</strong>, and automated technical reports.</li>
+          <li>Lead technician for machine <strong>pneumatic systems</strong>, integrating component sizing and selection, material schedules, and direct technical support for assembly technicians.</li>
+          <li>Creation and management of <strong>Bills of Materials (BOM)</strong>, part coding, supplier cross-referencing, and early procurement of long-lead electrical components.</li>
+          <li>Drawing revision control and continuous updating of electrical and mechanical <em>As-Built</em> installation plans to streamline assembly, prevent manufacturing errors, and improve equipment maintenance.</li>
+          <li>Preparation of electrical schematics and compliance documentation for machinery operating in <strong>ATEX</strong> hazardous environments and industrial safety standards.</li>
+          <li><strong>HMI</strong> screen configuration and authoring of final client delivery dossiers (operation manuals, wiring &amp; interconnection diagrams, assembly instructions, and Excel traceability).</li>
+          <li>Daily coordination with PLC programmers, production, procurement, and shop floor to resolve assembly issues and support plant commissioning.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Industrial Electrical Technician</div>
+          <div class="entry-date">Jun. 2024 – Sept. 2024</div>
+        </div>
+        <div class="entry-company">DMVAL Assemblies Electrical S.L. — Manises, Valencia (Spain)</div>
+        <ul>
+          <li>Interpretation of electrical schematics for industrial control panel assembly, internal wiring, harness routing, and functional testing.</li>
+          <li>Installation and tuning of sensors, variable frequency drives (VFDs), and automation devices on production lines.</li>
+          <li>Assembly and maintenance of industrial solar photovoltaic installations in compliance with current electrical regulations.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">CAD Design &amp; Machining Technician (Internship)</div>
+          <div class="entry-date">Mar. 2024 – Jun. 2024</div>
+        </div>
+        <div class="entry-company">MetalWorld Components — Valencia (Spain)</div>
+        <ul>
+          <li>3D modeling of parts and assemblies and generation of manufacturing &amp; installation drawings in <strong>Siemens NX</strong> for metal and plastic components.</li>
+          <li>Engineering drawing interpretation, dimensional inspection, and precision grinding within strict manufacturing tolerances.</li>
+        </ul>
+      </div>
+
+      <div class="entry" style="margin-bottom: 0;">
+        <div class="entry-header">
+          <div class="entry-title">Automation &amp; Robotics Technician (Internship)</div>
+          <div class="entry-date">Mar. 2021 – Jun. 2021</div>
+        </div>
+        <div class="entry-company">Ford Motor Company — Almussafes, Valencia (Spain)</div>
+        <ul>
+          <li>Support in loading, testing, and tuning <strong>Allen-Bradley PLC</strong> programs and <strong>HMI</strong> panels in an automated bolting cell, alongside preventive maintenance and line troubleshooting.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Carlos Molina Gil — Curriculum Vitae</span>
+      <span>Page 1 of 2</span>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="content">
+      <div class="entry" style="margin-top: 2px;">
+        <div class="entry-header">
+          <div class="entry-title">Previous Logistics &amp; Customer Service Experience</div>
+          <div class="entry-date">2018 – 2023</div>
+        </div>
+        <div class="entry-company">Combined with full-time academic &amp; vocational engineering training</div>
+        <ul>
+          <li><strong>Cashier, Stock Replenisher &amp; Delivery Driver</strong> — Mercadona S.A. (Jun. 2023 – Sept. 2023) and Consum Supermarkets (Summers 2018 and 2022).</li>
+          <li><strong>Warehouse &amp; Forklift Operator</strong> — ELDISSER S.A. (Jun. 2019 – Jul. 2019).</li>
+        </ul>
+      </div>
+
+      <div class="section-title">Education</div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Higher Technician Diploma (EQF Level 5) in Mechanical Manufacturing Production</div>
+          <div class="entry-date">2022 – 2024</div>
+        </div>
+        <div class="entry-company">Escuelas Profesionales San José — Valencia (Spain)</div>
+        <div class="edu-desc">2D/3D CAD/CAM design (Solid Edge, AutoCAD, Siemens NX), manufacturing &amp; installation drawings, Fagor CNC programming, quality control, and metrology.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">B.Sc. in Telematics Engineering (1st Year Completed)</div>
+          <div class="entry-date">2021 – 2022</div>
+        </div>
+        <div class="entry-company">University of Valencia (UV) — Valencia (Spain)</div>
+        <div class="edu-desc">Full first academic year passed. Studies discontinued to specialize in industrial CAD/CAM and manufacturing engineering.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Higher Technician Diploma (EQF Level 5) in Industrial Automation &amp; Robotics</div>
+          <div class="entry-date">2018 – 2021</div>
+        </div>
+        <div class="entry-company">Escuelas Profesionales San José — Valencia (Spain)</div>
+        <div class="edu-desc">PLC programming (Siemens TIA Portal, Omron), HMI interface design, industrial pneumatics &amp; hydraulics (FluidSIM schematics), and electrical control cabinet sizing &amp; assembly.</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Upper Secondary Diploma in Science &amp; Technology</div>
+          <div class="entry-date">2016 – 2018</div>
+        </div>
+        <div class="entry-company">IES Ausiàs March — Manises, Valencia (Spain)</div>
+        <div class="edu-desc">Specialization in Technical Drawing, Physics, and Mathematics.</div>
+      </div>
+
+      <div class="section-title">Technical Skills &amp; Languages</div>
+
+      <table class="skills-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">Technical Area</th>
+            <th>Tools &amp; Competencies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="area-col">Electrical Design &amp; CAD</td>
+            <td>EPLAN Electric P8 (projects, custom macros, terminal strips, cable harnesses, reports), AutoCAD (2D/3D), Solid Edge, Siemens NX, BOM management, part coding, and revision control.</td>
+          </tr>
+          <tr>
+            <td class="area-col">Automation &amp; Shop Floor</td>
+            <td>HMI screen configuration, industrial pneumatics &amp; FluidSIM, PLC support (TIA Portal, Allen-Bradley, Omron), Fagor CNC, control panel wiring, and interpretation of electrical schematics &amp; mechanical drawings.</td>
+          </tr>
+          <tr>
+            <td class="area-col">Documentation &amp; Standards</td>
+            <td>Technical dossiers, ATEX compliance documentation, wiring &amp; interconnection schedules, machine manuals, traceability, and project tracking in Microsoft Excel.</td>
+          </tr>
+          <tr>
+            <td class="area-col">Languages &amp; Licences</td>
+            <td>Spanish (Native), Valencian (Native), English (A2 Certified Spoken — strong working proficiency reading and writing technical datasheets, electrical schematics, and documentation; actively studying to improve spoken fluency). Driving Licence B, Forklift Licence.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <span>Carlos Molina Gil — Curriculum Vitae</span>
+      <span>Page 2 of 2</span>
+    </div>
+  </div>
+</body>
+</html>
